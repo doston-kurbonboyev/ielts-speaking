@@ -1,0 +1,38 @@
+# Put the website online (free)
+
+You need a free GitHub account and a free Cloudflare account. Menu names may differ slightly.
+
+## 1. Code on GitHub
+1. github.com → New repository (name it `ielts-speaking`).
+2. "uploading an existing file" → drag in everything from the unzipped folder → Commit.
+3. Check that `.github/workflows/voice.yml` is there. Some computers hide folders starting with a dot.
+   If it is missing: Add file → Create new file, type that full path, paste the file's contents.
+
+## 2. Database
+1. dash.cloudflare.com → Storage & databases → D1 → Create database, name `ielts`.
+2. Copy its Database ID.
+3. On GitHub open `wrangler.toml` → edit → replace PASTE_YOUR_DATABASE_ID_HERE → Commit.
+Tables are created automatically.
+
+## 3. Website
+1. Cloudflare → Workers & Pages → Create → Import a repository → choose `ielts-speaking`.
+2. Project name `ielts-speaking-master`, deploy command `npx wrangler deploy` → Deploy.
+3. Open the `...workers.dev` address, press "Sign in", create an account, then run "Mic test".
+
+Optional: to let only your students register, add a Secret named `SIGNUP_CODE`
+(project → Settings → Variables and Secrets).
+
+## 4. Natural examiner voice
+1. GitHub → Actions → "Make examiner voice" → Run workflow (limit 20 for a first listen).
+2. When the site has redeployed, open Settings → "Hear it".
+3. Happy? Run again with limit 0. It can take a few hours; if it stops early, run it again.
+   Choosing a different voice records everything again.
+
+## Editing later
+Every commit on GitHub redeploys the site automatically. Saved progress stays in the database.
+Questions are in `src/*.txt`; after editing them run `python3 build.py` and commit `public/js/questions.js`.
+Then run the voice workflow again to record new questions.
+
+## Free limits to watch
+- Scripts: about 200 minutes of audio a day for the whole site.
+- Recordings: the database holds 500 MB, roughly 30 hours of audio. Each user keeps about 25 MB.
