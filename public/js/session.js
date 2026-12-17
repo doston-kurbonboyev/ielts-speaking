@@ -11,7 +11,7 @@
 
   let run = null;
   const phone = () => /Android|iPhone|iPad/i.test(navigator.userAgent);
-  const scriptFrom = s => !s.transcribe ? 'off' : Cloud.user && s.record ? 'server' : Mic.canTranscribe && !phone() ? 'browser' : 'none';
+  const scriptFrom = s => !s.transcribe ? 'off' : location.protocol.startsWith('http') && s.record ? 'server' : Mic.canTranscribe && !phone() ? 'browser' : 'none';
   const scriptNote = s => ({ server: 'Your script appears a few seconds after each answer.', browser: 'Your script is written while you speak.', none: 'Sign in to get an automatic script on this device.', off: 'Automatic script is turned off in Settings.' })[scriptFrom(s)];
 
   function start(questions, { mode, title }) {
@@ -63,7 +63,7 @@
         <div class="ring" id="ring"><div class="clock" id="clock" role="timer">--</div></div>
         <div class="wave" id="wave" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
         <p><span class="rec" id="rec">Not recording</span></p>
-        <div class="script"><b>Your script</b><div id="live">${scriptFrom(r.s) === 'browser' ? '' : scriptNote(r.s)}</div></div>
+        <div class="script"><b>Your script</b><div id="live">${scriptFrom(r.s) === 'browser' ? '' : esc(r.lastScript || scriptNote(r.s))}</div></div>
         <div class="row" style="justify-content:center">
           <button id="skipPrep" hidden>Start speaking now</button>
           <button id="pause" class="ghost" hidden>Pause</button>
@@ -214,6 +214,14 @@
     Promise.resolve(pending).finally(() => { if (!run) Mic.release(); });
   }
 
+  // Show the previous answer's script as soon as it arrives.
+  window.addEventListener('script-ready', e => {
+    const a = e.detail;
+    if (!run || a.sessionId !== run.id) return;
+    run.lastScript = 'Previous answer: ' + (a.transcript || (a.tStatus === 'empty' ? '(no speech heard)' : '(script failed: ' + a.tError + ')'));
+    const box = document.getElementById('live');
+    if (box) box.textContent = run.lastScript;
+  });
   window.addEventListener('beforeunload', e => { if (run && run.take) { e.preventDefault(); e.returnValue = ''; } });
   window.Session = { start, leave, EXAM, esc, cueHTML, get active() { return !!run; } };
 })();

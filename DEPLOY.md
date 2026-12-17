@@ -36,3 +36,9 @@ Then run the voice workflow again to record new questions.
 ## Free limits to watch
 - Scripts: about 200 minutes of audio a day for the whole site.
 - Recordings: the database holds 500 MB, roughly 30 hours of audio. Each user keeps about 25 MB.
+
+## Email reports (optional)
+1. Sign up at resend.com with the address that should receive the reports. Without your own domain, Resend only delivers to that address.
+2. Create an API key.
+3. Cloudflare -> the project -> Settings -> Variables and Secrets -> add two secrets: `RESEND_API_KEY` and `REPORT_EMAIL`.
+You get one email when someone registers and a summary every day at 20:00 Tashkent time. Never put the key in the code.

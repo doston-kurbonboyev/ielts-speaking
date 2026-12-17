@@ -89,7 +89,7 @@
   // Script from the saved recording. The result is written onto the attempt.
   const working = new Set();
   async function transcribe(id) {
-    if (!auth || working.has(id)) return;
+    if (working.has(id)) return;
     working.add(id);
     const audio = await Store.get('audio', id), a = await Store.get('attempts', id);
     if (audio && a) {
@@ -111,7 +111,7 @@
 
   function label() {
     const n = document.getElementById('who');
-    if (n) n.textContent = auth ? auth.name : 'Sign in';
+    if (n) n.textContent = auth ? auth.name.split('@')[0] : 'Sign in';
   }
 
   window.Cloud = { get user() { return auth?.name || null; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe };

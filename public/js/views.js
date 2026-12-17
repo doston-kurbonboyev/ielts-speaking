@@ -189,7 +189,7 @@
     const band = () => { const b = Analysis.selfBand(a.bands); card.querySelector('.b').textContent = b ? `Self-rated band: ${b} (your own estimate, not an official score)` : 'Rate all four to see your estimated band.'; };
     measure(); band();
     const mk = card.querySelector('.mk');
-    mk.hidden = !(Cloud.user && a.hasAudio && !a.transcript && a.tStatus !== 'pending');
+    mk.hidden = !(location.protocol.startsWith('http') && a.hasAudio && !a.transcript && a.tStatus !== 'pending');
     mk.onclick = () => { mk.hidden = true; card.querySelector('.st').textContent = STATUS.pending; Cloud.transcribe(a.id); };
     const onScript = e => {
       if (!card.isConnected) return window.removeEventListener('script-ready', onScript);
@@ -298,7 +298,7 @@
       const btn = $('t'), out = $('out'), s = Store.settings();
       btn.disabled = true; out.textContent = 'Listening…'; $('tw').textContent = '';
       if (s.record && !await Mic.request()) { out.textContent = 'Microphone ' + Mic.status + '.'; btn.disabled = false; return; }
-      const server = Cloud.user && s.record && s.transcribe;
+      const server = location.protocol.startsWith('http') && s.record && s.transcribe;
       const take = new Take({ transcribe: s.transcribe && !server, lang: s.lang, onText: t => { if ($('tw')) $('tw').textContent = t; } });
       take.start();
       await new Promise(f => setTimeout(f, 6000));
@@ -324,11 +324,11 @@
       return;
     }
     app.innerHTML = `<h1>Save your progress</h1><form class="card" id="f" style="max-width:420px">
-      <p><label>Username<input id="u" autocomplete="username" required></label></p>
+      <p><label>Email or username<input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label></p>
       <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label></p>
       <p><label>Class code (only if your teacher gave you one)<input id="code"></label></p>
       <div class="row"><button name="login">Sign in</button><button name="register" class="ghost">Create account</button></div>
-      <p id="msg" class="soft" role="status"></p><p class="soft">There is no password reset, so write yours down.</p></form>`;
+      <p id="msg" class="soft" role="status"></p><p class="soft">There is no password reset, so write yours down. The site owner can see your username and how much you practise.</p></form>`;
     $('f').onsubmit = async e => {
       e.preventDefault();
       const mode = e.submitter?.name || 'login';
