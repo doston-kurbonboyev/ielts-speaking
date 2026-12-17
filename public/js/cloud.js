@@ -55,7 +55,7 @@
   async function pull() {
     if (!auth) return;
     const data = await (await api('sync')).json();
-    for (const s of ['sessions', 'attempts']) for (const v of data[s]) if (!queue[s + ':' + v.id]) await raw.put(s, v);
+    for (const s of ['sessions', 'attempts', 'learning']) for (const v of (data[s] || [])) if (!queue[s + ':' + v.id]) await raw.put(s, v);
   }
 
   // The password never leaves the device; only this slow-to-guess key is sent.
@@ -72,7 +72,7 @@
     const res = await api(mode, { method: 'POST', body: JSON.stringify({ name, key: await derive(name, password), code }), headers: { 'content-type': 'application/json' } });
     auth = await res.json(); write('ism-auth', auth);
     // Anything practised before signing in is uploaded to this account.
-    for (const s of ['sessions', 'attempts', 'audio']) for (const v of await Store.all(s)) queue[s + ':' + v.id] = { op: 'put', n: Math.random() };
+    for (const s of ['sessions', 'attempts', 'audio', 'learning']) for (const v of await Store.all(s)) queue[s + ':' + v.id] = { op: 'put', n: Math.random() };
     write('ism-queue', queue);
     await flush(); await pull(); label();
   }
