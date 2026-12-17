@@ -115,11 +115,11 @@ async function api(req, env, path, ctx) {
   }
   if (path === '/api/sync' && method === 'GET') {
     const { results } = await db.prepare('SELECT store, data FROM items WHERE user = ?').bind(user).all();
-    const out = { sessions: [], attempts: [] };
+    const out = { sessions: [], attempts: [], learning: [] };
     results.forEach(r => out[r.store].push(JSON.parse(r.data)));
     return json(out);
   }
-  if ((m = path.match(/^\/api\/item\/(sessions|attempts)\/([\w-]{1,40})$/))) {
+  if ((m = path.match(/^\/api\/item\/(sessions|attempts|learning)\/([\w-]{1,40})$/))) {
     if (method === 'DELETE') { await db.prepare('DELETE FROM items WHERE user = ? AND store = ? AND id = ?').bind(user, m[1], m[2]).run(); return json({}); }
     if (method === 'PUT') {
       const text = await req.text();
