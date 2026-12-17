@@ -8,7 +8,7 @@ directory = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "ielts"
-database_id = "PASTE_YOUR_DATABASE_ID_HERE"
+database_id = "b9746fad-a01d-45d8-a434-39875fa2a888"
 
 [ai]
 binding = "AI"

@@ -1,0 +1,546 @@
+#Work and Studies
+Do you work or are you a student?
+What subject are you studying, or what job do you do?
+Why did you choose that job or course?
+What do you like most about your work or studies?
+Is there anything you find boring about your work or studies?
+What does a typical day at work or university look like for you?
+Do you prefer to study or work in the morning or in the evening?
+Are the people you work or study with friendly?
+What was the most difficult thing when you started your job or course?
+Do you get on well with your teachers or your manager?
+Would you like to change anything about your workplace or place of study?
+Do you prefer working alone or with other people?
+What skills have you learned from your work or studies so far?
+Do you often have to work or study at home?
+How do you relax after a busy day of work or study?
+Has technology changed the way you work or study?
+Do you think you will stay in the same field in the future?
+What kind of job did you dream of when you were younger?
+Is your field popular among young people in your country?
+What would make your work or studies more enjoyable?
+#Hometown
+Where is your hometown?
+What is your hometown famous for?
+Do you like living there?
+What is the most interesting part of your hometown?
+How long have you lived there?
+Is your hometown a good place for young people?
+What do visitors usually do when they come to your town?
+Are there many parks or green spaces where you grew up?
+Has your hometown changed much since you were a child?
+What would you like to improve about your hometown?
+Is it easy to get around your hometown?
+What kinds of jobs do people do there?
+Is your hometown a quiet or a busy place?
+Are there any historical buildings in your hometown?
+What is the best time of year to visit your hometown?
+Would you recommend your hometown as a place to raise children?
+Do people in your hometown know their neighbours well?
+Is there a traditional dish your area is known for?
+Do you think you will live in your hometown in the future?
+What do you miss about your hometown when you are away?
+#Accommodation
+Do you live in a house or a flat?
+Who do you live with?
+What is your favourite room in your home?
+How long have you lived in your current home?
+What can you see from your window?
+Do you have a room of your own?
+How is your home decorated?
+Which room does your family spend the most time in?
+Is there anything you would like to change about your home?
+What is the neighbourhood around your home like?
+Do you have a balcony or a garden?
+What kind of home would you like to live in one day?
+Do you prefer living in the city centre or in the suburbs?
+Is your home a good place to study?
+Do you often invite people to your home?
+What piece of furniture do you use the most?
+Have you ever moved house?
+Is it expensive to rent accommodation where you live?
+What makes a house feel comfortable to you?
+Would you rather have a large old house or a small modern flat?
+#Family
+Do you have a large or a small family?
+Who are you closest to in your family?
+How much time do you spend with your relatives?
+What do you enjoy doing together as a family?
+Do you look more like your mother or your father?
+Do you have any brothers or sisters?
+When does your whole family usually get together?
+Who does most of the cooking in your family?
+Did you spend much time with your grandparents as a child?
+What have you learned from your parents?
+Do you ever disagree with your family members?
+How do you keep in touch with relatives who live far away?
+Are family traditions important to you?
+Who in your family do you go to for advice?
+Do you share household chores at home?
+Has your relationship with your parents changed as you have grown up?
+Would you like to have a large family in the future?
+Is there a family member whose personality you admire?
+What was the last thing your family celebrated?
+Do you think living with parents as an adult is a good idea?
+#Friends
+Do you have many friends?
+How often do you see your friends?
+What do you usually do with your friends?
+Do you still have any friends from primary school?
+Where did you meet your closest friend?
+What qualities do you value most in a friend?
+Do you prefer to meet one friend or a group of friends?
+Is it easy for you to make new friends?
+Do you ever make friends online?
+What do you and your friends usually talk about?
+Do your friends share your interests?
+Have you ever lost contact with a good friend?
+Do you introduce your friends to your family?
+How do you usually contact your friends?
+Is it important to have friends of different ages?
+Would you lend money to a friend?
+Do you prefer friends who are similar to you or different from you?
+What did you do the last time you met your friends?
+Are your neighbours also your friends?
+What would end a friendship for you?
+#Hobbies
+What do you like doing in your free time?
+Do you have any hobbies?
+How did you become interested in your favourite hobby?
+How much free time do you have during the week?
+Did you have a different hobby when you were a child?
+Is your hobby expensive?
+Do you prefer indoor or outdoor activities?
+Would you like to try a new hobby?
+Have you ever collected anything?
+Do you enjoy making things with your hands?
+Do you prefer spending free time alone or with others?
+What hobbies are popular in your country?
+Do you think everyone should have a hobby?
+Is there a hobby you gave up? Why?
+Do you usually plan your weekends in advance?
+Have you ever joined a club?
+Can a hobby help people relax?
+Would you like to turn your hobby into a job?
+Do your friends have the same hobbies as you?
+What would you do if you had an extra free day each week?
+#Sports
+Do you play any sports?
+What sport is most popular in your country?
+Do you prefer watching sport or playing it?
+Did you enjoy sports lessons at school?
+How often do you exercise?
+Is there a sport you would like to learn?
+Do you prefer team sports or individual sports?
+Have you ever watched a sporting event live?
+Who is a famous athlete from your country?
+Do you know how to swim?
+Where do people in your area usually exercise?
+Have you ever won a sports competition?
+Do you think children should play sports every day?
+What equipment do you need for your favourite sport?
+Is there a sport you find boring to watch?
+Do you enjoy watching international competitions?
+Has your interest in sport changed over the years?
+Would you ever try an extreme sport?
+Why do some people dislike exercise?
+Are there enough sports facilities where you live?
+#Music
+What kind of music do you enjoy?
+When do you usually listen to music?
+Can you play a musical instrument?
+Do you enjoy singing?
+Did you have music lessons at school?
+Who is your favourite singer or band?
+Have you ever been to a live concert?
+Do you listen to music while you study?
+Is traditional music popular in your country?
+Has your taste in music changed since childhood?
+Do you prefer listening with headphones or speakers?
+Is there an instrument you would like to learn?
+How do you discover new songs?
+Do you like listening to songs in English?
+Does music affect your mood?
+What music do older people in your family like?
+Do you think all children should learn an instrument?
+Is there a song that reminds you of a special time?
+Would you like to be a professional musician?
+Do you ever pay for music streaming services?
+#Movies
+Do you like watching films?
+What type of films do you enjoy most?
+How often do you go to the cinema?
+Do you prefer watching films at home or in a cinema?
+What was the last film you saw?
+Did you have a favourite cartoon as a child?
+Who do you usually watch films with?
+Do you like to watch films in their original language?
+Are films made in your country popular?
+Is there a film you have watched more than once?
+Do you read reviews before choosing a film?
+Who is your favourite actor or actress?
+Do you prefer happy endings?
+Would you like to appear in a film?
+Do you prefer films or television series?
+Have films helped you learn English?
+Is there a type of film you dislike?
+Do you usually eat anything while watching a film?
+Do you think films based on books are a good idea?
+Would you like to direct a film one day?
+#Technology
+How often do you use a computer?
+What device do you use the most?
+What do you mainly use your phone for?
+Which app do you find most useful?
+At what age did you get your first phone?
+Do you find new technology easy to use?
+Who helps you when you have a technical problem?
+Do you like trying new gadgets?
+How often do you replace your phone?
+Could you spend a whole day without the internet?
+Did you learn to use computers at school?
+Do older people in your family use smartphones?
+What piece of technology would you like to own?
+Has a device ever broken at a bad moment for you?
+Do you prefer typing or writing by hand?
+Do you use any voice assistants?
+Do you worry about your privacy online?
+Has technology made your daily life easier?
+Is there any technology you find annoying?
+Would you like to learn computer programming?
+#Education
+Did you enjoy going to school?
+What was your favourite subject?
+Which subject did you find the hardest?
+Do you remember your first teacher?
+Did you wear a school uniform?
+How did you usually get to school?
+Do you prefer studying from books or from screens?
+Have you ever taken an online course?
+How do you prepare for exams?
+Is there a subject you wish you had studied?
+Did you take part in any school clubs?
+What rules did your school have?
+Would you like to study abroad?
+Do you enjoy learning languages?
+Do you prefer studying in a library or at home?
+Were your teachers strict?
+What is one thing you would change about your school?
+Do you think homework helped you?
+Would you ever want to be a teacher?
+Are you still learning something new at the moment?
+#Food
+What is your favourite food?
+Do you like cooking?
+What do you usually eat for breakfast?
+Which dish is most famous in your country?
+Do you prefer eating at home or in restaurants?
+Is there any food you disliked as a child?
+Who taught you to cook?
+Do you enjoy trying food from other countries?
+How often do you eat fruit and vegetables?
+Do you like sweet or savoury food better?
+What food do people eat at celebrations in your country?
+Do you often order food delivery?
+Do you usually eat meals with other people?
+Where do you buy your ingredients?
+Would you like to learn to make a particular dish?
+Do you drink tea or coffee?
+Has your diet changed in recent years?
+Do you think fast food is popular where you live?
+Did you ever grow any food yourself?
+Would you like to work as a chef?
+#Travel
+Do you like travelling?
+Where did you go on your last trip?
+Do you prefer travelling by train or by plane?
+Which country would you most like to visit?
+Do you prefer beaches or mountains?
+Who do you usually travel with?
+What do you always pack when you go away?
+Do you like to plan trips carefully?
+Have you ever travelled alone?
+Do you usually buy souvenirs?
+Which places in your country should tourists see?
+Did you travel much as a child?
+Do you take many photos when you travel?
+Do you enjoy long journeys?
+What kind of accommodation do you prefer on holiday?
+Have you ever had a problem while travelling?
+Do you like visiting museums on a trip?
+Would you like to live abroad for a while?
+Do you prefer relaxing holidays or active ones?
+Is there a place you would visit again?
+#Weather
+What is the weather like where you live?
+What is your favourite season?
+Do you prefer hot weather or cold weather?
+Does the weather affect how you feel?
+What do you usually do on rainy days?
+Do you check the weather forecast?
+Is it often windy in your area?
+Do you like snow?
+What did you do in summer when you were a child?
+What clothes do people wear in winter in your country?
+Do you carry an umbrella with you?
+Has the weather ever changed your plans?
+Would you like to live somewhere with a different climate?
+Do people in your country often talk about the weather?
+Which season is the busiest for you?
+How do you keep cool in very hot weather?
+Have you experienced any extreme weather?
+Has the climate in your hometown changed?
+Do you sleep better in cool or warm weather?
+Is autumn a pleasant time where you live?
+#Daily Routine
+What time do you usually get up?
+What is the first thing you do in the morning?
+Are you a morning person or a night owl?
+How is your weekend routine different from weekdays?
+What is your favourite part of the day?
+Do you usually go to bed at the same time?
+Do you make a list of things to do?
+What do you do on your way to work or school?
+Do you take a nap during the day?
+How do you spend your evenings?
+Do you use an alarm clock?
+Which part of your day is the busiest?
+Has your routine changed recently?
+Is there anything you would like to do more often each day?
+Do you find it easy to be punctual?
+What do you do just before going to sleep?
+Did you have a strict bedtime as a child?
+Do you prefer a fixed routine or a flexible one?
+How do you feel when your routine is interrupted?
+Would you like to wake up earlier than you do now?
+#Shopping
+Do you enjoy shopping?
+How often do you go shopping?
+Do you prefer shopping online or in stores?
+What was the last thing you bought?
+Do you prefer to shop alone or with someone?
+Are there many shopping centres near you?
+Do you compare prices before buying something?
+Do you ever buy things you do not need?
+Where do you usually buy clothes?
+Is there a market you like visiting?
+Have you ever returned something to a shop?
+Do advertisements influence what you buy?
+Do you like receiving gifts or choosing things yourself?
+Do you prefer paying by card or in cash?
+Did you go shopping with your parents as a child?
+What do you find difficult to shop for?
+Do you wait for sales before buying things?
+Do you care about famous brands?
+Are you good at saving money?
+What would you buy if price did not matter?
+#Social Media
+Which social media platform do you use most?
+How much time do you spend on social media each day?
+What kind of things do you post?
+Do you prefer posting or just looking?
+Who do you follow online?
+When did you first join a social network?
+Have you learned anything useful from social media?
+Do you watch short videos?
+Do you turn off notifications?
+Have you ever taken a break from social media?
+Do your parents use social media?
+Do you trust the news you see online?
+Do you share photos of your daily life?
+Are your accounts public or private?
+Do you comment on other people's posts?
+Has social media helped you meet anyone?
+Is there something about social media that annoys you?
+Do you check your phone as soon as you wake up?
+Would you like to be an influencer?
+Do you think you use social media too much?
+#Transportation
+How do you usually get around?
+Is public transport good where you live?
+How long does it take you to get to work or school?
+Can you drive?
+Would you like to own a car?
+Do you often walk to places?
+Do you ride a bicycle?
+What do you do while travelling on the bus?
+Is traffic a problem in your town?
+When was the last time you took a train?
+Do you prefer sitting by the window?
+Are taxis expensive in your country?
+Have you ever been very late because of transport?
+Which form of transport do you dislike?
+How has transport in your city changed?
+Did you learn to cycle as a child?
+Do you use apps to plan journeys?
+Is it safe to cycle where you live?
+Would you like to travel on a high-speed train?
+What would make your daily journey better?
+#Childhood
+Where did you spend your childhood?
+What games did you play as a child?
+What was your favourite toy?
+Who looked after you when you were little?
+Were you a quiet child or an active one?
+Did you have a best friend as a child?
+What did you want to be when you grew up?
+Did you have any pets?
+What is one of your earliest memories?
+Did you help with chores at home?
+What stories did you enjoy hearing?
+How did you celebrate birthdays?
+Did you spend much time outdoors?
+Was there anything you were afraid of?
+Did you ever get into trouble?
+What did you usually do during school holidays?
+Is there a place from childhood you still visit?
+Do you think childhood is different today?
+Do you keep anything from when you were young?
+Would you like to be a child again?
+#Environment
+Do you care about environmental issues?
+Do you recycle at home?
+Is the air clean where you live?
+Do you try to save water?
+Did you learn about nature at school?
+Have you ever planted a tree?
+Do you reuse shopping bags?
+Is there much litter in your area?
+Do you turn off lights when you leave a room?
+Do you enjoy spending time in nature?
+What is the biggest environmental problem in your town?
+Have you ever joined a clean-up event?
+Are there many wild animals near your home?
+Do you buy second-hand things?
+Would you use public transport to reduce pollution?
+Do your friends talk about climate change?
+Are there any protected natural areas in your country?
+Do you keep any plants at home?
+What could you do to live in a greener way?
+Has your neighbourhood become greener or less green?
+#Books and Reading
+Do you enjoy reading?
+What kind of books do you like?
+What are you reading at the moment?
+Do you prefer paper books or e-books?
+Did someone read to you when you were a child?
+What was your favourite children's book?
+How often do you visit a library?
+Where do you like to read?
+Do you read the news every day?
+Have you ever read a book in English?
+Would you recommend a particular book to a friend?
+Do you buy books or borrow them?
+Do you usually finish every book you start?
+Do you like reading biographies?
+Do you read more now than in the past?
+Do you read magazines?
+Have you listened to audiobooks?
+Do you take notes while reading?
+Are books a popular gift in your country?
+Would you ever like to write a book?
+#Future Plans
+What are you planning to do next year?
+Where do you see yourself in five years?
+Is there a skill you want to learn soon?
+Do you have any plans for the next holiday?
+Would you like to start your own business?
+Do you prefer to plan ahead or to be spontaneous?
+What goal is most important to you right now?
+Do you think you will move to another city?
+How will English help you in the future?
+Are you saving for anything special?
+What would you like to do after finishing your studies or current job?
+Have your ambitions changed over time?
+Who do you talk to about your plans?
+Do you ever write down your goals?
+Is there a place you hope to live one day?
+Are you worried or excited about the future?
+What healthy habit would you like to start?
+Do you want to continue studying in the future?
+What would you like to achieve before you turn forty?
+Do you think your life will be very different in ten years?
+#Clothes and Fashion
+What clothes do you usually wear?
+Do you follow fashion trends?
+What is your favourite colour to wear?
+Do you dress differently at weekends?
+Who chose your clothes when you were a child?
+Do you like wearing traditional clothing?
+Do you prefer comfortable or smart clothes?
+Do you often wear a watch or jewellery?
+Have you ever received clothes as a present?
+Do you decide what to wear the night before?
+Are uniforms a good idea at work?
+Do you keep old clothes for a long time?
+What would you wear to a wedding in your country?
+Do you like shopping for shoes?
+Has your style changed since you were a teenager?
+Do you think clothes affect confidence?
+Do you ever wear hats?
+Is there a colour you never wear?
+Do you know how to sew or repair clothes?
+Would you like to design clothes?
+#Animals and Pets
+Do you like animals?
+Have you ever had a pet?
+What is your favourite animal?
+Which pets are common in your country?
+Would you prefer a cat or a dog?
+Are you afraid of any animals?
+When did you last visit a zoo?
+Do you watch programmes about wildlife?
+Are there many stray animals where you live?
+Did you read stories about animals as a child?
+What animal is a symbol of your country?
+Have you ever ridden a horse?
+Do you like seeing birds near your home?
+Is it difficult to keep a pet in a flat?
+Do you think pets make people happier?
+Have you ever looked after someone else's pet?
+Do you think zoos are good for animals?
+Would you like to work with animals?
+Are there farm animals near where you grew up?
+Which animal would you like to see in the wild?
+#Health and Fitness
+Do you consider yourself a healthy person?
+What do you do to stay fit?
+How many hours do you usually sleep?
+Do you drink enough water?
+How do you deal with stress?
+Do you walk much during the day?
+Have your health habits changed recently?
+Do you prefer exercising in a gym or outdoors?
+Did you learn about health at school?
+Do you go for regular check-ups?
+What healthy food do you enjoy?
+Do you sit for long periods?
+Is it easy to live healthily in your city?
+Do you use any fitness apps?
+What makes it hard to exercise regularly?
+Do you feel more energetic in the morning?
+Do your family members exercise?
+Have you ever tried yoga?
+Do you take breaks while studying or working?
+What healthy habit are you proud of?
+#Photography
+Do you like taking photos?
+What do you usually take pictures of?
+Do you prefer using a phone or a camera?
+Do you like being photographed?
+How often do you look at old photos?
+Do you print any of your photos?
+Do you edit pictures before sharing them?
+Are there family photos on the walls of your home?
+Did you have many photos taken as a child?
+Have you ever taken a photography course?
+Where is a good place to take photos in your town?
+Do you take selfies?
+Would you like to be a professional photographer?
+Which photo on your phone do you like best?
+Do you ever delete photos to free up space?
+Do people take too many photos nowadays?
+Do you prefer photos of people or of scenery?
+Do you send photos to your relatives?
+Have you ever lost important photos?
+Is a photo a good way to remember an event?

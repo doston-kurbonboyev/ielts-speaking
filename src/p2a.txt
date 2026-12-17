@@ -1,0 +1,168 @@
+#People
+a family member you enjoy spending time with|who this person is;what you do together;how often you see them|~why you enjoy their company
+a friend who makes you laugh|how you met;what this friend is like;what they do that is funny|~why this friendship matters to you
+a neighbour you know well|who the neighbour is;how you got to know them;what you talk about|~what kind of neighbour they are
+a teacher from your school days|what subject they taught;what their lessons were like;something they did for you|~why you still remember them
+a person who cooks very well|who this person is;what they usually cook;how they learned|~why people like their food
+a child you know|who the child is;what the child likes doing;how you know them|~what you find interesting about this child
+an older person you admire|who they are;what their life has been like;what you have learned from them|~why you admire them
+a person who helped you learn something|what you wanted to learn;how this person taught you;what was difficult|~how their help made a difference
+someone who is very good at their job|what the job is;how you know this person;what they do especially well|~why you think they are so good at it
+a person who speaks a foreign language well|who it is;how they learned the language;when they use it|~what you could learn from their method
+a successful person from your country|who they are;what they have achieved;how you heard about them|~why you consider them successful
+someone who often helps other people|who this person is;what kind of help they give;a time you saw them help|~why you think they behave this way
+a person who made an important decision|who they are;what the decision was;what happened afterwards|~whether you think it was the right choice
+a colleague or classmate you work well with|how you know them;what you have done together;what their strengths are|~why you make a good team
+a person whose opinion changed your mind|who they are;what you believed before;what they said or did|~why their view persuaded you
+someone who has overcome a serious difficulty|who this person is;what the difficulty was;how they dealt with it|~what this shows about their character
+a leader you find inspiring|who the leader is;what they lead or led;what they have done|~why their style of leadership impresses you
+a person who has an unusual way of looking at life|how you know them;what their outlook is;an example of it in action|~how it has affected your own thinking
+someone who is respected in your community|who they are;what role they play;how people treat them|~why they have earned this respect
+a person you once misjudged|who it was;what you first thought;what changed your opinion|~what the experience taught you
+#Places
+a park or garden you like|where it is;how often you go;what you do there|~why you like it
+a room where you feel relaxed|where the room is;what is in it;what you do there|~why it helps you relax
+a shop you often visit|where it is;what it sells;how often you go there|~why you choose this shop
+a café or restaurant you enjoy|where it is;what you usually order;who you go with|~what makes it enjoyable
+a market in your area|where it is;what people can buy;what the atmosphere is like|~why it is useful to local people
+a street you know well|where it is;what can be seen there;why you go there|~how you feel about this street
+a place near water you have visited|where it is;when you went;what you did there|~why you found it pleasant
+a library or study place you use|where it is;what it looks like;when you use it|~why it is good for concentrating
+a historical building you have visited|what and where it is;what it looks like;what you learned about it|~why you think it should be preserved
+a city you would like to live in|which city it is;how you know about it;what you would do there|~why it appeals to you
+a village or small town you have been to|where it is;why you went;what life is like there|~how it differs from a big city
+a museum or gallery that interested you|where it is;what you saw;who you went with|~why it left an impression
+a natural place with beautiful scenery|where it is;when you saw it;what it looked like|~how it made you feel
+a crowded place you have experienced|where it was;why you were there;what you saw and heard|~whether you would go back
+a quiet place where you can think|how you found it;where it is;what you do there|~why quietness there is valuable to you
+a place in your country that has changed greatly|where it is;what it used to be like;what it is like now|~whether the changes are positive
+a building with unusual architecture|where it is;what makes it unusual;what it is used for|~your opinion of its design
+a place that is important to your family's history|where it is;what happened there;how you learned about it|~why it still matters to your family
+a public space that brings people together|where it is;who uses it;what happens there|~why it succeeds in connecting people
+a place you found disappointing at first|where it was;what you expected;what it was really like|~whether your impression later changed
+#Experiences
+a time you tried a new food|what the food was;where you tried it;who was with you|~whether you would eat it again
+a day you spent outdoors|where you were;what you did;what the weather was like|~why you remember the day
+a time you visited a relative|who you visited;where they lived;what you did there|~how you felt about the visit
+a birthday you enjoyed|whose birthday it was;how it was celebrated;who attended|~what made it enjoyable
+a time you got lost|where you were;how it happened;how you found your way|~how you felt during the experience
+a time you helped someone|who you helped;what the problem was;what you did|~how you felt afterwards
+a short trip you took recently|where you went;how you travelled;what you did|~whether it met your expectations
+a time you had to wait a long time|what you were waiting for;where you waited;what you did meanwhile|~how you felt about the delay
+a time you received good news|what the news was;how you heard it;what you did next|~why it was good news for you
+a time you learned to do something new|what you learned;who helped you;how long it took|~how useful the new skill has been
+a time you made a mistake|what happened;why it happened;how you put it right|~what you learned from it
+a time you took part in a competition|what the competition was;how you prepared;what the result was|~how you felt about taking part
+a time you had to make a quick decision|what the situation was;what you decided;what happened next|~whether you would do the same again
+a time you worked as part of a team|what the task was;who was in the team;what your role was|~how well the team worked
+a time you were very surprised|where you were;what happened;who was involved|~why it surprised you so much
+a time you had to adapt to a new situation|what changed;what difficulties you faced;how you adjusted|~what the experience revealed about you
+a disagreement that ended well|who it was with;what it was about;how it was settled|~why the outcome was positive
+a time you did something outside your comfort zone|what you did;why you decided to do it;how it went|~how it changed your confidence
+a risk you took that was worthwhile|what the risk was;why you took it;what the result was|~why you believe it was worth it
+a time you changed an important plan|what the original plan was;why it changed;what you did instead|~how you feel about the change now
+#Objects
+a gift you received that you liked|what it was;who gave it to you;when you received it|~why you liked it
+a piece of clothing you often wear|what it looks like;where you got it;when you wear it|~why it is a favourite
+something in your home that you use every day|what it is;where it is kept;how you use it|~why it would be hard to live without
+a toy you had as a child|what it was;who gave it to you;how you played with it|~why you remember it
+a photograph you like|what is in it;who took it;where you keep it|~why it is special to you
+a bag you use|what it is like;what you carry in it;where you bought it|~why it suits you
+a bicycle, car or other vehicle you would like|what it is;what it looks like;where you would go in it|~why you would like to own it
+a piece of equipment that helps you study or work|what it is;how you use it;when you got it|~why it is helpful
+something you made yourself|what it was;how you made it;how long it took|~how you felt about the result
+an item you bought after saving money|what it was;how long you saved;where you bought it|~whether it was worth the wait
+something you lost and later found|what it was;how you lost it;where you found it|~how you felt when you got it back
+a gift you chose for someone else|who it was for;what you chose;how you chose it|~how the person reacted
+an old object your family keeps|what it is;how old it is;who it belonged to|~why your family keeps it
+something you own that you would like to replace|what it is;how long you have had it;what is wrong with it|~why you have not replaced it yet
+a traditional object from your culture|what it is;what it looks like;when people use it|~what it says about your culture
+something that was broken and then repaired|what it was;how it broke;who repaired it|~why it was worth repairing
+an invention you think is very important|what it is;how it is used;what life was like without it|~why you regard it as important
+a work of art you would like to have at home|what it shows;where you saw it;where you would put it|~why it appeals to you
+an object that has changed in meaning for you|what it is;what you first thought of it;what changed|~what it represents to you now
+something expensive that you would not want to buy|what it is;who usually buys it;what it costs roughly|~why it does not attract you
+#Events
+a festival celebrated in your country|when it takes place;what people do;what you do|~why the festival is important
+a wedding you attended|whose wedding it was;where it was held;what happened|~what you liked most about it
+a family meal you remember|when it was;who was there;what you ate|~why it was memorable
+a school event you took part in|what the event was;what you did;who watched|~how you felt about it
+a sports match you watched|what sport it was;where you watched it;who won|~why you found it exciting or dull
+a concert or performance you saw|what it was;where it took place;who you went with|~whether you enjoyed it
+a party you went to|why it was held;where it was;what people did|~how you felt there
+a public celebration in your town|what was celebrated;what you saw;how many people came|~why people attend it
+a ceremony where someone received an award|who received it;what it was for;where it happened|~how the occasion made you feel
+an important event in your childhood|what happened;how old you were;who was involved|~why it was important
+a time an event was cancelled or delayed|what the event was;why it was changed;what you did instead|~how it affected you
+a charity or volunteer event you know about|what its purpose was;who organised it;what took place|~whether you think it was successful
+an exhibition or fair you visited|what it was about;what you saw;who was there|~what you took away from it
+a first day that you remember clearly|what it was the first day of;what you did;whom you met|~why it has stayed in your memory
+a historical event you find interesting|when it happened;what took place;how you learned about it|~why it interests you
+a change in your town that attracted attention|what changed;when it happened;how people reacted|~your own view of the change
+a news story that affected you|what the story was;where you read or heard it;how others reacted|~why it affected you
+a meeting or discussion that was useful|who attended;what was discussed;what was decided|~why it turned out to be useful
+a scientific or technological event that impressed you|what it was;how you followed it;why people talked about it|~why it impressed you
+an occasion when you had to be very formal|what the occasion was;how you prepared;how you behaved|~how comfortable you felt
+#Achievements
+something you did that made your family proud|what you did;when it was;how they reacted|~why it made them proud
+an exam you passed|what the exam was;how you prepared;how you got the result|~why passing it mattered
+a skill you are pleased to have learned|what the skill is;when you learned it;how you use it|~why you are pleased about it
+a prize you won|what it was for;when you won it;who was there|~how you felt about winning
+a time you finished a long book or course|what it was;why you started;how long it took|~how you felt on finishing
+a time you cooked a meal successfully|what you cooked;who ate it;how you prepared it|~why you were satisfied
+a time you improved at a sport or game|what it was;how you practised;how you knew you had improved|~why this felt rewarding
+a goal you reached after a long effort|what the goal was;what you did to reach it;what obstacles you met|~why it was important to you
+a time you spoke confidently in front of others|where it was;what you spoke about;how you prepared|~how you felt afterwards
+a time you solved a difficult problem|what the problem was;how you tried to solve it;what finally worked|~why you were pleased with yourself
+a project you completed at school or work|what the project was;what you did;what the result was|~what made it successful
+a healthy habit you managed to build|what the habit is;why you began;how you kept it up|~how it has benefited you
+something you achieved without anyone's help|what it was;why you did it alone;what was hardest|~how it affected your confidence
+a time you saved money for a purpose|what the purpose was;how you saved;how long it took|~what you learned about managing money
+an achievement of a friend that impressed you|who your friend is;what they achieved;how they did it|~why it impressed you
+a time you received praise for your work|what the work was;who praised you;what they said|~why the praise meant something
+a fear that you managed to overcome|what you were afraid of;how you faced it;who supported you|~how your life is different now
+a time you led a group successfully|what the group was doing;why you led it;what you did|~what made your leadership work
+a goal you have not yet achieved|what it is;what you have done so far;what stands in the way|~why you still want to achieve it
+an achievement that was less satisfying than expected|what it was;what you had hoped for;how it actually felt|~why it did not satisfy you
+#Memories
+a happy memory from primary school|what happened;who was there;where it took place|~why it is a happy memory
+a game you played as a child|what the game was;who you played with;how it was played|~why you enjoyed it
+a holiday from your childhood|where you went;who you went with;what you did|~what you remember most
+a story someone told you as a child|who told it;what it was about;when you heard it|~why you still remember it
+your first visit to a big city|when you went;what you saw;how you travelled|~what surprised you
+a pet or animal you remember|what animal it was;where you saw or kept it;what it did|~why you remember it
+a smell or taste that reminds you of the past|what it is;what it reminds you of;when you notice it|~why the memory is so strong
+a time you laughed a great deal|where you were;who was with you;what caused the laughter|~why you still smile about it
+a place where you played as a child|where it was;what it looked like;what you did there|~how you feel about it now
+a song that brings back memories|what the song is;when you first heard it;what it reminds you of|~why it affects you
+a time you were given advice you remember|who gave it;what the advice was;what situation you were in|~how useful it has been
+a day when the weather was unforgettable|what the weather was;where you were;what you did|~why you have not forgotten it
+your first day at a new school or job|where it was;what happened;whom you met|~how your feelings changed during the day
+a memory you like to share with friends|what happened;when it was;who else was involved|~why you enjoy telling it
+a time you said goodbye to someone|who it was;where you were;why they or you were leaving|~why the moment stayed with you
+something you remember that others have forgotten|what it was;who else was there;how you found they had forgotten|~why you think you remember it
+a tradition from your childhood that has disappeared|what it was;who took part;when it stopped|~how you feel about losing it
+a time you realised you had grown up|what happened;how old you were;what you did|~why it felt like a turning point
+a memory that you now see differently|what happened;how you felt then;how you see it now|~what caused your view to change
+an early experience that shaped your interests|what the experience was;who introduced you to it;what you did afterwards|~how it still influences you
+#Situations
+a time you were very busy|why you were busy;what you had to do;how you organised your time|~how you felt when it was over
+a time the electricity or internet stopped working|when it happened;what you were doing;what you did instead|~how it affected you
+a time you were late|where you were going;why you were late;what happened when you arrived|~how you felt about it
+a time you had to share something|what you shared;with whom;why you had to|~whether you were happy to share it
+a time you felt nervous|what the occasion was;what you did to calm down;what happened|~why you felt that way
+a time you received excellent service|where you were;who served you;what they did|~why it was excellent
+a time you complained about something|what was wrong;whom you told;what they did|~whether you were satisfied with the response
+a time you gave someone directions|who asked;where they wanted to go;how you explained|~whether your help was successful
+a time you had to apologise|to whom you apologised;what had happened;what you said|~how the other person responded
+a time you had to keep a secret|what kind of secret it was;who asked you;how long you kept it|~how difficult it was
+a time you were interrupted while doing something important|what you were doing;who or what interrupted you;what you did|~how you dealt with the interruption
+a time you had to explain something difficult|what you explained;to whom;how you did it|~whether the person understood
+a time you had to choose between two good options|what the options were;what you considered;what you chose|~why the choice was hard
+a time a plan worked better than expected|what the plan was;who was involved;what happened|~why it went so well
+a time you were under pressure to finish something|what the task was;what the deadline was;how you managed|~what you would do differently
+a time you disagreed with a rule|what the rule was;where it applied;what you did|~why you disagreed with it
+a situation where honesty was difficult|what the situation was;what you had to say;how people reacted|~why honesty was hard in that case
+a time you had to persuade someone|who it was;what you wanted them to do;what arguments you used|~why you did or did not succeed
+a time you dealt with an unexpected problem while travelling|where you were going;what went wrong;how you handled it|~what the episode taught you
+a time you had limited resources for a task|what the task was;what you lacked;how you managed|~how this affected the result

@@ -1,0 +1,3572 @@
+[
+ {
+  "id": "p3-01-01",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "Why do some people volunteer while others never do?"
+ },
+ {
+  "id": "p3-01-02",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "How has the idea of a good neighbour changed in your country?"
+ },
+ {
+  "id": "p3-01-03",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "What are the main causes of inequality in modern society?"
+ },
+ {
+  "id": "p3-01-04",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "Should individuals or governments be responsible for helping the poor?"
+ },
+ {
+  "id": "p3-01-05",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "How do rules and customs hold a community together?"
+ },
+ {
+  "id": "p3-01-06",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "Why do some social changes happen quickly and others very slowly?"
+ },
+ {
+  "id": "p3-01-07",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "Are people today more individualistic than in the past?"
+ },
+ {
+  "id": "p3-01-08",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "What can be done to reduce loneliness in large communities?"
+ },
+ {
+  "id": "p3-01-09",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "Do you think public behaviour has become less polite? Why?"
+ },
+ {
+  "id": "p3-01-10",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "How important is it for citizens to trust one another?"
+ },
+ {
+  "id": "p3-01-11",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "What role do charities play that the state cannot?"
+ },
+ {
+  "id": "p3-01-12",
+  "part": 3,
+  "topic": "Society",
+  "level": "Easy",
+  "text": "How might an ageing population change the way society works?"
+ },
+ {
+  "id": "p3-01-13",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Should voting be compulsory? Why or why not?"
+ },
+ {
+  "id": "p3-01-14",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Why do some people become community leaders?"
+ },
+ {
+  "id": "p3-01-15",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "In what ways do cities and villages differ in social life?"
+ },
+ {
+  "id": "p3-01-16",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Is it fair to judge a society by how it treats its weakest members?"
+ },
+ {
+  "id": "p3-01-17",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "What effect do public holidays have on social unity?"
+ },
+ {
+  "id": "p3-01-18",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "How far should personal freedom be limited for the common good?"
+ },
+ {
+  "id": "p3-01-19",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Why do stereotypes persist even when people know they are unfair?"
+ },
+ {
+  "id": "p3-01-20",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Is competition or cooperation more useful for social progress?"
+ },
+ {
+  "id": "p3-01-21",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "How could architects and planners encourage people to mix?"
+ },
+ {
+  "id": "p3-01-22",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "What social problem do you think will be most serious in twenty years?"
+ },
+ {
+  "id": "p3-01-23",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Do successful people have a duty to give something back?"
+ },
+ {
+  "id": "p3-01-24",
+  "part": 3,
+  "topic": "Society",
+  "level": "Intermediate",
+  "text": "Why are some crimes treated more seriously in one culture than another?"
+ },
+ {
+  "id": "p3-01-25",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "How does economic uncertainty affect the way people behave?"
+ },
+ {
+  "id": "p3-01-26",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "Would a shorter working week improve society?"
+ },
+ {
+  "id": "p3-01-27",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "How should a community welcome newcomers?"
+ },
+ {
+  "id": "p3-01-28",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "Are young people more socially aware than previous generations?"
+ },
+ {
+  "id": "p3-01-29",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "What makes a protest effective or ineffective?"
+ },
+ {
+  "id": "p3-01-30",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "Do you think people feel they belong to their local area today?"
+ },
+ {
+  "id": "p3-01-31",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "How might society change if most people worked from home?"
+ },
+ {
+  "id": "p3-01-32",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "Why is it difficult to change public attitudes to health?"
+ },
+ {
+  "id": "p3-01-33",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "What responsibilities do businesses have towards local communities?"
+ },
+ {
+  "id": "p3-01-34",
+  "part": 3,
+  "topic": "Society",
+  "level": "Advanced",
+  "text": "Could a society ever be completely equal? Why or why not?"
+ },
+ {
+  "id": "p3-02-01",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "What makes someone an effective teacher?"
+ },
+ {
+  "id": "p3-02-02",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "Should university education be free for everyone?"
+ },
+ {
+  "id": "p3-02-03",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "How does learning a practical skill differ from studying theory?"
+ },
+ {
+  "id": "p3-02-04",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "Are examinations a fair way to measure ability?"
+ },
+ {
+  "id": "p3-02-05",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "Why do some students lose motivation during secondary school?"
+ },
+ {
+  "id": "p3-02-06",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "What subjects should schools add to their timetables?"
+ },
+ {
+  "id": "p3-02-07",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "How has the internet changed the role of the teacher?"
+ },
+ {
+  "id": "p3-02-08",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "Is it better to educate boys and girls together or separately?"
+ },
+ {
+  "id": "p3-02-09",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "What are the advantages and drawbacks of private schools?"
+ },
+ {
+  "id": "p3-02-10",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "Should children learn a second language from a very early age?"
+ },
+ {
+  "id": "p3-02-11",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "How much influence should parents have over what is taught?"
+ },
+ {
+  "id": "p3-02-12",
+  "part": 3,
+  "topic": "Education",
+  "level": "Easy",
+  "text": "Why do some countries achieve better school results than others?"
+ },
+ {
+  "id": "p3-02-13",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "Can creativity be taught, or is it something people are born with?"
+ },
+ {
+  "id": "p3-02-14",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "What would happen if homework were abolished?"
+ },
+ {
+  "id": "p3-02-15",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "How important is a degree for getting a good job nowadays?"
+ },
+ {
+  "id": "p3-02-16",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "Should teachers be paid according to their students' results?"
+ },
+ {
+  "id": "p3-02-17",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "How can schools support children who learn more slowly?"
+ },
+ {
+  "id": "p3-02-18",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "Is learning from mistakes encouraged enough in classrooms?"
+ },
+ {
+  "id": "p3-02-19",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "What are the risks of relying on private tutoring?"
+ },
+ {
+  "id": "p3-02-20",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "How might classrooms look fifty years from now?"
+ },
+ {
+  "id": "p3-02-21",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "Why do many adults return to study later in life?"
+ },
+ {
+  "id": "p3-02-22",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "Should schools teach students how to manage money?"
+ },
+ {
+  "id": "p3-02-23",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "Compare learning in a group with learning alone."
+ },
+ {
+  "id": "p3-02-24",
+  "part": 3,
+  "topic": "Education",
+  "level": "Intermediate",
+  "text": "To what extent should students choose their own subjects?"
+ },
+ {
+  "id": "p3-02-25",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "Do competitions between pupils help or harm learning?"
+ },
+ {
+  "id": "p3-02-26",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "What is the value of studying history?"
+ },
+ {
+  "id": "p3-02-27",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "Why are some subjects considered more prestigious than others?"
+ },
+ {
+  "id": "p3-02-28",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "How can universities better prepare graduates for work?"
+ },
+ {
+  "id": "p3-02-29",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "Is studying abroad worth the cost?"
+ },
+ {
+  "id": "p3-02-30",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "Should physical education be assessed like other subjects?"
+ },
+ {
+  "id": "p3-02-31",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "How does a child's home environment affect school success?"
+ },
+ {
+  "id": "p3-02-32",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "Will online degrees ever be as respected as traditional ones?"
+ },
+ {
+  "id": "p3-02-33",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "Is discipline in schools too strict or not strict enough?"
+ },
+ {
+  "id": "p3-02-34",
+  "part": 3,
+  "topic": "Education",
+  "level": "Advanced",
+  "text": "What is the real purpose of education, in your view?"
+ },
+ {
+  "id": "p3-03-01",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Which invention of recent decades has changed daily life the most?"
+ },
+ {
+  "id": "p3-03-02",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Why do some people resist new technology?"
+ },
+ {
+  "id": "p3-03-03",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "How will artificial intelligence affect the job market?"
+ },
+ {
+  "id": "p3-03-04",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Should there be an age limit for owning a smartphone?"
+ },
+ {
+  "id": "p3-03-05",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Has technology made people more or less patient?"
+ },
+ {
+  "id": "p3-03-06",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "What are the dangers of depending on navigation and search tools?"
+ },
+ {
+  "id": "p3-03-07",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Who should be responsible for protecting personal data?"
+ },
+ {
+  "id": "p3-03-08",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "How does technology affect the way families spend time together?"
+ },
+ {
+  "id": "p3-03-09",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Do you think self-driving cars will become common? Why?"
+ },
+ {
+  "id": "p3-03-10",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Should companies be required to make devices easier to repair?"
+ },
+ {
+  "id": "p3-03-11",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "How can elderly people be helped to use digital services?"
+ },
+ {
+  "id": "p3-03-12",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "What are the ethical problems of facial recognition?"
+ },
+ {
+  "id": "p3-03-13",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Is it a good thing that shops and banks are replacing staff with machines?"
+ },
+ {
+  "id": "p3-03-14",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "How has technology changed the way people solve problems?"
+ },
+ {
+  "id": "p3-03-15",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Will printed money disappear completely?"
+ },
+ {
+  "id": "p3-03-16",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "What might homes be able to do for their owners in the future?"
+ },
+ {
+  "id": "p3-03-17",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Why do people queue to buy the latest model of a device?"
+ },
+ {
+  "id": "p3-03-18",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Does technology widen the gap between rich and poor?"
+ },
+ {
+  "id": "p3-03-19",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Should robots be used to care for the elderly?"
+ },
+ {
+  "id": "p3-03-20",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "How reliable is information produced by computer programs?"
+ },
+ {
+  "id": "p3-03-21",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Compare the effects of the printing press and the internet."
+ },
+ {
+  "id": "p3-03-22",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Are there areas of life where technology should not be used?"
+ },
+ {
+  "id": "p3-03-23",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "How could technology help people with disabilities?"
+ },
+ {
+  "id": "p3-03-24",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "What problems can arise when work is always available on a phone?"
+ },
+ {
+  "id": "p3-03-25",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Do technology companies have too much power?"
+ },
+ {
+  "id": "p3-03-26",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Is it possible to live without digital technology today?"
+ },
+ {
+  "id": "p3-03-27",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "How might technology change medicine?"
+ },
+ {
+  "id": "p3-03-28",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Why are some video games so difficult to stop playing?"
+ },
+ {
+  "id": "p3-03-29",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Should governments fund research into new technology or leave it to firms?"
+ },
+ {
+  "id": "p3-03-30",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "How does technology influence what people remember?"
+ },
+ {
+  "id": "p3-03-31",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "What would happen to businesses if the internet stopped for a week?"
+ },
+ {
+  "id": "p3-03-32",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Will people always prefer face-to-face meetings?"
+ },
+ {
+  "id": "p3-03-33",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "How can children be taught to stay safe online?"
+ },
+ {
+  "id": "p3-03-34",
+  "part": 3,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Is technological progress always the same as human progress?"
+ },
+ {
+  "id": "p3-04-01",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "Why do many people know about pollution but do little about it?"
+ },
+ {
+  "id": "p3-04-02",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "Should governments tax products that harm the environment?"
+ },
+ {
+  "id": "p3-04-03",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "How effective are individual actions compared with industrial change?"
+ },
+ {
+  "id": "p3-04-04",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "What are the consequences of losing forests?"
+ },
+ {
+  "id": "p3-04-05",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "How can cities cut the amount of waste they produce?"
+ },
+ {
+  "id": "p3-04-06",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "Is economic growth compatible with protecting nature?"
+ },
+ {
+  "id": "p3-04-07",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "Why is it difficult for countries to agree on climate policy?"
+ },
+ {
+  "id": "p3-04-08",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "Should private cars be banned from city centres?"
+ },
+ {
+  "id": "p3-04-09",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "How might water shortages affect international relations?"
+ },
+ {
+  "id": "p3-04-10",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "What are the arguments for and against nuclear power?"
+ },
+ {
+  "id": "p3-04-11",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "Is it important to save every endangered species? Why?"
+ },
+ {
+  "id": "p3-04-12",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Easy",
+  "text": "How can schools encourage environmental responsibility?"
+ },
+ {
+  "id": "p3-04-13",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Do advertisements that claim to be green mislead customers?"
+ },
+ {
+  "id": "p3-04-14",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Should wealthy nations pay poorer ones to preserve natural areas?"
+ },
+ {
+  "id": "p3-04-15",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "How has farming changed the natural landscape?"
+ },
+ {
+  "id": "p3-04-16",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "What would persuade more people to use public transport?"
+ },
+ {
+  "id": "p3-04-17",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Should air travel be made more expensive?"
+ },
+ {
+  "id": "p3-04-18",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "How could rising temperatures change where people live?"
+ },
+ {
+  "id": "p3-04-19",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "What role can scientists play in persuading the public?"
+ },
+ {
+  "id": "p3-04-20",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Are electric vehicles a complete solution to transport pollution?"
+ },
+ {
+  "id": "p3-04-21",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Why is plastic so hard to give up?"
+ },
+ {
+  "id": "p3-04-22",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Is tourism a threat or a help to fragile environments?"
+ },
+ {
+  "id": "p3-04-23",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "How should the loss of a sea or lake be addressed by a region?"
+ },
+ {
+  "id": "p3-04-24",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Intermediate",
+  "text": "Who should pay to clean up industrial damage?"
+ },
+ {
+  "id": "p3-04-25",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "What can be learned from traditional ways of using land and water?"
+ },
+ {
+  "id": "p3-04-26",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "Should people eat less meat for environmental reasons?"
+ },
+ {
+  "id": "p3-04-27",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "How do natural disasters change public opinion?"
+ },
+ {
+  "id": "p3-04-28",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "Is it realistic to expect companies to police themselves?"
+ },
+ {
+  "id": "p3-04-29",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "How can governments balance energy needs with conservation?"
+ },
+ {
+  "id": "p3-04-30",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "What might cities look like if they were designed around nature?"
+ },
+ {
+  "id": "p3-04-31",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "Do you think future generations will judge us harshly? Why?"
+ },
+ {
+  "id": "p3-04-32",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "How important are international organisations in protecting the oceans?"
+ },
+ {
+  "id": "p3-04-33",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "Would rationing resources ever be acceptable?"
+ },
+ {
+  "id": "p3-04-34",
+  "part": 3,
+  "topic": "Environment",
+  "level": "Advanced",
+  "text": "Are you optimistic about solving environmental problems?"
+ },
+ {
+  "id": "p3-05-01",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Why is it important to preserve traditional customs?"
+ },
+ {
+  "id": "p3-05-02",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "How does a language reflect the culture of its speakers?"
+ },
+ {
+  "id": "p3-05-03",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Should governments spend money on museums and theatres?"
+ },
+ {
+  "id": "p3-05-04",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Are local crafts likely to survive mass production?"
+ },
+ {
+  "id": "p3-05-05",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "How do festivals benefit a community?"
+ },
+ {
+  "id": "p3-05-06",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "What happens to a culture when its language disappears?"
+ },
+ {
+  "id": "p3-05-07",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Is it possible to appreciate another culture without speaking its language?"
+ },
+ {
+  "id": "p3-05-08",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Should historical objects be returned to their countries of origin?"
+ },
+ {
+  "id": "p3-05-09",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "How has food become part of national identity?"
+ },
+ {
+  "id": "p3-05-10",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Why do younger people sometimes reject traditions?"
+ },
+ {
+  "id": "p3-05-11",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "Can modern art be as valuable as classical art?"
+ },
+ {
+  "id": "p3-05-12",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Easy",
+  "text": "How do films shape the way foreigners see a country?"
+ },
+ {
+  "id": "p3-05-13",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Should art be taught to every child?"
+ },
+ {
+  "id": "p3-05-14",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "What is the difference between popular culture and traditional culture?"
+ },
+ {
+  "id": "p3-05-15",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Do tourists help to keep traditions alive or turn them into performances?"
+ },
+ {
+  "id": "p3-05-16",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "How are wedding customs changing?"
+ },
+ {
+  "id": "p3-05-17",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Why do some songs or stories last for centuries?"
+ },
+ {
+  "id": "p3-05-18",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Should entry to museums be free?"
+ },
+ {
+  "id": "p3-05-19",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "How does religion or belief influence public customs?"
+ },
+ {
+  "id": "p3-05-20",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Is it acceptable for artists to borrow from other cultures?"
+ },
+ {
+  "id": "p3-05-21",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "What makes a building culturally significant?"
+ },
+ {
+  "id": "p3-05-22",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "How do proverbs and folk tales pass on values?"
+ },
+ {
+  "id": "p3-05-23",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Will national cultures become more alike in the future?"
+ },
+ {
+  "id": "p3-05-24",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Intermediate",
+  "text": "Why do people abroad often become more attached to their own traditions?"
+ },
+ {
+  "id": "p3-05-25",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "Should public money support artists who are not popular?"
+ },
+ {
+  "id": "p3-05-26",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "How does clothing express cultural identity?"
+ },
+ {
+  "id": "p3-05-27",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "Has the meaning of major holidays become commercial?"
+ },
+ {
+  "id": "p3-05-28",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "What can older people teach about culture that books cannot?"
+ },
+ {
+  "id": "p3-05-29",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "How do table manners differ and why do they matter?"
+ },
+ {
+  "id": "p3-05-30",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "Is reading literature still important for cultural knowledge?"
+ },
+ {
+  "id": "p3-05-31",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "How can a country promote its culture internationally?"
+ },
+ {
+  "id": "p3-05-32",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "Should some traditions be abandoned?"
+ },
+ {
+  "id": "p3-05-33",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "Why are celebrations of national history sometimes controversial?"
+ },
+ {
+  "id": "p3-05-34",
+  "part": 3,
+  "topic": "Culture",
+  "level": "Advanced",
+  "text": "How might digital archives change what a society remembers?"
+ },
+ {
+  "id": "p3-06-01",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "What should be the main priorities of a national government?"
+ },
+ {
+  "id": "p3-06-02",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "How can governments earn the trust of citizens?"
+ },
+ {
+  "id": "p3-06-03",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "Should young people be more involved in politics?"
+ },
+ {
+  "id": "p3-06-04",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "Is it better for decisions to be made locally or nationally?"
+ },
+ {
+  "id": "p3-06-05",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "What makes a law effective?"
+ },
+ {
+  "id": "p3-06-06",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "How far should the state regulate what people eat and drink?"
+ },
+ {
+  "id": "p3-06-07",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "Should governments control rent prices?"
+ },
+ {
+  "id": "p3-06-08",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "Why do some public projects cost far more than planned?"
+ },
+ {
+  "id": "p3-06-09",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "How important is transparency in public spending?"
+ },
+ {
+  "id": "p3-06-10",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "Should politicians have experience of ordinary jobs?"
+ },
+ {
+  "id": "p3-06-11",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "What are the benefits and risks of digital public services?"
+ },
+ {
+  "id": "p3-06-12",
+  "part": 3,
+  "topic": "Government",
+  "level": "Easy",
+  "text": "How should a government respond to a national emergency?"
+ },
+ {
+  "id": "p3-06-13",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Is it the state's job to make people healthier?"
+ },
+ {
+  "id": "p3-06-14",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Should public transport be free?"
+ },
+ {
+  "id": "p3-06-15",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "How can corruption be reduced?"
+ },
+ {
+  "id": "p3-06-16",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Compare the value of fines and education in changing behaviour."
+ },
+ {
+  "id": "p3-06-17",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Should governments limit what appears on the internet?"
+ },
+ {
+  "id": "p3-06-18",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "What happens when laws fall behind social change?"
+ },
+ {
+  "id": "p3-06-19",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "How much should be spent on defence compared with social services?"
+ },
+ {
+  "id": "p3-06-20",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Is a high tax rate justified if public services are excellent?"
+ },
+ {
+  "id": "p3-06-21",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Why do people often distrust official statistics?"
+ },
+ {
+  "id": "p3-06-22",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Should the voting age be lowered?"
+ },
+ {
+  "id": "p3-06-23",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "How can rural areas receive fair attention from policymakers?"
+ },
+ {
+  "id": "p3-06-24",
+  "part": 3,
+  "topic": "Government",
+  "level": "Intermediate",
+  "text": "Do international agreements limit a nation's independence too much?"
+ },
+ {
+  "id": "p3-06-25",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "What qualities should a public leader have?"
+ },
+ {
+  "id": "p3-06-26",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "Should the government support failing companies?"
+ },
+ {
+  "id": "p3-06-27",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "How could citizens have more say between elections?"
+ },
+ {
+  "id": "p3-06-28",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "Are long-term problems neglected because of short political cycles?"
+ },
+ {
+  "id": "p3-06-29",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "What is the best way to reduce youth unemployment through policy?"
+ },
+ {
+  "id": "p3-06-30",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "Should the state provide housing for those who cannot afford it?"
+ },
+ {
+  "id": "p3-06-31",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "How does a free press affect the way officials behave?"
+ },
+ {
+  "id": "p3-06-32",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "Is military or civil service a good idea for young adults?"
+ },
+ {
+  "id": "p3-06-33",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "When is it right for authorities to monitor people?"
+ },
+ {
+  "id": "p3-06-34",
+  "part": 3,
+  "topic": "Government",
+  "level": "Advanced",
+  "text": "How might government work differently in the future?"
+ },
+ {
+  "id": "p3-07-01",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "What factors make a job satisfying?"
+ },
+ {
+  "id": "p3-07-02",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Is a high salary more important than job security?"
+ },
+ {
+  "id": "p3-07-03",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "How has the relationship between employers and employees changed?"
+ },
+ {
+  "id": "p3-07-04",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Why do people change careers more often than before?"
+ },
+ {
+  "id": "p3-07-05",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "What are the pros and cons of working for oneself?"
+ },
+ {
+  "id": "p3-07-06",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Should companies allow staff to work from anywhere?"
+ },
+ {
+  "id": "p3-07-07",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Which jobs are likely to disappear, and which will grow?"
+ },
+ {
+  "id": "p3-07-08",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "How can employers prevent burnout?"
+ },
+ {
+  "id": "p3-07-09",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Is experience more valuable than qualifications?"
+ },
+ {
+  "id": "p3-07-10",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Why are some essential jobs poorly paid?"
+ },
+ {
+  "id": "p3-07-11",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "Should there be a legal limit on working hours?"
+ },
+ {
+  "id": "p3-07-12",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Easy",
+  "text": "How do first jobs shape a person's attitude to work?"
+ },
+ {
+  "id": "p3-07-13",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "What makes a good manager?"
+ },
+ {
+  "id": "p3-07-14",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "Are job interviews a reliable way to choose staff?"
+ },
+ {
+  "id": "p3-07-15",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "How does unemployment affect people beyond their finances?"
+ },
+ {
+  "id": "p3-07-16",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "Should employers consider age when hiring?"
+ },
+ {
+  "id": "p3-07-17",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "What obstacles do women still face at work?"
+ },
+ {
+  "id": "p3-07-18",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "Why do some graduates struggle to find suitable work?"
+ },
+ {
+  "id": "p3-07-19",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "Is it wise to mix friendship with business?"
+ },
+ {
+  "id": "p3-07-20",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "How important is it to continue training throughout a career?"
+ },
+ {
+  "id": "p3-07-21",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "Would people work if they did not need money?"
+ },
+ {
+  "id": "p3-07-22",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "Compare working for a large company with working for a small one."
+ },
+ {
+  "id": "p3-07-23",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "How should pay be decided within an organisation?"
+ },
+ {
+  "id": "p3-07-24",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Intermediate",
+  "text": "What is the effect of long commutes on workers?"
+ },
+ {
+  "id": "p3-07-25",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "Should internships always be paid?"
+ },
+ {
+  "id": "p3-07-26",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "Why do many young people want to start businesses?"
+ },
+ {
+  "id": "p3-07-27",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "How can workplaces include people with disabilities?"
+ },
+ {
+  "id": "p3-07-28",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "At what age should people be able to retire?"
+ },
+ {
+  "id": "p3-07-29",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "Does competition between colleagues improve performance?"
+ },
+ {
+  "id": "p3-07-30",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "How might a four-day week affect productivity?"
+ },
+ {
+  "id": "p3-07-31",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "Should people choose careers for passion or for practicality?"
+ },
+ {
+  "id": "p3-07-32",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "Why is teamwork emphasised so much by employers?"
+ },
+ {
+  "id": "p3-07-33",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "How has remote work affected city centres?"
+ },
+ {
+  "id": "p3-07-34",
+  "part": 3,
+  "topic": "Employment",
+  "level": "Advanced",
+  "text": "What will job security mean in the future?"
+ },
+ {
+  "id": "p3-08-01",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Why do some people find change harder than others?"
+ },
+ {
+  "id": "p3-08-02",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Is personality mainly shaped by genes or by experience?"
+ },
+ {
+  "id": "p3-08-03",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "What motivates people more: rewards or personal interest?"
+ },
+ {
+  "id": "p3-08-04",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Why do people often follow the crowd?"
+ },
+ {
+  "id": "p3-08-05",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "How do first impressions influence our judgement?"
+ },
+ {
+  "id": "p3-08-06",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Can happiness be measured? Why or why not?"
+ },
+ {
+  "id": "p3-08-07",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Why do people put off important tasks?"
+ },
+ {
+  "id": "p3-08-08",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "How can parents help children build confidence?"
+ },
+ {
+  "id": "p3-08-09",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Why do some people enjoy taking risks?"
+ },
+ {
+  "id": "p3-08-10",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "How does stress affect decision-making?"
+ },
+ {
+  "id": "p3-08-11",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Do possessions make people happier in the long term?"
+ },
+ {
+  "id": "p3-08-12",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Easy",
+  "text": "Why is it so difficult to break a habit?"
+ },
+ {
+  "id": "p3-08-13",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Are optimists more successful than pessimists?"
+ },
+ {
+  "id": "p3-08-14",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "How do colours and spaces affect people's mood?"
+ },
+ {
+  "id": "p3-08-15",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Why do memories of the same event differ between people?"
+ },
+ {
+  "id": "p3-08-16",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Is it healthy to compare yourself with others?"
+ },
+ {
+  "id": "p3-08-17",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "What makes some people more resilient after failure?"
+ },
+ {
+  "id": "p3-08-18",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Why do people feel nervous about speaking in public?"
+ },
+ {
+  "id": "p3-08-19",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Can too much choice make people less satisfied?"
+ },
+ {
+  "id": "p3-08-20",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "How does praise affect behaviour?"
+ },
+ {
+  "id": "p3-08-21",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Why are people attracted to frightening films or stories?"
+ },
+ {
+  "id": "p3-08-22",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Is it possible to change one's character as an adult?"
+ },
+ {
+  "id": "p3-08-23",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "Why do people sometimes help strangers at a cost to themselves?"
+ },
+ {
+  "id": "p3-08-24",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Intermediate",
+  "text": "What role does curiosity play in success?"
+ },
+ {
+  "id": "p3-08-25",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "How does music or silence affect concentration?"
+ },
+ {
+  "id": "p3-08-26",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "Why do some people need more time alone than others?"
+ },
+ {
+  "id": "p3-08-27",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "How accurate are we at judging our own abilities?"
+ },
+ {
+  "id": "p3-08-28",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "Why do advertisements that use emotion work so well?"
+ },
+ {
+  "id": "p3-08-29",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "Is patience a skill that can be developed?"
+ },
+ {
+  "id": "p3-08-30",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "Why do people believe information that confirms their opinions?"
+ },
+ {
+  "id": "p3-08-31",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "How does nostalgia affect the way people see the past?"
+ },
+ {
+  "id": "p3-08-32",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "Should schools teach children how to manage emotions?"
+ },
+ {
+  "id": "p3-08-33",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "What effect can a clear goal have on a person?"
+ },
+ {
+  "id": "p3-08-34",
+  "part": 3,
+  "topic": "Psychology",
+  "level": "Advanced",
+  "text": "Why is it often easier to give advice than to follow it?"
+ },
+ {
+  "id": "p3-09-01",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "What helps a friendship survive over long distances?"
+ },
+ {
+  "id": "p3-09-02",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "Why do some family relationships become difficult?"
+ },
+ {
+  "id": "p3-09-03",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "How has the way people meet partners changed?"
+ },
+ {
+  "id": "p3-09-04",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "What is the best way to settle a disagreement?"
+ },
+ {
+  "id": "p3-09-05",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "Is honesty always the best policy between friends?"
+ },
+ {
+  "id": "p3-09-06",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "How do relationships between parents and children change with age?"
+ },
+ {
+  "id": "p3-09-07",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "Why might someone prefer to live alone?"
+ },
+ {
+  "id": "p3-09-08",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "What role do grandparents play in raising children?"
+ },
+ {
+  "id": "p3-09-09",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "Are online friendships as meaningful as face-to-face ones?"
+ },
+ {
+  "id": "p3-09-10",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "How important is it to get on with colleagues?"
+ },
+ {
+  "id": "p3-09-11",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "Why do people drift apart after leaving school?"
+ },
+ {
+  "id": "p3-09-12",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Easy",
+  "text": "Do busy lives damage relationships?"
+ },
+ {
+  "id": "p3-09-13",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "What can neighbours do to build trust?"
+ },
+ {
+  "id": "p3-09-14",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "Should parents be friends with their children?"
+ },
+ {
+  "id": "p3-09-15",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "How do siblings influence each other's development?"
+ },
+ {
+  "id": "p3-09-16",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "What makes a person a good listener?"
+ },
+ {
+  "id": "p3-09-17",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "Why is apologising hard for some people?"
+ },
+ {
+  "id": "p3-09-18",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "How do cultural expectations affect marriage?"
+ },
+ {
+  "id": "p3-09-19",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "Is it important for friends to share the same values?"
+ },
+ {
+  "id": "p3-09-20",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "What effect does moving house have on children's friendships?"
+ },
+ {
+  "id": "p3-09-21",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "How are household responsibilities shared differently today?"
+ },
+ {
+  "id": "p3-09-22",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "Why do some people have many acquaintances but few close friends?"
+ },
+ {
+  "id": "p3-09-23",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "How does trust develop between people?"
+ },
+ {
+  "id": "p3-09-24",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Intermediate",
+  "text": "Can a mentor be more influential than a relative?"
+ },
+ {
+  "id": "p3-09-25",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "What are the effects of phones on conversations?"
+ },
+ {
+  "id": "p3-09-26",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "How should families care for elderly members?"
+ },
+ {
+  "id": "p3-09-27",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "Why are first friendships often remembered so clearly?"
+ },
+ {
+  "id": "p3-09-28",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "Do people become less sociable as they get older?"
+ },
+ {
+  "id": "p3-09-29",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "How can jealousy damage a friendship?"
+ },
+ {
+  "id": "p3-09-30",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "What do team activities teach people about one another?"
+ },
+ {
+  "id": "p3-09-31",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "Is it possible to be close to someone you rarely see?"
+ },
+ {
+  "id": "p3-09-32",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "How might family life differ in the future?"
+ },
+ {
+  "id": "p3-09-33",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "Why do some people find it hard to ask for help?"
+ },
+ {
+  "id": "p3-09-34",
+  "part": 3,
+  "topic": "Relationships",
+  "level": "Advanced",
+  "text": "What matters more in a relationship: time or attention?"
+ },
+ {
+  "id": "p3-10-01",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "What are the main benefits of a more connected world?"
+ },
+ {
+  "id": "p3-10-02",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Who loses out from globalisation?"
+ },
+ {
+  "id": "p3-10-03",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Why do the same brands appear in cities all over the world?"
+ },
+ {
+  "id": "p3-10-04",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Is English becoming too dominant as a global language?"
+ },
+ {
+  "id": "p3-10-05",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "How does international trade affect local producers?"
+ },
+ {
+  "id": "p3-10-06",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Should countries try to be self-sufficient in food?"
+ },
+ {
+  "id": "p3-10-07",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "What are the effects of skilled people moving abroad?"
+ },
+ {
+  "id": "p3-10-08",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "How can developing economies benefit from foreign investment?"
+ },
+ {
+  "id": "p3-10-09",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Are multinational companies more powerful than some governments?"
+ },
+ {
+  "id": "p3-10-10",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Does global travel make people more tolerant?"
+ },
+ {
+  "id": "p3-10-11",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "How did recent global crises expose weaknesses in supply chains?"
+ },
+ {
+  "id": "p3-10-12",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Easy",
+  "text": "Should governments protect domestic industries with tariffs?"
+ },
+ {
+  "id": "p3-10-13",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "How does international education change students' outlook?"
+ },
+ {
+  "id": "p3-10-14",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "Is a global culture emerging?"
+ },
+ {
+  "id": "p3-10-15",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "What responsibilities do rich countries have towards poorer ones?"
+ },
+ {
+  "id": "p3-10-16",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "How has the internet changed who can sell to whom?"
+ },
+ {
+  "id": "p3-10-17",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "Why do some people oppose foreign influence?"
+ },
+ {
+  "id": "p3-10-18",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "Can global problems be solved by nations acting alone?"
+ },
+ {
+  "id": "p3-10-19",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "How might landlocked countries overcome trade disadvantages?"
+ },
+ {
+  "id": "p3-10-20",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "What effect does migration have on host communities?"
+ },
+ {
+  "id": "p3-10-21",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "Is cheap imported clothing good for consumers overall?"
+ },
+ {
+  "id": "p3-10-22",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "How does working for a foreign company differ from working for a local one?"
+ },
+ {
+  "id": "p3-10-23",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "Will local languages survive global media?"
+ },
+ {
+  "id": "p3-10-24",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Intermediate",
+  "text": "Should international companies adapt their products to each market?"
+ },
+ {
+  "id": "p3-10-25",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "How does tourism connect or divide cultures?"
+ },
+ {
+  "id": "p3-10-26",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "What can countries learn from one another's public services?"
+ },
+ {
+  "id": "p3-10-27",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "Is remote work creating a single global job market?"
+ },
+ {
+  "id": "p3-10-28",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "How does sport contribute to international understanding?"
+ },
+ {
+  "id": "p3-10-29",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "Could the world become less globalised in the future?"
+ },
+ {
+  "id": "p3-10-30",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "Why is it hard to enforce international rules?"
+ },
+ {
+  "id": "p3-10-31",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "How do exchange programmes benefit a country?"
+ },
+ {
+  "id": "p3-10-32",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "Do global news stories distract people from local issues?"
+ },
+ {
+  "id": "p3-10-33",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "Should there be one world currency?"
+ },
+ {
+  "id": "p3-10-34",
+  "part": 3,
+  "topic": "Globalization",
+  "level": "Advanced",
+  "text": "Is globalisation inevitable, in your opinion?"
+ },
+ {
+  "id": "p3-11-01",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "How has the way people get news changed?"
+ },
+ {
+  "id": "p3-11-02",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Why does bad news attract more attention than good news?"
+ },
+ {
+  "id": "p3-11-03",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "How can readers judge whether a source is reliable?"
+ },
+ {
+  "id": "p3-11-04",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Should social media companies remove false information?"
+ },
+ {
+  "id": "p3-11-05",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Do journalists have a right to report on private lives?"
+ },
+ {
+  "id": "p3-11-06",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "What effect does advertising have on children?"
+ },
+ {
+  "id": "p3-11-07",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Why are celebrities' opinions so influential?"
+ },
+ {
+  "id": "p3-11-08",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Will printed newspapers survive?"
+ },
+ {
+  "id": "p3-11-09",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "How do algorithms shape what people see?"
+ },
+ {
+  "id": "p3-11-10",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Is public broadcasting still necessary?"
+ },
+ {
+  "id": "p3-11-11",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Can the media influence election results?"
+ },
+ {
+  "id": "p3-11-12",
+  "part": 3,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Why do reality shows remain popular?"
+ },
+ {
+  "id": "p3-11-13",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Should violent content be restricted?"
+ },
+ {
+  "id": "p3-11-14",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "How does the portrayal of success in media affect young people?"
+ },
+ {
+  "id": "p3-11-15",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "What is the difference between reporting facts and offering opinion?"
+ },
+ {
+  "id": "p3-11-16",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Do people spend too much time watching videos?"
+ },
+ {
+  "id": "p3-11-17",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "How have influencers changed marketing?"
+ },
+ {
+  "id": "p3-11-18",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Should news be free to access?"
+ },
+ {
+  "id": "p3-11-19",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Why do rumours spread so quickly online?"
+ },
+ {
+  "id": "p3-11-20",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "How might documentaries change public attitudes?"
+ },
+ {
+  "id": "p3-11-21",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Is it important for children to study media critically?"
+ },
+ {
+  "id": "p3-11-22",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Do headlines often mislead readers?"
+ },
+ {
+  "id": "p3-11-23",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "How are sports affected by television money?"
+ },
+ {
+  "id": "p3-11-24",
+  "part": 3,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Should anonymous comments be allowed online?"
+ },
+ {
+  "id": "p3-11-25",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Compare the influence of films and books on public opinion."
+ },
+ {
+  "id": "p3-11-26",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "What makes an advertisement memorable?"
+ },
+ {
+  "id": "p3-11-27",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Are podcasts changing how people learn?"
+ },
+ {
+  "id": "p3-11-28",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "How can local media survive competition from global platforms?"
+ },
+ {
+  "id": "p3-11-29",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Should there be limits on advertising in public spaces?"
+ },
+ {
+  "id": "p3-11-30",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "How does the media treat scientific discoveries?"
+ },
+ {
+  "id": "p3-11-31",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Why do people share content they have not read?"
+ },
+ {
+  "id": "p3-11-32",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Has the public become more sceptical of the media?"
+ },
+ {
+  "id": "p3-11-33",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "How responsible are viewers for the quality of television?"
+ },
+ {
+  "id": "p3-11-34",
+  "part": 3,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "What will entertainment look like in twenty years?"
+ },
+ {
+  "id": "p3-12-01",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Why do prices rise, and who suffers most when they do?"
+ },
+ {
+  "id": "p3-12-02",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Should schools teach the basics of economics?"
+ },
+ {
+  "id": "p3-12-03",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Is saving more sensible than spending for a country's economy?"
+ },
+ {
+  "id": "p3-12-04",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "How does easy credit affect households?"
+ },
+ {
+  "id": "p3-12-05",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Why are houses so expensive in many cities?"
+ },
+ {
+  "id": "p3-12-06",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "What are the advantages of small businesses to an economy?"
+ },
+ {
+  "id": "p3-12-07",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Should there be a minimum wage?"
+ },
+ {
+  "id": "p3-12-08",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "How can a country reduce its dependence on one export?"
+ },
+ {
+  "id": "p3-12-09",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Is it fair that top executives earn many times more than their staff?"
+ },
+ {
+  "id": "p3-12-10",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "Why do consumers pay more for brand names?"
+ },
+ {
+  "id": "p3-12-11",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "What effect will cashless payment have on spending habits?"
+ },
+ {
+  "id": "p3-12-12",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Easy",
+  "text": "How does infrastructure contribute to economic growth?"
+ },
+ {
+  "id": "p3-12-13",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Should luxury goods be taxed more heavily?"
+ },
+ {
+  "id": "p3-12-14",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Can money motivate people indefinitely?"
+ },
+ {
+  "id": "p3-12-15",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Why do some countries remain poor despite natural resources?"
+ },
+ {
+  "id": "p3-12-16",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "How do interest rates influence ordinary people?"
+ },
+ {
+  "id": "p3-12-17",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Is owning a home better than renting one?"
+ },
+ {
+  "id": "p3-12-18",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "What role does tourism play in national income?"
+ },
+ {
+  "id": "p3-12-19",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Should governments support farmers financially?"
+ },
+ {
+  "id": "p3-12-20",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "How might automation affect the distribution of wealth?"
+ },
+ {
+  "id": "p3-12-21",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Why do people buy insurance, and why do some avoid it?"
+ },
+ {
+  "id": "p3-12-22",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "Is a second-hand economy good or bad for growth?"
+ },
+ {
+  "id": "p3-12-23",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "How does education spending pay off economically?"
+ },
+ {
+  "id": "p3-12-24",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Intermediate",
+  "text": "What happens when a major employer leaves a town?"
+ },
+ {
+  "id": "p3-12-25",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "Are sharing services replacing ownership?"
+ },
+ {
+  "id": "p3-12-26",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "Why do some people take on debt for celebrations?"
+ },
+ {
+  "id": "p3-12-27",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "How can young people be encouraged to save?"
+ },
+ {
+  "id": "p3-12-28",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "Is economic growth a good measure of wellbeing?"
+ },
+ {
+  "id": "p3-12-29",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "What are the risks of investing money you cannot afford to lose?"
+ },
+ {
+  "id": "p3-12-30",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "How do seasonal changes affect businesses?"
+ },
+ {
+  "id": "p3-12-31",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "Should essential goods have controlled prices?"
+ },
+ {
+  "id": "p3-12-32",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "Why are international currencies important for trade?"
+ },
+ {
+  "id": "p3-12-33",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "Would a basic income for all be a good idea?"
+ },
+ {
+  "id": "p3-12-34",
+  "part": 3,
+  "topic": "Economics",
+  "level": "Advanced",
+  "text": "How will people's spending priorities change?"
+ },
+ {
+  "id": "p3-13-01",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "What are the biggest differences between your generation and your parents'?"
+ },
+ {
+  "id": "p3-13-02",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "Why do generations often misunderstand each other?"
+ },
+ {
+  "id": "p3-13-03",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "What can young people learn from older people?"
+ },
+ {
+  "id": "p3-13-04",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "What can older people learn from the young?"
+ },
+ {
+  "id": "p3-13-05",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "Are young people today under more pressure than in the past?"
+ },
+ {
+  "id": "p3-13-06",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "How have attitudes to marriage changed between generations?"
+ },
+ {
+  "id": "p3-13-07",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "Should older workers retire to make room for younger ones?"
+ },
+ {
+  "id": "p3-13-08",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "How do childhood experiences differ now from fifty years ago?"
+ },
+ {
+  "id": "p3-13-09",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "Why do older people often prefer familiar things?"
+ },
+ {
+  "id": "p3-13-10",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "Is respect for elders declining?"
+ },
+ {
+  "id": "p3-13-11",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "How does each generation's view of money differ?"
+ },
+ {
+  "id": "p3-13-12",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Easy",
+  "text": "Will today's children be better off than their parents?"
+ },
+ {
+  "id": "p3-13-13",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "How can schools and care homes bring age groups together?"
+ },
+ {
+  "id": "p3-13-14",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "Why does popular music divide generations?"
+ },
+ {
+  "id": "p3-13-15",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "Who finds it easier to change opinion, the young or the old?"
+ },
+ {
+  "id": "p3-13-16",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "How are career expectations different for young adults?"
+ },
+ {
+  "id": "p3-13-17",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "What do families lose when generations live far apart?"
+ },
+ {
+  "id": "p3-13-18",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "Should society listen more to young people on long-term issues?"
+ },
+ {
+  "id": "p3-13-19",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "How has parenting style changed?"
+ },
+ {
+  "id": "p3-13-20",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "Do young people value privacy less?"
+ },
+ {
+  "id": "p3-13-21",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "Why do some traditions skip a generation and then return?"
+ },
+ {
+  "id": "p3-13-22",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "What challenges do people caring for both children and parents face?"
+ },
+ {
+  "id": "p3-13-23",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "How is retirement likely to change?"
+ },
+ {
+  "id": "p3-13-24",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Intermediate",
+  "text": "Are labels for generations useful or misleading?"
+ },
+ {
+  "id": "p3-13-25",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "What skills did grandparents have that are now rare?"
+ },
+ {
+  "id": "p3-13-26",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "How do health and lifestyle expectations differ by age?"
+ },
+ {
+  "id": "p3-13-27",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "Why are teenagers often keen to be independent?"
+ },
+ {
+  "id": "p3-13-28",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "At what age does a person become truly adult?"
+ },
+ {
+  "id": "p3-13-29",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "How should the costs of an ageing society be shared?"
+ },
+ {
+  "id": "p3-13-30",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "Do older people make better leaders?"
+ },
+ {
+  "id": "p3-13-31",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "How might the next generation criticise ours?"
+ },
+ {
+  "id": "p3-13-32",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "Does technology connect or separate different age groups?"
+ },
+ {
+  "id": "p3-13-33",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "What values do you think stay the same across generations?"
+ },
+ {
+  "id": "p3-13-34",
+  "part": 3,
+  "topic": "Generations",
+  "level": "Advanced",
+  "text": "Why do people romanticise the time when they were young?"
+ },
+ {
+  "id": "p3-14-01",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Why should ordinary people understand basic science?"
+ },
+ {
+  "id": "p3-14-02",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "How can more students be attracted to scientific careers?"
+ },
+ {
+  "id": "p3-14-03",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Should governments fund research with no obvious practical use?"
+ },
+ {
+  "id": "p3-14-04",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Is space exploration worth its cost?"
+ },
+ {
+  "id": "p3-14-05",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "What ethical limits should apply to genetic research?"
+ },
+ {
+  "id": "p3-14-06",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Why are some people suspicious of scientific advice?"
+ },
+ {
+  "id": "p3-14-07",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "How has science changed our understanding of health?"
+ },
+ {
+  "id": "p3-14-08",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Should animals be used in research?"
+ },
+ {
+  "id": "p3-14-09",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Which scientific problem should be given priority?"
+ },
+ {
+  "id": "p3-14-10",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Do scientists have a duty to consider how discoveries are used?"
+ },
+ {
+  "id": "p3-14-11",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "How is science presented differently in films and in reality?"
+ },
+ {
+  "id": "p3-14-12",
+  "part": 3,
+  "topic": "Science",
+  "level": "Easy",
+  "text": "Why does it take so long for research to benefit the public?"
+ },
+ {
+  "id": "p3-14-13",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Can science answer moral questions?"
+ },
+ {
+  "id": "p3-14-14",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "What role does chance play in discovery?"
+ },
+ {
+  "id": "p3-14-15",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Is international cooperation essential for major research?"
+ },
+ {
+  "id": "p3-14-16",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Should private companies own the results of scientific work?"
+ },
+ {
+  "id": "p3-14-17",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "How can scientists explain uncertainty to the public?"
+ },
+ {
+  "id": "p3-14-18",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Will humans ever live on another planet?"
+ },
+ {
+  "id": "p3-14-19",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "What are the risks of editing the genes of crops?"
+ },
+ {
+  "id": "p3-14-20",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "How important are practical experiments in school?"
+ },
+ {
+  "id": "p3-14-21",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Why are women underrepresented in some scientific fields?"
+ },
+ {
+  "id": "p3-14-22",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Could machines make discoveries on their own?"
+ },
+ {
+  "id": "p3-14-23",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "How do ancient scholars' achievements influence a nation's identity?"
+ },
+ {
+  "id": "p3-14-24",
+  "part": 3,
+  "topic": "Science",
+  "level": "Intermediate",
+  "text": "Should everyone's health data be available for research?"
+ },
+ {
+  "id": "p3-14-25",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "What might be possible in medicine within fifty years?"
+ },
+ {
+  "id": "p3-14-26",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "Is curiosity or necessity the stronger driver of invention?"
+ },
+ {
+  "id": "p3-14-27",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "How should society respond to research that could be dangerous?"
+ },
+ {
+  "id": "p3-14-28",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "Do people trust doctors more than other scientists? Why?"
+ },
+ {
+  "id": "p3-14-29",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "How does scientific progress affect employment?"
+ },
+ {
+  "id": "p3-14-30",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "Are famous individuals or teams more important to science?"
+ },
+ {
+  "id": "p3-14-31",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "What happens when new evidence contradicts an accepted theory?"
+ },
+ {
+  "id": "p3-14-32",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "How can rural schools improve science teaching?"
+ },
+ {
+  "id": "p3-14-33",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "Should scientific journals be free to read?"
+ },
+ {
+  "id": "p3-14-34",
+  "part": 3,
+  "topic": "Science",
+  "level": "Advanced",
+  "text": "Do you think science will solve climate change?"
+ },
+ {
+  "id": "p3-15-01",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "Why do so many people move from the countryside to cities?"
+ },
+ {
+  "id": "p3-15-02",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "What makes a city a pleasant place to live?"
+ },
+ {
+  "id": "p3-15-03",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "Should historic buildings be replaced by modern ones?"
+ },
+ {
+  "id": "p3-15-04",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "How can traffic congestion be reduced?"
+ },
+ {
+  "id": "p3-15-05",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "Is building upwards better than spreading outwards?"
+ },
+ {
+  "id": "p3-15-06",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "What are the effects of rapid construction on residents?"
+ },
+ {
+  "id": "p3-15-07",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "How important are parks in crowded areas?"
+ },
+ {
+  "id": "p3-15-08",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "Should cities be designed for pedestrians rather than cars?"
+ },
+ {
+  "id": "p3-15-09",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "How can affordable housing be provided in growing cities?"
+ },
+ {
+  "id": "p3-15-10",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "What problems arise when villages lose their young people?"
+ },
+ {
+  "id": "p3-15-11",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "Are planned new cities a good solution to overcrowding?"
+ },
+ {
+  "id": "p3-15-12",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Easy",
+  "text": "Who should decide how a neighbourhood is redeveloped?"
+ },
+ {
+  "id": "p3-15-13",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "How do public squares influence social life?"
+ },
+ {
+  "id": "p3-15-14",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "What can be done to make streets safer at night?"
+ },
+ {
+  "id": "p3-15-15",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "Should governments move offices out of the capital?"
+ },
+ {
+  "id": "p3-15-16",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "How might cities cope with extreme heat?"
+ },
+ {
+  "id": "p3-15-17",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "Do large shopping centres damage traditional markets?"
+ },
+ {
+  "id": "p3-15-18",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "How should cities accommodate people with limited mobility?"
+ },
+ {
+  "id": "p3-15-19",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "Why do some urban areas decline?"
+ },
+ {
+  "id": "p3-15-20",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "What are the benefits of a metro system?"
+ },
+ {
+  "id": "p3-15-21",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "Is it important for a city to have a recognisable character?"
+ },
+ {
+  "id": "p3-15-22",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "How can noise in cities be controlled?"
+ },
+ {
+  "id": "p3-15-23",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "Should there be limits on the growth of a capital city?"
+ },
+ {
+  "id": "p3-15-24",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Intermediate",
+  "text": "How does the design of housing affect family life?"
+ },
+ {
+  "id": "p3-15-25",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "What makes a public transport system successful?"
+ },
+ {
+  "id": "p3-15-26",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "Are gated communities good for society?"
+ },
+ {
+  "id": "p3-15-27",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "How can old industrial areas be reused?"
+ },
+ {
+  "id": "p3-15-28",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "Should tourists' needs influence city planning?"
+ },
+ {
+  "id": "p3-15-29",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "What services should every neighbourhood have within walking distance?"
+ },
+ {
+  "id": "p3-15-30",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "How could rural development reduce pressure on cities?"
+ },
+ {
+  "id": "p3-15-31",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "Are smart-city technologies worth the loss of privacy?"
+ },
+ {
+  "id": "p3-15-32",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "How does the cost of city living affect young people?"
+ },
+ {
+  "id": "p3-15-33",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "What will the cities of the future need most?"
+ },
+ {
+  "id": "p3-15-34",
+  "part": 3,
+  "topic": "Urban Development",
+  "level": "Advanced",
+  "text": "Would you say cities make people happier or more stressed?"
+ }
+]

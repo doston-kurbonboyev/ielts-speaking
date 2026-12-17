@@ -1,0 +1,6502 @@
+[
+ {
+  "id": "p2-01-01",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe a family member you enjoy spending time with",
+  "bullets": [
+   "who this person is",
+   "what you do together",
+   "how often you see them"
+  ],
+  "closing": "and explain why you enjoy their company"
+ },
+ {
+  "id": "p2-01-02",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe a friend who makes you laugh",
+  "bullets": [
+   "how you met",
+   "what this friend is like",
+   "what they do that is funny"
+  ],
+  "closing": "and explain why this friendship matters to you"
+ },
+ {
+  "id": "p2-01-03",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe a neighbour you know well",
+  "bullets": [
+   "who the neighbour is",
+   "how you got to know them",
+   "what you talk about"
+  ],
+  "closing": "and explain what kind of neighbour they are"
+ },
+ {
+  "id": "p2-01-04",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe a teacher from your school days",
+  "bullets": [
+   "what subject they taught",
+   "what their lessons were like",
+   "something they did for you"
+  ],
+  "closing": "and explain why you still remember them"
+ },
+ {
+  "id": "p2-01-05",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe a person who cooks very well",
+  "bullets": [
+   "who this person is",
+   "what they usually cook",
+   "how they learned"
+  ],
+  "closing": "and explain why people like their food"
+ },
+ {
+  "id": "p2-01-06",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe a child you know",
+  "bullets": [
+   "who the child is",
+   "what the child likes doing",
+   "how you know them"
+  ],
+  "closing": "and explain what you find interesting about this child"
+ },
+ {
+  "id": "p2-01-07",
+  "part": 2,
+  "topic": "People",
+  "level": "Easy",
+  "text": "Describe an older person you admire",
+  "bullets": [
+   "who they are",
+   "what their life has been like",
+   "what you have learned from them"
+  ],
+  "closing": "and explain why you admire them"
+ },
+ {
+  "id": "p2-01-08",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe a person who helped you learn something",
+  "bullets": [
+   "what you wanted to learn",
+   "how this person taught you",
+   "what was difficult"
+  ],
+  "closing": "and explain how their help made a difference"
+ },
+ {
+  "id": "p2-01-09",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe someone who is very good at their job",
+  "bullets": [
+   "what the job is",
+   "how you know this person",
+   "what they do especially well"
+  ],
+  "closing": "and explain why you think they are so good at it"
+ },
+ {
+  "id": "p2-01-10",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe a person who speaks a foreign language well",
+  "bullets": [
+   "who it is",
+   "how they learned the language",
+   "when they use it"
+  ],
+  "closing": "and explain what you could learn from their method"
+ },
+ {
+  "id": "p2-01-11",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe a successful person from your country",
+  "bullets": [
+   "who they are",
+   "what they have achieved",
+   "how you heard about them"
+  ],
+  "closing": "and explain why you consider them successful"
+ },
+ {
+  "id": "p2-01-12",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe someone who often helps other people",
+  "bullets": [
+   "who this person is",
+   "what kind of help they give",
+   "a time you saw them help"
+  ],
+  "closing": "and explain why you think they behave this way"
+ },
+ {
+  "id": "p2-01-13",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe a person who made an important decision",
+  "bullets": [
+   "who they are",
+   "what the decision was",
+   "what happened afterwards"
+  ],
+  "closing": "and explain whether you think it was the right choice"
+ },
+ {
+  "id": "p2-01-14",
+  "part": 2,
+  "topic": "People",
+  "level": "Intermediate",
+  "text": "Describe a colleague or classmate you work well with",
+  "bullets": [
+   "how you know them",
+   "what you have done together",
+   "what their strengths are"
+  ],
+  "closing": "and explain why you make a good team"
+ },
+ {
+  "id": "p2-01-15",
+  "part": 2,
+  "topic": "People",
+  "level": "Advanced",
+  "text": "Describe a person whose opinion changed your mind",
+  "bullets": [
+   "who they are",
+   "what you believed before",
+   "what they said or did"
+  ],
+  "closing": "and explain why their view persuaded you"
+ },
+ {
+  "id": "p2-01-16",
+  "part": 2,
+  "topic": "People",
+  "level": "Advanced",
+  "text": "Describe someone who has overcome a serious difficulty",
+  "bullets": [
+   "who this person is",
+   "what the difficulty was",
+   "how they dealt with it"
+  ],
+  "closing": "and explain what this shows about their character"
+ },
+ {
+  "id": "p2-01-17",
+  "part": 2,
+  "topic": "People",
+  "level": "Advanced",
+  "text": "Describe a leader you find inspiring",
+  "bullets": [
+   "who the leader is",
+   "what they lead or led",
+   "what they have done"
+  ],
+  "closing": "and explain why their style of leadership impresses you"
+ },
+ {
+  "id": "p2-01-18",
+  "part": 2,
+  "topic": "People",
+  "level": "Advanced",
+  "text": "Describe a person who has an unusual way of looking at life",
+  "bullets": [
+   "how you know them",
+   "what their outlook is",
+   "an example of it in action"
+  ],
+  "closing": "and explain how it has affected your own thinking"
+ },
+ {
+  "id": "p2-01-19",
+  "part": 2,
+  "topic": "People",
+  "level": "Advanced",
+  "text": "Describe someone who is respected in your community",
+  "bullets": [
+   "who they are",
+   "what role they play",
+   "how people treat them"
+  ],
+  "closing": "and explain why they have earned this respect"
+ },
+ {
+  "id": "p2-01-20",
+  "part": 2,
+  "topic": "People",
+  "level": "Advanced",
+  "text": "Describe a person you once misjudged",
+  "bullets": [
+   "who it was",
+   "what you first thought",
+   "what changed your opinion"
+  ],
+  "closing": "and explain what the experience taught you"
+ },
+ {
+  "id": "p2-02-01",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a park or garden you like",
+  "bullets": [
+   "where it is",
+   "how often you go",
+   "what you do there"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-02-02",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a room where you feel relaxed",
+  "bullets": [
+   "where the room is",
+   "what is in it",
+   "what you do there"
+  ],
+  "closing": "and explain why it helps you relax"
+ },
+ {
+  "id": "p2-02-03",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a shop you often visit",
+  "bullets": [
+   "where it is",
+   "what it sells",
+   "how often you go there"
+  ],
+  "closing": "and explain why you choose this shop"
+ },
+ {
+  "id": "p2-02-04",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a café or restaurant you enjoy",
+  "bullets": [
+   "where it is",
+   "what you usually order",
+   "who you go with"
+  ],
+  "closing": "and explain what makes it enjoyable"
+ },
+ {
+  "id": "p2-02-05",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a market in your area",
+  "bullets": [
+   "where it is",
+   "what people can buy",
+   "what the atmosphere is like"
+  ],
+  "closing": "and explain why it is useful to local people"
+ },
+ {
+  "id": "p2-02-06",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a street you know well",
+  "bullets": [
+   "where it is",
+   "what can be seen there",
+   "why you go there"
+  ],
+  "closing": "and explain how you feel about this street"
+ },
+ {
+  "id": "p2-02-07",
+  "part": 2,
+  "topic": "Places",
+  "level": "Easy",
+  "text": "Describe a place near water you have visited",
+  "bullets": [
+   "where it is",
+   "when you went",
+   "what you did there"
+  ],
+  "closing": "and explain why you found it pleasant"
+ },
+ {
+  "id": "p2-02-08",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a library or study place you use",
+  "bullets": [
+   "where it is",
+   "what it looks like",
+   "when you use it"
+  ],
+  "closing": "and explain why it is good for concentrating"
+ },
+ {
+  "id": "p2-02-09",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a historical building you have visited",
+  "bullets": [
+   "what and where it is",
+   "what it looks like",
+   "what you learned about it"
+  ],
+  "closing": "and explain why you think it should be preserved"
+ },
+ {
+  "id": "p2-02-10",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a city you would like to live in",
+  "bullets": [
+   "which city it is",
+   "how you know about it",
+   "what you would do there"
+  ],
+  "closing": "and explain why it appeals to you"
+ },
+ {
+  "id": "p2-02-11",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a village or small town you have been to",
+  "bullets": [
+   "where it is",
+   "why you went",
+   "what life is like there"
+  ],
+  "closing": "and explain how it differs from a big city"
+ },
+ {
+  "id": "p2-02-12",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a museum or gallery that interested you",
+  "bullets": [
+   "where it is",
+   "what you saw",
+   "who you went with"
+  ],
+  "closing": "and explain why it left an impression"
+ },
+ {
+  "id": "p2-02-13",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a natural place with beautiful scenery",
+  "bullets": [
+   "where it is",
+   "when you saw it",
+   "what it looked like"
+  ],
+  "closing": "and explain how it made you feel"
+ },
+ {
+  "id": "p2-02-14",
+  "part": 2,
+  "topic": "Places",
+  "level": "Intermediate",
+  "text": "Describe a crowded place you have experienced",
+  "bullets": [
+   "where it was",
+   "why you were there",
+   "what you saw and heard"
+  ],
+  "closing": "and explain whether you would go back"
+ },
+ {
+  "id": "p2-02-15",
+  "part": 2,
+  "topic": "Places",
+  "level": "Advanced",
+  "text": "Describe a quiet place where you can think",
+  "bullets": [
+   "how you found it",
+   "where it is",
+   "what you do there"
+  ],
+  "closing": "and explain why quietness there is valuable to you"
+ },
+ {
+  "id": "p2-02-16",
+  "part": 2,
+  "topic": "Places",
+  "level": "Advanced",
+  "text": "Describe a place in your country that has changed greatly",
+  "bullets": [
+   "where it is",
+   "what it used to be like",
+   "what it is like now"
+  ],
+  "closing": "and explain whether the changes are positive"
+ },
+ {
+  "id": "p2-02-17",
+  "part": 2,
+  "topic": "Places",
+  "level": "Advanced",
+  "text": "Describe a building with unusual architecture",
+  "bullets": [
+   "where it is",
+   "what makes it unusual",
+   "what it is used for"
+  ],
+  "closing": "and explain your opinion of its design"
+ },
+ {
+  "id": "p2-02-18",
+  "part": 2,
+  "topic": "Places",
+  "level": "Advanced",
+  "text": "Describe a place that is important to your family's history",
+  "bullets": [
+   "where it is",
+   "what happened there",
+   "how you learned about it"
+  ],
+  "closing": "and explain why it still matters to your family"
+ },
+ {
+  "id": "p2-02-19",
+  "part": 2,
+  "topic": "Places",
+  "level": "Advanced",
+  "text": "Describe a public space that brings people together",
+  "bullets": [
+   "where it is",
+   "who uses it",
+   "what happens there"
+  ],
+  "closing": "and explain why it succeeds in connecting people"
+ },
+ {
+  "id": "p2-02-20",
+  "part": 2,
+  "topic": "Places",
+  "level": "Advanced",
+  "text": "Describe a place you found disappointing at first",
+  "bullets": [
+   "where it was",
+   "what you expected",
+   "what it was really like"
+  ],
+  "closing": "and explain whether your impression later changed"
+ },
+ {
+  "id": "p2-03-01",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a time you tried a new food",
+  "bullets": [
+   "what the food was",
+   "where you tried it",
+   "who was with you"
+  ],
+  "closing": "and explain whether you would eat it again"
+ },
+ {
+  "id": "p2-03-02",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a day you spent outdoors",
+  "bullets": [
+   "where you were",
+   "what you did",
+   "what the weather was like"
+  ],
+  "closing": "and explain why you remember the day"
+ },
+ {
+  "id": "p2-03-03",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a time you visited a relative",
+  "bullets": [
+   "who you visited",
+   "where they lived",
+   "what you did there"
+  ],
+  "closing": "and explain how you felt about the visit"
+ },
+ {
+  "id": "p2-03-04",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a birthday you enjoyed",
+  "bullets": [
+   "whose birthday it was",
+   "how it was celebrated",
+   "who attended"
+  ],
+  "closing": "and explain what made it enjoyable"
+ },
+ {
+  "id": "p2-03-05",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a time you got lost",
+  "bullets": [
+   "where you were",
+   "how it happened",
+   "how you found your way"
+  ],
+  "closing": "and explain how you felt during the experience"
+ },
+ {
+  "id": "p2-03-06",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a time you helped someone",
+  "bullets": [
+   "who you helped",
+   "what the problem was",
+   "what you did"
+  ],
+  "closing": "and explain how you felt afterwards"
+ },
+ {
+  "id": "p2-03-07",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Easy",
+  "text": "Describe a short trip you took recently",
+  "bullets": [
+   "where you went",
+   "how you travelled",
+   "what you did"
+  ],
+  "closing": "and explain whether it met your expectations"
+ },
+ {
+  "id": "p2-03-08",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you had to wait a long time",
+  "bullets": [
+   "what you were waiting for",
+   "where you waited",
+   "what you did meanwhile"
+  ],
+  "closing": "and explain how you felt about the delay"
+ },
+ {
+  "id": "p2-03-09",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you received good news",
+  "bullets": [
+   "what the news was",
+   "how you heard it",
+   "what you did next"
+  ],
+  "closing": "and explain why it was good news for you"
+ },
+ {
+  "id": "p2-03-10",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you learned to do something new",
+  "bullets": [
+   "what you learned",
+   "who helped you",
+   "how long it took"
+  ],
+  "closing": "and explain how useful the new skill has been"
+ },
+ {
+  "id": "p2-03-11",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you made a mistake",
+  "bullets": [
+   "what happened",
+   "why it happened",
+   "how you put it right"
+  ],
+  "closing": "and explain what you learned from it"
+ },
+ {
+  "id": "p2-03-12",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you took part in a competition",
+  "bullets": [
+   "what the competition was",
+   "how you prepared",
+   "what the result was"
+  ],
+  "closing": "and explain how you felt about taking part"
+ },
+ {
+  "id": "p2-03-13",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you had to make a quick decision",
+  "bullets": [
+   "what the situation was",
+   "what you decided",
+   "what happened next"
+  ],
+  "closing": "and explain whether you would do the same again"
+ },
+ {
+  "id": "p2-03-14",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Intermediate",
+  "text": "Describe a time you worked as part of a team",
+  "bullets": [
+   "what the task was",
+   "who was in the team",
+   "what your role was"
+  ],
+  "closing": "and explain how well the team worked"
+ },
+ {
+  "id": "p2-03-15",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Advanced",
+  "text": "Describe a time you were very surprised",
+  "bullets": [
+   "where you were",
+   "what happened",
+   "who was involved"
+  ],
+  "closing": "and explain why it surprised you so much"
+ },
+ {
+  "id": "p2-03-16",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Advanced",
+  "text": "Describe a time you had to adapt to a new situation",
+  "bullets": [
+   "what changed",
+   "what difficulties you faced",
+   "how you adjusted"
+  ],
+  "closing": "and explain what the experience revealed about you"
+ },
+ {
+  "id": "p2-03-17",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Advanced",
+  "text": "Describe a disagreement that ended well",
+  "bullets": [
+   "who it was with",
+   "what it was about",
+   "how it was settled"
+  ],
+  "closing": "and explain why the outcome was positive"
+ },
+ {
+  "id": "p2-03-18",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Advanced",
+  "text": "Describe a time you did something outside your comfort zone",
+  "bullets": [
+   "what you did",
+   "why you decided to do it",
+   "how it went"
+  ],
+  "closing": "and explain how it changed your confidence"
+ },
+ {
+  "id": "p2-03-19",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Advanced",
+  "text": "Describe a risk you took that was worthwhile",
+  "bullets": [
+   "what the risk was",
+   "why you took it",
+   "what the result was"
+  ],
+  "closing": "and explain why you believe it was worth it"
+ },
+ {
+  "id": "p2-03-20",
+  "part": 2,
+  "topic": "Experiences",
+  "level": "Advanced",
+  "text": "Describe a time you changed an important plan",
+  "bullets": [
+   "what the original plan was",
+   "why it changed",
+   "what you did instead"
+  ],
+  "closing": "and explain how you feel about the change now"
+ },
+ {
+  "id": "p2-04-01",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe a gift you received that you liked",
+  "bullets": [
+   "what it was",
+   "who gave it to you",
+   "when you received it"
+  ],
+  "closing": "and explain why you liked it"
+ },
+ {
+  "id": "p2-04-02",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe a piece of clothing you often wear",
+  "bullets": [
+   "what it looks like",
+   "where you got it",
+   "when you wear it"
+  ],
+  "closing": "and explain why it is a favourite"
+ },
+ {
+  "id": "p2-04-03",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe something in your home that you use every day",
+  "bullets": [
+   "what it is",
+   "where it is kept",
+   "how you use it"
+  ],
+  "closing": "and explain why it would be hard to live without"
+ },
+ {
+  "id": "p2-04-04",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe a toy you had as a child",
+  "bullets": [
+   "what it was",
+   "who gave it to you",
+   "how you played with it"
+  ],
+  "closing": "and explain why you remember it"
+ },
+ {
+  "id": "p2-04-05",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe a photograph you like",
+  "bullets": [
+   "what is in it",
+   "who took it",
+   "where you keep it"
+  ],
+  "closing": "and explain why it is special to you"
+ },
+ {
+  "id": "p2-04-06",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe a bag you use",
+  "bullets": [
+   "what it is like",
+   "what you carry in it",
+   "where you bought it"
+  ],
+  "closing": "and explain why it suits you"
+ },
+ {
+  "id": "p2-04-07",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Easy",
+  "text": "Describe a bicycle, car or other vehicle you would like",
+  "bullets": [
+   "what it is",
+   "what it looks like",
+   "where you would go in it"
+  ],
+  "closing": "and explain why you would like to own it"
+ },
+ {
+  "id": "p2-04-08",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe a piece of equipment that helps you study or work",
+  "bullets": [
+   "what it is",
+   "how you use it",
+   "when you got it"
+  ],
+  "closing": "and explain why it is helpful"
+ },
+ {
+  "id": "p2-04-09",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe something you made yourself",
+  "bullets": [
+   "what it was",
+   "how you made it",
+   "how long it took"
+  ],
+  "closing": "and explain how you felt about the result"
+ },
+ {
+  "id": "p2-04-10",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe an item you bought after saving money",
+  "bullets": [
+   "what it was",
+   "how long you saved",
+   "where you bought it"
+  ],
+  "closing": "and explain whether it was worth the wait"
+ },
+ {
+  "id": "p2-04-11",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe something you lost and later found",
+  "bullets": [
+   "what it was",
+   "how you lost it",
+   "where you found it"
+  ],
+  "closing": "and explain how you felt when you got it back"
+ },
+ {
+  "id": "p2-04-12",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe a gift you chose for someone else",
+  "bullets": [
+   "who it was for",
+   "what you chose",
+   "how you chose it"
+  ],
+  "closing": "and explain how the person reacted"
+ },
+ {
+  "id": "p2-04-13",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe an old object your family keeps",
+  "bullets": [
+   "what it is",
+   "how old it is",
+   "who it belonged to"
+  ],
+  "closing": "and explain why your family keeps it"
+ },
+ {
+  "id": "p2-04-14",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Intermediate",
+  "text": "Describe something you own that you would like to replace",
+  "bullets": [
+   "what it is",
+   "how long you have had it",
+   "what is wrong with it"
+  ],
+  "closing": "and explain why you have not replaced it yet"
+ },
+ {
+  "id": "p2-04-15",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Advanced",
+  "text": "Describe a traditional object from your culture",
+  "bullets": [
+   "what it is",
+   "what it looks like",
+   "when people use it"
+  ],
+  "closing": "and explain what it says about your culture"
+ },
+ {
+  "id": "p2-04-16",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Advanced",
+  "text": "Describe something that was broken and then repaired",
+  "bullets": [
+   "what it was",
+   "how it broke",
+   "who repaired it"
+  ],
+  "closing": "and explain why it was worth repairing"
+ },
+ {
+  "id": "p2-04-17",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Advanced",
+  "text": "Describe an invention you think is very important",
+  "bullets": [
+   "what it is",
+   "how it is used",
+   "what life was like without it"
+  ],
+  "closing": "and explain why you regard it as important"
+ },
+ {
+  "id": "p2-04-18",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Advanced",
+  "text": "Describe a work of art you would like to have at home",
+  "bullets": [
+   "what it shows",
+   "where you saw it",
+   "where you would put it"
+  ],
+  "closing": "and explain why it appeals to you"
+ },
+ {
+  "id": "p2-04-19",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Advanced",
+  "text": "Describe an object that has changed in meaning for you",
+  "bullets": [
+   "what it is",
+   "what you first thought of it",
+   "what changed"
+  ],
+  "closing": "and explain what it represents to you now"
+ },
+ {
+  "id": "p2-04-20",
+  "part": 2,
+  "topic": "Objects",
+  "level": "Advanced",
+  "text": "Describe something expensive that you would not want to buy",
+  "bullets": [
+   "what it is",
+   "who usually buys it",
+   "what it costs roughly"
+  ],
+  "closing": "and explain why it does not attract you"
+ },
+ {
+  "id": "p2-05-01",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a festival celebrated in your country",
+  "bullets": [
+   "when it takes place",
+   "what people do",
+   "what you do"
+  ],
+  "closing": "and explain why the festival is important"
+ },
+ {
+  "id": "p2-05-02",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a wedding you attended",
+  "bullets": [
+   "whose wedding it was",
+   "where it was held",
+   "what happened"
+  ],
+  "closing": "and explain what you liked most about it"
+ },
+ {
+  "id": "p2-05-03",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a family meal you remember",
+  "bullets": [
+   "when it was",
+   "who was there",
+   "what you ate"
+  ],
+  "closing": "and explain why it was memorable"
+ },
+ {
+  "id": "p2-05-04",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a school event you took part in",
+  "bullets": [
+   "what the event was",
+   "what you did",
+   "who watched"
+  ],
+  "closing": "and explain how you felt about it"
+ },
+ {
+  "id": "p2-05-05",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a sports match you watched",
+  "bullets": [
+   "what sport it was",
+   "where you watched it",
+   "who won"
+  ],
+  "closing": "and explain why you found it exciting or dull"
+ },
+ {
+  "id": "p2-05-06",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a concert or performance you saw",
+  "bullets": [
+   "what it was",
+   "where it took place",
+   "who you went with"
+  ],
+  "closing": "and explain whether you enjoyed it"
+ },
+ {
+  "id": "p2-05-07",
+  "part": 2,
+  "topic": "Events",
+  "level": "Easy",
+  "text": "Describe a party you went to",
+  "bullets": [
+   "why it was held",
+   "where it was",
+   "what people did"
+  ],
+  "closing": "and explain how you felt there"
+ },
+ {
+  "id": "p2-05-08",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe a public celebration in your town",
+  "bullets": [
+   "what was celebrated",
+   "what you saw",
+   "how many people came"
+  ],
+  "closing": "and explain why people attend it"
+ },
+ {
+  "id": "p2-05-09",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe a ceremony where someone received an award",
+  "bullets": [
+   "who received it",
+   "what it was for",
+   "where it happened"
+  ],
+  "closing": "and explain how the occasion made you feel"
+ },
+ {
+  "id": "p2-05-10",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe an important event in your childhood",
+  "bullets": [
+   "what happened",
+   "how old you were",
+   "who was involved"
+  ],
+  "closing": "and explain why it was important"
+ },
+ {
+  "id": "p2-05-11",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe a time an event was cancelled or delayed",
+  "bullets": [
+   "what the event was",
+   "why it was changed",
+   "what you did instead"
+  ],
+  "closing": "and explain how it affected you"
+ },
+ {
+  "id": "p2-05-12",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe a charity or volunteer event you know about",
+  "bullets": [
+   "what its purpose was",
+   "who organised it",
+   "what took place"
+  ],
+  "closing": "and explain whether you think it was successful"
+ },
+ {
+  "id": "p2-05-13",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe an exhibition or fair you visited",
+  "bullets": [
+   "what it was about",
+   "what you saw",
+   "who was there"
+  ],
+  "closing": "and explain what you took away from it"
+ },
+ {
+  "id": "p2-05-14",
+  "part": 2,
+  "topic": "Events",
+  "level": "Intermediate",
+  "text": "Describe a first day that you remember clearly",
+  "bullets": [
+   "what it was the first day of",
+   "what you did",
+   "whom you met"
+  ],
+  "closing": "and explain why it has stayed in your memory"
+ },
+ {
+  "id": "p2-05-15",
+  "part": 2,
+  "topic": "Events",
+  "level": "Advanced",
+  "text": "Describe a historical event you find interesting",
+  "bullets": [
+   "when it happened",
+   "what took place",
+   "how you learned about it"
+  ],
+  "closing": "and explain why it interests you"
+ },
+ {
+  "id": "p2-05-16",
+  "part": 2,
+  "topic": "Events",
+  "level": "Advanced",
+  "text": "Describe a change in your town that attracted attention",
+  "bullets": [
+   "what changed",
+   "when it happened",
+   "how people reacted"
+  ],
+  "closing": "and explain your own view of the change"
+ },
+ {
+  "id": "p2-05-17",
+  "part": 2,
+  "topic": "Events",
+  "level": "Advanced",
+  "text": "Describe a news story that affected you",
+  "bullets": [
+   "what the story was",
+   "where you read or heard it",
+   "how others reacted"
+  ],
+  "closing": "and explain why it affected you"
+ },
+ {
+  "id": "p2-05-18",
+  "part": 2,
+  "topic": "Events",
+  "level": "Advanced",
+  "text": "Describe a meeting or discussion that was useful",
+  "bullets": [
+   "who attended",
+   "what was discussed",
+   "what was decided"
+  ],
+  "closing": "and explain why it turned out to be useful"
+ },
+ {
+  "id": "p2-05-19",
+  "part": 2,
+  "topic": "Events",
+  "level": "Advanced",
+  "text": "Describe a scientific or technological event that impressed you",
+  "bullets": [
+   "what it was",
+   "how you followed it",
+   "why people talked about it"
+  ],
+  "closing": "and explain why it impressed you"
+ },
+ {
+  "id": "p2-05-20",
+  "part": 2,
+  "topic": "Events",
+  "level": "Advanced",
+  "text": "Describe an occasion when you had to be very formal",
+  "bullets": [
+   "what the occasion was",
+   "how you prepared",
+   "how you behaved"
+  ],
+  "closing": "and explain how comfortable you felt"
+ },
+ {
+  "id": "p2-06-01",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe something you did that made your family proud",
+  "bullets": [
+   "what you did",
+   "when it was",
+   "how they reacted"
+  ],
+  "closing": "and explain why it made them proud"
+ },
+ {
+  "id": "p2-06-02",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe an exam you passed",
+  "bullets": [
+   "what the exam was",
+   "how you prepared",
+   "how you got the result"
+  ],
+  "closing": "and explain why passing it mattered"
+ },
+ {
+  "id": "p2-06-03",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe a skill you are pleased to have learned",
+  "bullets": [
+   "what the skill is",
+   "when you learned it",
+   "how you use it"
+  ],
+  "closing": "and explain why you are pleased about it"
+ },
+ {
+  "id": "p2-06-04",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe a prize you won",
+  "bullets": [
+   "what it was for",
+   "when you won it",
+   "who was there"
+  ],
+  "closing": "and explain how you felt about winning"
+ },
+ {
+  "id": "p2-06-05",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe a time you finished a long book or course",
+  "bullets": [
+   "what it was",
+   "why you started",
+   "how long it took"
+  ],
+  "closing": "and explain how you felt on finishing"
+ },
+ {
+  "id": "p2-06-06",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe a time you cooked a meal successfully",
+  "bullets": [
+   "what you cooked",
+   "who ate it",
+   "how you prepared it"
+  ],
+  "closing": "and explain why you were satisfied"
+ },
+ {
+  "id": "p2-06-07",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Easy",
+  "text": "Describe a time you improved at a sport or game",
+  "bullets": [
+   "what it was",
+   "how you practised",
+   "how you knew you had improved"
+  ],
+  "closing": "and explain why this felt rewarding"
+ },
+ {
+  "id": "p2-06-08",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe a goal you reached after a long effort",
+  "bullets": [
+   "what the goal was",
+   "what you did to reach it",
+   "what obstacles you met"
+  ],
+  "closing": "and explain why it was important to you"
+ },
+ {
+  "id": "p2-06-09",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe a time you spoke confidently in front of others",
+  "bullets": [
+   "where it was",
+   "what you spoke about",
+   "how you prepared"
+  ],
+  "closing": "and explain how you felt afterwards"
+ },
+ {
+  "id": "p2-06-10",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe a time you solved a difficult problem",
+  "bullets": [
+   "what the problem was",
+   "how you tried to solve it",
+   "what finally worked"
+  ],
+  "closing": "and explain why you were pleased with yourself"
+ },
+ {
+  "id": "p2-06-11",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe a project you completed at school or work",
+  "bullets": [
+   "what the project was",
+   "what you did",
+   "what the result was"
+  ],
+  "closing": "and explain what made it successful"
+ },
+ {
+  "id": "p2-06-12",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe a healthy habit you managed to build",
+  "bullets": [
+   "what the habit is",
+   "why you began",
+   "how you kept it up"
+  ],
+  "closing": "and explain how it has benefited you"
+ },
+ {
+  "id": "p2-06-13",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe something you achieved without anyone's help",
+  "bullets": [
+   "what it was",
+   "why you did it alone",
+   "what was hardest"
+  ],
+  "closing": "and explain how it affected your confidence"
+ },
+ {
+  "id": "p2-06-14",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Intermediate",
+  "text": "Describe a time you saved money for a purpose",
+  "bullets": [
+   "what the purpose was",
+   "how you saved",
+   "how long it took"
+  ],
+  "closing": "and explain what you learned about managing money"
+ },
+ {
+  "id": "p2-06-15",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Advanced",
+  "text": "Describe an achievement of a friend that impressed you",
+  "bullets": [
+   "who your friend is",
+   "what they achieved",
+   "how they did it"
+  ],
+  "closing": "and explain why it impressed you"
+ },
+ {
+  "id": "p2-06-16",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Advanced",
+  "text": "Describe a time you received praise for your work",
+  "bullets": [
+   "what the work was",
+   "who praised you",
+   "what they said"
+  ],
+  "closing": "and explain why the praise meant something"
+ },
+ {
+  "id": "p2-06-17",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Advanced",
+  "text": "Describe a fear that you managed to overcome",
+  "bullets": [
+   "what you were afraid of",
+   "how you faced it",
+   "who supported you"
+  ],
+  "closing": "and explain how your life is different now"
+ },
+ {
+  "id": "p2-06-18",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Advanced",
+  "text": "Describe a time you led a group successfully",
+  "bullets": [
+   "what the group was doing",
+   "why you led it",
+   "what you did"
+  ],
+  "closing": "and explain what made your leadership work"
+ },
+ {
+  "id": "p2-06-19",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Advanced",
+  "text": "Describe a goal you have not yet achieved",
+  "bullets": [
+   "what it is",
+   "what you have done so far",
+   "what stands in the way"
+  ],
+  "closing": "and explain why you still want to achieve it"
+ },
+ {
+  "id": "p2-06-20",
+  "part": 2,
+  "topic": "Achievements",
+  "level": "Advanced",
+  "text": "Describe an achievement that was less satisfying than expected",
+  "bullets": [
+   "what it was",
+   "what you had hoped for",
+   "how it actually felt"
+  ],
+  "closing": "and explain why it did not satisfy you"
+ },
+ {
+  "id": "p2-07-01",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe a happy memory from primary school",
+  "bullets": [
+   "what happened",
+   "who was there",
+   "where it took place"
+  ],
+  "closing": "and explain why it is a happy memory"
+ },
+ {
+  "id": "p2-07-02",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe a game you played as a child",
+  "bullets": [
+   "what the game was",
+   "who you played with",
+   "how it was played"
+  ],
+  "closing": "and explain why you enjoyed it"
+ },
+ {
+  "id": "p2-07-03",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe a holiday from your childhood",
+  "bullets": [
+   "where you went",
+   "who you went with",
+   "what you did"
+  ],
+  "closing": "and explain what you remember most"
+ },
+ {
+  "id": "p2-07-04",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe a story someone told you as a child",
+  "bullets": [
+   "who told it",
+   "what it was about",
+   "when you heard it"
+  ],
+  "closing": "and explain why you still remember it"
+ },
+ {
+  "id": "p2-07-05",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe your first visit to a big city",
+  "bullets": [
+   "when you went",
+   "what you saw",
+   "how you travelled"
+  ],
+  "closing": "and explain what surprised you"
+ },
+ {
+  "id": "p2-07-06",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe a pet or animal you remember",
+  "bullets": [
+   "what animal it was",
+   "where you saw or kept it",
+   "what it did"
+  ],
+  "closing": "and explain why you remember it"
+ },
+ {
+  "id": "p2-07-07",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Easy",
+  "text": "Describe a smell or taste that reminds you of the past",
+  "bullets": [
+   "what it is",
+   "what it reminds you of",
+   "when you notice it"
+  ],
+  "closing": "and explain why the memory is so strong"
+ },
+ {
+  "id": "p2-07-08",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe a time you laughed a great deal",
+  "bullets": [
+   "where you were",
+   "who was with you",
+   "what caused the laughter"
+  ],
+  "closing": "and explain why you still smile about it"
+ },
+ {
+  "id": "p2-07-09",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe a place where you played as a child",
+  "bullets": [
+   "where it was",
+   "what it looked like",
+   "what you did there"
+  ],
+  "closing": "and explain how you feel about it now"
+ },
+ {
+  "id": "p2-07-10",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe a song that brings back memories",
+  "bullets": [
+   "what the song is",
+   "when you first heard it",
+   "what it reminds you of"
+  ],
+  "closing": "and explain why it affects you"
+ },
+ {
+  "id": "p2-07-11",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe a time you were given advice you remember",
+  "bullets": [
+   "who gave it",
+   "what the advice was",
+   "what situation you were in"
+  ],
+  "closing": "and explain how useful it has been"
+ },
+ {
+  "id": "p2-07-12",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe a day when the weather was unforgettable",
+  "bullets": [
+   "what the weather was",
+   "where you were",
+   "what you did"
+  ],
+  "closing": "and explain why you have not forgotten it"
+ },
+ {
+  "id": "p2-07-13",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe your first day at a new school or job",
+  "bullets": [
+   "where it was",
+   "what happened",
+   "whom you met"
+  ],
+  "closing": "and explain how your feelings changed during the day"
+ },
+ {
+  "id": "p2-07-14",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Intermediate",
+  "text": "Describe a memory you like to share with friends",
+  "bullets": [
+   "what happened",
+   "when it was",
+   "who else was involved"
+  ],
+  "closing": "and explain why you enjoy telling it"
+ },
+ {
+  "id": "p2-07-15",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Advanced",
+  "text": "Describe a time you said goodbye to someone",
+  "bullets": [
+   "who it was",
+   "where you were",
+   "why they or you were leaving"
+  ],
+  "closing": "and explain why the moment stayed with you"
+ },
+ {
+  "id": "p2-07-16",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Advanced",
+  "text": "Describe something you remember that others have forgotten",
+  "bullets": [
+   "what it was",
+   "who else was there",
+   "how you found they had forgotten"
+  ],
+  "closing": "and explain why you think you remember it"
+ },
+ {
+  "id": "p2-07-17",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Advanced",
+  "text": "Describe a tradition from your childhood that has disappeared",
+  "bullets": [
+   "what it was",
+   "who took part",
+   "when it stopped"
+  ],
+  "closing": "and explain how you feel about losing it"
+ },
+ {
+  "id": "p2-07-18",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Advanced",
+  "text": "Describe a time you realised you had grown up",
+  "bullets": [
+   "what happened",
+   "how old you were",
+   "what you did"
+  ],
+  "closing": "and explain why it felt like a turning point"
+ },
+ {
+  "id": "p2-07-19",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Advanced",
+  "text": "Describe a memory that you now see differently",
+  "bullets": [
+   "what happened",
+   "how you felt then",
+   "how you see it now"
+  ],
+  "closing": "and explain what caused your view to change"
+ },
+ {
+  "id": "p2-07-20",
+  "part": 2,
+  "topic": "Memories",
+  "level": "Advanced",
+  "text": "Describe an early experience that shaped your interests",
+  "bullets": [
+   "what the experience was",
+   "who introduced you to it",
+   "what you did afterwards"
+  ],
+  "closing": "and explain how it still influences you"
+ },
+ {
+  "id": "p2-08-01",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time you were very busy",
+  "bullets": [
+   "why you were busy",
+   "what you had to do",
+   "how you organised your time"
+  ],
+  "closing": "and explain how you felt when it was over"
+ },
+ {
+  "id": "p2-08-02",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time the electricity or internet stopped working",
+  "bullets": [
+   "when it happened",
+   "what you were doing",
+   "what you did instead"
+  ],
+  "closing": "and explain how it affected you"
+ },
+ {
+  "id": "p2-08-03",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time you were late",
+  "bullets": [
+   "where you were going",
+   "why you were late",
+   "what happened when you arrived"
+  ],
+  "closing": "and explain how you felt about it"
+ },
+ {
+  "id": "p2-08-04",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time you had to share something",
+  "bullets": [
+   "what you shared",
+   "with whom",
+   "why you had to"
+  ],
+  "closing": "and explain whether you were happy to share it"
+ },
+ {
+  "id": "p2-08-05",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time you felt nervous",
+  "bullets": [
+   "what the occasion was",
+   "what you did to calm down",
+   "what happened"
+  ],
+  "closing": "and explain why you felt that way"
+ },
+ {
+  "id": "p2-08-06",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time you received excellent service",
+  "bullets": [
+   "where you were",
+   "who served you",
+   "what they did"
+  ],
+  "closing": "and explain why it was excellent"
+ },
+ {
+  "id": "p2-08-07",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Easy",
+  "text": "Describe a time you complained about something",
+  "bullets": [
+   "what was wrong",
+   "whom you told",
+   "what they did"
+  ],
+  "closing": "and explain whether you were satisfied with the response"
+ },
+ {
+  "id": "p2-08-08",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time you gave someone directions",
+  "bullets": [
+   "who asked",
+   "where they wanted to go",
+   "how you explained"
+  ],
+  "closing": "and explain whether your help was successful"
+ },
+ {
+  "id": "p2-08-09",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time you had to apologise",
+  "bullets": [
+   "to whom you apologised",
+   "what had happened",
+   "what you said"
+  ],
+  "closing": "and explain how the other person responded"
+ },
+ {
+  "id": "p2-08-10",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time you had to keep a secret",
+  "bullets": [
+   "what kind of secret it was",
+   "who asked you",
+   "how long you kept it"
+  ],
+  "closing": "and explain how difficult it was"
+ },
+ {
+  "id": "p2-08-11",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time you were interrupted while doing something important",
+  "bullets": [
+   "what you were doing",
+   "who or what interrupted you",
+   "what you did"
+  ],
+  "closing": "and explain how you dealt with the interruption"
+ },
+ {
+  "id": "p2-08-12",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time you had to explain something difficult",
+  "bullets": [
+   "what you explained",
+   "to whom",
+   "how you did it"
+  ],
+  "closing": "and explain whether the person understood"
+ },
+ {
+  "id": "p2-08-13",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time you had to choose between two good options",
+  "bullets": [
+   "what the options were",
+   "what you considered",
+   "what you chose"
+  ],
+  "closing": "and explain why the choice was hard"
+ },
+ {
+  "id": "p2-08-14",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Intermediate",
+  "text": "Describe a time a plan worked better than expected",
+  "bullets": [
+   "what the plan was",
+   "who was involved",
+   "what happened"
+  ],
+  "closing": "and explain why it went so well"
+ },
+ {
+  "id": "p2-08-15",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Advanced",
+  "text": "Describe a time you were under pressure to finish something",
+  "bullets": [
+   "what the task was",
+   "what the deadline was",
+   "how you managed"
+  ],
+  "closing": "and explain what you would do differently"
+ },
+ {
+  "id": "p2-08-16",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Advanced",
+  "text": "Describe a time you disagreed with a rule",
+  "bullets": [
+   "what the rule was",
+   "where it applied",
+   "what you did"
+  ],
+  "closing": "and explain why you disagreed with it"
+ },
+ {
+  "id": "p2-08-17",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Advanced",
+  "text": "Describe a situation where honesty was difficult",
+  "bullets": [
+   "what the situation was",
+   "what you had to say",
+   "how people reacted"
+  ],
+  "closing": "and explain why honesty was hard in that case"
+ },
+ {
+  "id": "p2-08-18",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Advanced",
+  "text": "Describe a time you had to persuade someone",
+  "bullets": [
+   "who it was",
+   "what you wanted them to do",
+   "what arguments you used"
+  ],
+  "closing": "and explain why you did or did not succeed"
+ },
+ {
+  "id": "p2-08-19",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Advanced",
+  "text": "Describe a time you dealt with an unexpected problem while travelling",
+  "bullets": [
+   "where you were going",
+   "what went wrong",
+   "how you handled it"
+  ],
+  "closing": "and explain what the episode taught you"
+ },
+ {
+  "id": "p2-08-20",
+  "part": 2,
+  "topic": "Situations",
+  "level": "Advanced",
+  "text": "Describe a time you had limited resources for a task",
+  "bullets": [
+   "what the task was",
+   "what you lacked",
+   "how you managed"
+  ],
+  "closing": "and explain how this affected the result"
+ },
+ {
+  "id": "p2-09-01",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe an app you use often",
+  "bullets": [
+   "what it is",
+   "how you found it",
+   "what you use it for"
+  ],
+  "closing": "and explain why you find it useful"
+ },
+ {
+  "id": "p2-09-02",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe a website you like visiting",
+  "bullets": [
+   "what it is",
+   "how often you visit",
+   "what you do there"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-09-03",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe your first mobile phone",
+  "bullets": [
+   "when you got it",
+   "who gave it to you",
+   "what you used it for"
+  ],
+  "closing": "and explain how you felt about it"
+ },
+ {
+  "id": "p2-09-04",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe an electronic device you would like to buy",
+  "bullets": [
+   "what it is",
+   "what it can do",
+   "how much it might cost"
+  ],
+  "closing": "and explain why you want it"
+ },
+ {
+  "id": "p2-09-05",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe a video game you or someone you know enjoys",
+  "bullets": [
+   "what the game is",
+   "how it is played",
+   "who plays it"
+  ],
+  "closing": "and explain why it is popular"
+ },
+ {
+  "id": "p2-09-06",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe a time you video-called someone",
+  "bullets": [
+   "who you called",
+   "why you called",
+   "what you talked about"
+  ],
+  "closing": "and explain how it compared with meeting in person"
+ },
+ {
+  "id": "p2-09-07",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Easy",
+  "text": "Describe a time technology did not work properly",
+  "bullets": [
+   "what the device was",
+   "what went wrong",
+   "what you did"
+  ],
+  "closing": "and explain how you felt about the problem"
+ },
+ {
+  "id": "p2-09-08",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe a piece of software that saves you time",
+  "bullets": [
+   "what it does",
+   "when you started using it",
+   "what you did before"
+  ],
+  "closing": "and explain how much difference it makes"
+ },
+ {
+  "id": "p2-09-09",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe a time you taught someone to use a device",
+  "bullets": [
+   "who you taught",
+   "what the device was",
+   "what they found difficult"
+  ],
+  "closing": "and explain how you felt about teaching them"
+ },
+ {
+  "id": "p2-09-10",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe something useful you learned from an online video",
+  "bullets": [
+   "what you learned",
+   "why you searched for it",
+   "how you applied it"
+  ],
+  "closing": "and explain whether this is a good way to learn"
+ },
+ {
+  "id": "p2-09-11",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe a household appliance that is important to you",
+  "bullets": [
+   "what it is",
+   "how often it is used",
+   "who uses it"
+  ],
+  "closing": "and explain why it matters at home"
+ },
+ {
+  "id": "p2-09-12",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe a message or email that was important",
+  "bullets": [
+   "who sent it",
+   "what it said",
+   "how you replied"
+  ],
+  "closing": "and explain why it was important"
+ },
+ {
+  "id": "p2-09-13",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe a time you went without your phone",
+  "bullets": [
+   "when it happened",
+   "why",
+   "what you did instead"
+  ],
+  "closing": "and explain what you noticed about yourself"
+ },
+ {
+  "id": "p2-09-14",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Intermediate",
+  "text": "Describe an online purchase you remember",
+  "bullets": [
+   "what you bought",
+   "why you bought it online",
+   "what happened when it arrived"
+  ],
+  "closing": "and explain whether you would do it again"
+ },
+ {
+  "id": "p2-09-15",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Describe a technology that older people find difficult",
+  "bullets": [
+   "what it is",
+   "why people use it",
+   "what problems they have"
+  ],
+  "closing": "and explain how it could be made easier"
+ },
+ {
+  "id": "p2-09-16",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Describe a time the internet helped you solve a problem",
+  "bullets": [
+   "what the problem was",
+   "where you searched",
+   "what you found"
+  ],
+  "closing": "and explain how reliable the answer was"
+ },
+ {
+  "id": "p2-09-17",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Describe a technology that has changed your daily routine",
+  "bullets": [
+   "what it is",
+   "what you did before",
+   "what you do now"
+  ],
+  "closing": "and explain whether the change is an improvement"
+ },
+ {
+  "id": "p2-09-18",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Describe a digital tool you stopped using",
+  "bullets": [
+   "what it was",
+   "why you started",
+   "why you stopped"
+  ],
+  "closing": "and explain what this shows about your priorities"
+ },
+ {
+  "id": "p2-09-19",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Describe a future invention you would welcome",
+  "bullets": [
+   "what it would do",
+   "who would use it",
+   "what problem it would solve"
+  ],
+  "closing": "and explain why society would benefit"
+ },
+ {
+  "id": "p2-09-20",
+  "part": 2,
+  "topic": "Technology",
+  "level": "Advanced",
+  "text": "Describe a time you were concerned about online privacy",
+  "bullets": [
+   "what happened",
+   "what information was involved",
+   "what you did"
+  ],
+  "closing": "and explain why it worried you"
+ },
+ {
+  "id": "p2-10-01",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe a film you enjoyed",
+  "bullets": [
+   "what it was about",
+   "when you saw it",
+   "who you watched it with"
+  ],
+  "closing": "and explain why you enjoyed it"
+ },
+ {
+  "id": "p2-10-02",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe a television programme you watch",
+  "bullets": [
+   "what kind of programme it is",
+   "when it is on",
+   "what happens in it"
+  ],
+  "closing": "and explain why you watch it"
+ },
+ {
+  "id": "p2-10-03",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe a song you like",
+  "bullets": [
+   "what it is called or about",
+   "who sings it",
+   "when you listen to it"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-10-04",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe a cartoon you watched as a child",
+  "bullets": [
+   "what it was",
+   "what the characters were like",
+   "when you watched it"
+  ],
+  "closing": "and explain why children liked it"
+ },
+ {
+  "id": "p2-10-05",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe a singer or musician you like",
+  "bullets": [
+   "who they are",
+   "what music they make",
+   "how you discovered them"
+  ],
+  "closing": "and explain why their work appeals to you"
+ },
+ {
+  "id": "p2-10-06",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe an advertisement you remember",
+  "bullets": [
+   "what it advertised",
+   "where you saw it",
+   "what happened in it"
+  ],
+  "closing": "and explain why it was memorable"
+ },
+ {
+  "id": "p2-10-07",
+  "part": 2,
+  "topic": "Media",
+  "level": "Easy",
+  "text": "Describe a radio programme or podcast you enjoy",
+  "bullets": [
+   "what it is about",
+   "who presents it",
+   "when you listen"
+  ],
+  "closing": "and explain what you get from it"
+ },
+ {
+  "id": "p2-10-08",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a film that made you think",
+  "bullets": [
+   "what the story was",
+   "what question it raised",
+   "who you discussed it with"
+  ],
+  "closing": "and explain how it influenced you"
+ },
+ {
+  "id": "p2-10-09",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a magazine or newspaper article you read",
+  "bullets": [
+   "where you read it",
+   "what it was about",
+   "what it claimed"
+  ],
+  "closing": "and explain your opinion of it"
+ },
+ {
+  "id": "p2-10-10",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a documentary you found interesting",
+  "bullets": [
+   "what it was about",
+   "where you watched it",
+   "what you learned"
+  ],
+  "closing": "and explain why it held your attention"
+ },
+ {
+  "id": "p2-10-11",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a character from a film or series",
+  "bullets": [
+   "who the character is",
+   "what they do",
+   "what they are like"
+  ],
+  "closing": "and explain why you like or dislike them"
+ },
+ {
+  "id": "p2-10-12",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a time you saw something funny online",
+  "bullets": [
+   "what it was",
+   "where you saw it",
+   "whom you showed it to"
+  ],
+  "closing": "and explain why it amused you"
+ },
+ {
+  "id": "p2-10-13",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a piece of news you were happy to hear",
+  "bullets": [
+   "what it was",
+   "how you learned it",
+   "who else was interested"
+  ],
+  "closing": "and explain why it pleased you"
+ },
+ {
+  "id": "p2-10-14",
+  "part": 2,
+  "topic": "Media",
+  "level": "Intermediate",
+  "text": "Describe a film you watched more than once",
+  "bullets": [
+   "what it is",
+   "how many times you have seen it",
+   "what you notice each time"
+  ],
+  "closing": "and explain why you return to it"
+ },
+ {
+  "id": "p2-10-15",
+  "part": 2,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Describe a public figure you follow in the media",
+  "bullets": [
+   "who they are",
+   "where you see them",
+   "what they talk about"
+  ],
+  "closing": "and explain why you follow them"
+ },
+ {
+  "id": "p2-10-16",
+  "part": 2,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Describe a time a review influenced your choice",
+  "bullets": [
+   "what you were choosing",
+   "what the review said",
+   "what you decided"
+  ],
+  "closing": "and explain whether the review was accurate"
+ },
+ {
+  "id": "p2-10-17",
+  "part": 2,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Describe a media story that turned out to be false",
+  "bullets": [
+   "what the story claimed",
+   "how you discovered the truth",
+   "how people reacted"
+  ],
+  "closing": "and explain why it spread"
+ },
+ {
+  "id": "p2-10-18",
+  "part": 2,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Describe a programme that could teach people something valuable",
+  "bullets": [
+   "what it is",
+   "who should watch it",
+   "what it shows"
+  ],
+  "closing": "and explain why its lessons matter"
+ },
+ {
+  "id": "p2-10-19",
+  "part": 2,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Describe a work of fiction that changed your view of something",
+  "bullets": [
+   "what it was",
+   "what you thought before",
+   "what changed"
+  ],
+  "closing": "and explain why fiction affected you in this way"
+ },
+ {
+  "id": "p2-10-20",
+  "part": 2,
+  "topic": "Media",
+  "level": "Advanced",
+  "text": "Describe a type of media you have stopped consuming",
+  "bullets": [
+   "what it was",
+   "how often you used it",
+   "why you stopped"
+  ],
+  "closing": "and explain what has replaced it"
+ },
+ {
+  "id": "p2-11-01",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe a book you have enjoyed",
+  "bullets": [
+   "what it is about",
+   "when you read it",
+   "how you heard of it"
+  ],
+  "closing": "and explain why you enjoyed it"
+ },
+ {
+  "id": "p2-11-02",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe a school subject you liked",
+  "bullets": [
+   "what it was",
+   "who taught it",
+   "what you did in lessons"
+  ],
+  "closing": "and explain why you liked it"
+ },
+ {
+  "id": "p2-11-03",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe a language you would like to learn",
+  "bullets": [
+   "which language",
+   "how you would learn it",
+   "where you would use it"
+  ],
+  "closing": "and explain why you want to learn it"
+ },
+ {
+  "id": "p2-11-04",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe a children's story you know well",
+  "bullets": [
+   "what happens",
+   "who the characters are",
+   "who told it to you"
+  ],
+  "closing": "and explain what lesson it teaches"
+ },
+ {
+  "id": "p2-11-05",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe an interesting lesson you attended",
+  "bullets": [
+   "what the lesson was about",
+   "who taught it",
+   "what you did"
+  ],
+  "closing": "and explain why it was interesting"
+ },
+ {
+  "id": "p2-11-06",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe a book you would like to read",
+  "bullets": [
+   "what it is about",
+   "how you know of it",
+   "when you might read it"
+  ],
+  "closing": "and explain why it interests you"
+ },
+ {
+  "id": "p2-11-07",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Easy",
+  "text": "Describe a way of learning vocabulary that works for you",
+  "bullets": [
+   "what you do",
+   "how often",
+   "how you discovered it"
+  ],
+  "closing": "and explain why it works"
+ },
+ {
+  "id": "p2-11-08",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe a course you would like to take",
+  "bullets": [
+   "what it teaches",
+   "where it is offered",
+   "how long it lasts"
+  ],
+  "closing": "and explain how it would help you"
+ },
+ {
+  "id": "p2-11-09",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe a book you were given as a present",
+  "bullets": [
+   "who gave it",
+   "what it was",
+   "whether you read it"
+  ],
+  "closing": "and explain what you thought of the choice"
+ },
+ {
+  "id": "p2-11-10",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe a time you studied for something important",
+  "bullets": [
+   "what it was",
+   "where you studied",
+   "what methods you used"
+  ],
+  "closing": "and explain how effective your preparation was"
+ },
+ {
+  "id": "p2-11-11",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe something you learned from a family member",
+  "bullets": [
+   "what it was",
+   "who taught you",
+   "how they taught it"
+  ],
+  "closing": "and explain why it is valuable"
+ },
+ {
+  "id": "p2-11-12",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe a subject you found difficult",
+  "bullets": [
+   "what it was",
+   "why it was hard",
+   "what you did about it"
+  ],
+  "closing": "and explain how you feel about it now"
+ },
+ {
+  "id": "p2-11-13",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe a time you read something that was hard to understand",
+  "bullets": [
+   "what you were reading",
+   "why you needed it",
+   "how you tackled it"
+  ],
+  "closing": "and explain what you gained from the effort"
+ },
+ {
+  "id": "p2-11-14",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Intermediate",
+  "text": "Describe a field trip or visit that taught you something",
+  "bullets": [
+   "where you went",
+   "who organised it",
+   "what you saw"
+  ],
+  "closing": "and explain why learning there was effective"
+ },
+ {
+  "id": "p2-11-15",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Advanced",
+  "text": "Describe an author or writer you respect",
+  "bullets": [
+   "who they are",
+   "what they write about",
+   "what you have read"
+  ],
+  "closing": "and explain why you respect their work"
+ },
+ {
+  "id": "p2-11-16",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Advanced",
+  "text": "Describe an idea you learned that you found fascinating",
+  "bullets": [
+   "what the idea is",
+   "where you met it",
+   "how you explored it"
+  ],
+  "closing": "and explain why it fascinated you"
+ },
+ {
+  "id": "p2-11-17",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Advanced",
+  "text": "Describe a study habit you would like to change",
+  "bullets": [
+   "what the habit is",
+   "how it started",
+   "what you would do instead"
+  ],
+  "closing": "and explain why changing it is difficult"
+ },
+ {
+  "id": "p2-11-18",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Advanced",
+  "text": "Describe a piece of knowledge everyone should have",
+  "bullets": [
+   "what it is",
+   "how you acquired it",
+   "when it is useful"
+  ],
+  "closing": "and explain why it should be universal"
+ },
+ {
+  "id": "p2-11-19",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Advanced",
+  "text": "Describe a book whose message you disagreed with",
+  "bullets": [
+   "what the book argued",
+   "why you read it",
+   "what you objected to"
+  ],
+  "closing": "and explain whether it was still worth reading"
+ },
+ {
+  "id": "p2-11-20",
+  "part": 2,
+  "topic": "Books and Learning",
+  "level": "Advanced",
+  "text": "Describe a time you discovered you were wrong about a fact",
+  "bullets": [
+   "what you believed",
+   "how you found out",
+   "what you did"
+  ],
+  "closing": "and explain how it affected the way you check information"
+ },
+ {
+  "id": "p2-12-01",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe a hobby you enjoy",
+  "bullets": [
+   "what it is",
+   "when you started",
+   "how often you do it"
+  ],
+  "closing": "and explain why you enjoy it"
+ },
+ {
+  "id": "p2-12-02",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe a sport you like to play or watch",
+  "bullets": [
+   "what it is",
+   "where it is played",
+   "who you share it with"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-12-03",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe an outdoor activity you do",
+  "bullets": [
+   "what you do",
+   "where you do it",
+   "what you need"
+  ],
+  "closing": "and explain why it is enjoyable"
+ },
+ {
+  "id": "p2-12-04",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe something you do to relax",
+  "bullets": [
+   "what it is",
+   "when you do it",
+   "where you do it"
+  ],
+  "closing": "and explain why it relaxes you"
+ },
+ {
+  "id": "p2-12-05",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe a board game or card game you know",
+  "bullets": [
+   "how it is played",
+   "who taught you",
+   "when you play"
+  ],
+  "closing": "and explain why you like it or not"
+ },
+ {
+  "id": "p2-12-06",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe a way you like to spend weekends",
+  "bullets": [
+   "what you do",
+   "who joins you",
+   "where you go"
+  ],
+  "closing": "and explain why this is a good weekend"
+ },
+ {
+  "id": "p2-12-07",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Easy",
+  "text": "Describe a kind of exercise you do",
+  "bullets": [
+   "what it is",
+   "how often",
+   "how you started"
+  ],
+  "closing": "and explain how it makes you feel"
+ },
+ {
+  "id": "p2-12-08",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe a creative activity you have tried",
+  "bullets": [
+   "what it was",
+   "why you tried it",
+   "what you made"
+  ],
+  "closing": "and explain whether you would continue it"
+ },
+ {
+  "id": "p2-12-09",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe a new hobby you would like to take up",
+  "bullets": [
+   "what it is",
+   "what you would need",
+   "who could teach you"
+  ],
+  "closing": "and explain why it attracts you"
+ },
+ {
+  "id": "p2-12-10",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe a club or group you have joined",
+  "bullets": [
+   "what it does",
+   "why you joined",
+   "what you do there"
+  ],
+  "closing": "and explain what you get from membership"
+ },
+ {
+  "id": "p2-12-11",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe a collection that you or someone else keeps",
+  "bullets": [
+   "what is collected",
+   "how it began",
+   "where it is kept"
+  ],
+  "closing": "and explain why collecting it is appealing"
+ },
+ {
+  "id": "p2-12-12",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe a hobby that someone in your family has",
+  "bullets": [
+   "who has it",
+   "what they do",
+   "how much time they spend"
+  ],
+  "closing": "and explain why they are so keen"
+ },
+ {
+  "id": "p2-12-13",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe an activity you used to do but gave up",
+  "bullets": [
+   "what it was",
+   "when you did it",
+   "why you stopped"
+  ],
+  "closing": "and explain whether you would return to it"
+ },
+ {
+  "id": "p2-12-14",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Intermediate",
+  "text": "Describe a time you spent a day without any plans",
+  "bullets": [
+   "when it was",
+   "what you ended up doing",
+   "how you felt"
+  ],
+  "closing": "and explain whether you would like more such days"
+ },
+ {
+  "id": "p2-12-15",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Advanced",
+  "text": "Describe a traditional game or sport from your country",
+  "bullets": [
+   "how it is played",
+   "who plays it",
+   "when it is played"
+  ],
+  "closing": "and explain why it has survived"
+ },
+ {
+  "id": "p2-12-16",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Advanced",
+  "text": "Describe an activity that requires a lot of patience",
+  "bullets": [
+   "what it is",
+   "who does it",
+   "what makes it slow"
+  ],
+  "closing": "and explain why people still choose it"
+ },
+ {
+  "id": "p2-12-17",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Advanced",
+  "text": "Describe a leisure activity that has become more popular",
+  "bullets": [
+   "what it is",
+   "who does it",
+   "how it has grown"
+  ],
+  "closing": "and explain why it has caught on"
+ },
+ {
+  "id": "p2-12-18",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Advanced",
+  "text": "Describe a hobby that could become a career",
+  "bullets": [
+   "what it is",
+   "what skills it needs",
+   "how it could earn money"
+  ],
+  "closing": "and explain what the risks would be"
+ },
+ {
+  "id": "p2-12-19",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Advanced",
+  "text": "Describe an activity you once disliked but now enjoy",
+  "bullets": [
+   "what it is",
+   "why you disliked it",
+   "what changed"
+  ],
+  "closing": "and explain what this tells you about yourself"
+ },
+ {
+  "id": "p2-12-20",
+  "part": 2,
+  "topic": "Hobbies and Leisure",
+  "level": "Advanced",
+  "text": "Describe a way of spending free time that you think is wasteful",
+  "bullets": [
+   "what it is",
+   "who does it",
+   "how long they spend"
+  ],
+  "closing": "and explain why you hold this view"
+ },
+ {
+  "id": "p2-13-01",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a journey you make regularly",
+  "bullets": [
+   "where you go",
+   "how you travel",
+   "how long it takes"
+  ],
+  "closing": "and explain how you feel about the journey"
+ },
+ {
+  "id": "p2-13-02",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a holiday you would like to take",
+  "bullets": [
+   "where you would go",
+   "who with",
+   "what you would do"
+  ],
+  "closing": "and explain why you would choose it"
+ },
+ {
+  "id": "p2-13-03",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a train or bus ride you remember",
+  "bullets": [
+   "where you were going",
+   "what you saw",
+   "what you did on the way"
+  ],
+  "closing": "and explain why you remember it"
+ },
+ {
+  "id": "p2-13-04",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a tourist attraction in your country",
+  "bullets": [
+   "where it is",
+   "what visitors can do",
+   "when they go"
+  ],
+  "closing": "and explain why it attracts people"
+ },
+ {
+  "id": "p2-13-05",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a hotel or guesthouse you stayed in",
+  "bullets": [
+   "where it was",
+   "what it was like",
+   "why you were there"
+  ],
+  "closing": "and explain whether you would stay again"
+ },
+ {
+  "id": "p2-13-06",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a country you would like to visit",
+  "bullets": [
+   "which country",
+   "what you know about it",
+   "what you would see"
+  ],
+  "closing": "and explain why it interests you"
+ },
+ {
+  "id": "p2-13-07",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Easy",
+  "text": "Describe a time you showed a visitor around",
+  "bullets": [
+   "who the visitor was",
+   "where you took them",
+   "what they thought"
+  ],
+  "closing": "and explain why you chose those places"
+ },
+ {
+  "id": "p2-13-08",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a long journey you made",
+  "bullets": [
+   "where you went",
+   "how you prepared",
+   "what happened"
+  ],
+  "closing": "and explain whether you enjoyed it"
+ },
+ {
+  "id": "p2-13-09",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a place you visited that was very different from home",
+  "bullets": [
+   "where it was",
+   "what was different",
+   "how you coped"
+  ],
+  "closing": "and explain what you thought of the differences"
+ },
+ {
+  "id": "p2-13-10",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a trip that did not go as planned",
+  "bullets": [
+   "where you went",
+   "what went wrong",
+   "what you did"
+  ],
+  "closing": "and explain how you view it now"
+ },
+ {
+  "id": "p2-13-11",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a means of transport you would like to try",
+  "bullets": [
+   "what it is",
+   "where it operates",
+   "how you know about it"
+  ],
+  "closing": "and explain why you would like to try it"
+ },
+ {
+  "id": "p2-13-12",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a journey through beautiful countryside",
+  "bullets": [
+   "where it was",
+   "who was with you",
+   "what you saw"
+  ],
+  "closing": "and explain why the scenery impressed you"
+ },
+ {
+  "id": "p2-13-13",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a souvenir you brought home",
+  "bullets": [
+   "what it is",
+   "where you got it",
+   "where you keep it"
+  ],
+  "closing": "and explain what it reminds you of"
+ },
+ {
+  "id": "p2-13-14",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Intermediate",
+  "text": "Describe a time you travelled with a group",
+  "bullets": [
+   "where you went",
+   "who was in the group",
+   "what you did together"
+  ],
+  "closing": "and explain what travelling in a group was like"
+ },
+ {
+  "id": "p2-13-15",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Advanced",
+  "text": "Describe a historic route or city you want to explore",
+  "bullets": [
+   "where it is",
+   "what happened there",
+   "what you would look for"
+  ],
+  "closing": "and explain why its history draws you"
+ },
+ {
+  "id": "p2-13-16",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Advanced",
+  "text": "Describe a journey you would not like to repeat",
+  "bullets": [
+   "where you were going",
+   "what the conditions were",
+   "what made it unpleasant"
+  ],
+  "closing": "and explain what would have improved it"
+ },
+ {
+  "id": "p2-13-17",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Advanced",
+  "text": "Describe a place that was better than photographs suggested",
+  "bullets": [
+   "what you had seen beforehand",
+   "what you found",
+   "how long you stayed"
+  ],
+  "closing": "and explain why pictures could not capture it"
+ },
+ {
+  "id": "p2-13-18",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Advanced",
+  "text": "Describe a trip that taught you something about another culture",
+  "bullets": [
+   "where you went",
+   "whom you met",
+   "what you observed"
+  ],
+  "closing": "and explain how it changed your assumptions"
+ },
+ {
+  "id": "p2-13-19",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Advanced",
+  "text": "Describe a remote place you would like to visit",
+  "bullets": [
+   "where it is",
+   "how you would get there",
+   "what challenges there would be"
+  ],
+  "closing": "and explain why its remoteness appeals to you"
+ },
+ {
+  "id": "p2-13-20",
+  "part": 2,
+  "topic": "Travel and Journeys",
+  "level": "Advanced",
+  "text": "Describe a time you chose to stay at home instead of travelling",
+  "bullets": [
+   "what the plan had been",
+   "why you stayed",
+   "what you did"
+  ],
+  "closing": "and explain whether it was a wise decision"
+ },
+ {
+  "id": "p2-14-01",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe your favourite season",
+  "bullets": [
+   "what the weather is like",
+   "what people do",
+   "what you enjoy"
+  ],
+  "closing": "and explain why it is your favourite"
+ },
+ {
+  "id": "p2-14-02",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe an animal you like",
+  "bullets": [
+   "what it looks like",
+   "where it lives",
+   "where you have seen it"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-14-03",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe a flower or tree that is common where you live",
+  "bullets": [
+   "what it looks like",
+   "where it grows",
+   "when you notice it"
+  ],
+  "closing": "and explain what it means to local people"
+ },
+ {
+  "id": "p2-14-04",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe a time you saw animals in the wild or in a zoo",
+  "bullets": [
+   "where you were",
+   "which animals you saw",
+   "what they were doing"
+  ],
+  "closing": "and explain how you felt"
+ },
+ {
+  "id": "p2-14-05",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe a river, lake or sea you know",
+  "bullets": [
+   "where it is",
+   "what it looks like",
+   "what people do there"
+  ],
+  "closing": "and explain why it is important"
+ },
+ {
+  "id": "p2-14-06",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe a plant you or your family grew",
+  "bullets": [
+   "what it was",
+   "where you grew it",
+   "how you cared for it"
+  ],
+  "closing": "and explain what you learned from growing it"
+ },
+ {
+  "id": "p2-14-07",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Easy",
+  "text": "Describe a time you enjoyed the rain or snow",
+  "bullets": [
+   "where you were",
+   "who you were with",
+   "what you did"
+  ],
+  "closing": "and explain why it was enjoyable"
+ },
+ {
+  "id": "p2-14-08",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe a mountain or hill area you know about",
+  "bullets": [
+   "where it is",
+   "what it is like",
+   "what people do there"
+  ],
+  "closing": "and explain why you would recommend it"
+ },
+ {
+  "id": "p2-14-09",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe an environmental problem in your area",
+  "bullets": [
+   "what it is",
+   "what causes it",
+   "who is affected"
+  ],
+  "closing": "and explain what could be done about it"
+ },
+ {
+  "id": "p2-14-10",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe a way you have saved energy or water",
+  "bullets": [
+   "what you did",
+   "why you started",
+   "how others reacted"
+  ],
+  "closing": "and explain whether it made a difference"
+ },
+ {
+  "id": "p2-14-11",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe a law to protect the environment you would like",
+  "bullets": [
+   "what it would require",
+   "who would follow it",
+   "how it would be enforced"
+  ],
+  "closing": "and explain why it is needed"
+ },
+ {
+  "id": "p2-14-12",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe a time extreme weather affected you",
+  "bullets": [
+   "what happened",
+   "where you were",
+   "what people did"
+  ],
+  "closing": "and explain how it changed your plans or views"
+ },
+ {
+  "id": "p2-14-13",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe a green area that was lost to building",
+  "bullets": [
+   "where it was",
+   "what used to be there",
+   "what is there now"
+  ],
+  "closing": "and explain how local people felt"
+ },
+ {
+  "id": "p2-14-14",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Intermediate",
+  "text": "Describe an animal that needs protection",
+  "bullets": [
+   "what it is",
+   "why it is threatened",
+   "what is being done"
+  ],
+  "closing": "and explain why it is worth saving"
+ },
+ {
+  "id": "p2-14-15",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Advanced",
+  "text": "Describe a person or group that works to protect nature",
+  "bullets": [
+   "who they are",
+   "what they do",
+   "how you heard of them"
+  ],
+  "closing": "and explain why their work matters"
+ },
+ {
+  "id": "p2-14-16",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Advanced",
+  "text": "Describe a clean-up or tree-planting activity",
+  "bullets": [
+   "where it happened",
+   "who took part",
+   "what was done"
+  ],
+  "closing": "and explain what effect it had"
+ },
+ {
+  "id": "p2-14-17",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Advanced",
+  "text": "Describe a natural event you would like to witness",
+  "bullets": [
+   "what it is",
+   "where it happens",
+   "how you learned about it"
+  ],
+  "closing": "and explain why it fascinates you"
+ },
+ {
+  "id": "p2-14-18",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Advanced",
+  "text": "Describe a change in the climate that people around you discuss",
+  "bullets": [
+   "what has changed",
+   "when people noticed",
+   "how it affects them"
+  ],
+  "closing": "and explain how concerned you are"
+ },
+ {
+  "id": "p2-14-19",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Advanced",
+  "text": "Describe a product you avoid because of its effect on nature",
+  "bullets": [
+   "what it is",
+   "what you use instead",
+   "how you decided"
+  ],
+  "closing": "and explain why you think others should consider it"
+ },
+ {
+  "id": "p2-14-20",
+  "part": 2,
+  "topic": "Nature and Environment",
+  "level": "Advanced",
+  "text": "Describe a situation where nature and development came into conflict",
+  "bullets": [
+   "where it was",
+   "who wanted what",
+   "what was decided"
+  ],
+  "closing": "and explain whether the outcome was fair"
+ },
+ {
+  "id": "p2-15-01",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe a meal you like to eat",
+  "bullets": [
+   "what is in it",
+   "how it is made",
+   "when you eat it"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-15-02",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe a traditional dish from your country",
+  "bullets": [
+   "what the ingredients are",
+   "who usually makes it",
+   "when it is served"
+  ],
+  "closing": "and explain why it is important"
+ },
+ {
+  "id": "p2-15-03",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe your morning routine",
+  "bullets": [
+   "what time you start",
+   "what you do first",
+   "how long it takes"
+  ],
+  "closing": "and explain whether you would change it"
+ },
+ {
+  "id": "p2-15-04",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe a drink that is popular where you live",
+  "bullets": [
+   "what it is",
+   "how it is prepared",
+   "when people drink it"
+  ],
+  "closing": "and explain why it is so popular"
+ },
+ {
+  "id": "p2-15-05",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe a time you cooked for other people",
+  "bullets": [
+   "what you made",
+   "for whom",
+   "how it went"
+  ],
+  "closing": "and explain how you felt about cooking for them"
+ },
+ {
+  "id": "p2-15-06",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe a restaurant meal that you remember",
+  "bullets": [
+   "where you were",
+   "what you ate",
+   "who paid for or joined you"
+  ],
+  "closing": "and explain why it stands out"
+ },
+ {
+  "id": "p2-15-07",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Easy",
+  "text": "Describe a household task you do",
+  "bullets": [
+   "what it involves",
+   "how often you do it",
+   "who taught you"
+  ],
+  "closing": "and explain how you feel about doing it"
+ },
+ {
+  "id": "p2-15-08",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a healthy food you have started to eat",
+  "bullets": [
+   "what it is",
+   "why you started",
+   "how you prepare it"
+  ],
+  "closing": "and explain whether you will continue"
+ },
+ {
+  "id": "p2-15-09",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a part of your day that you value most",
+  "bullets": [
+   "when it is",
+   "what you do",
+   "who is with you"
+  ],
+  "closing": "and explain why it is valuable"
+ },
+ {
+  "id": "p2-15-10",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a custom related to eating in your culture",
+  "bullets": [
+   "what people do",
+   "when they do it",
+   "who teaches it"
+  ],
+  "closing": "and explain why the custom continues"
+ },
+ {
+  "id": "p2-15-11",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a time you were a guest in someone's home",
+  "bullets": [
+   "whose home it was",
+   "what they offered you",
+   "what you talked about"
+  ],
+  "closing": "and explain how you felt as a guest"
+ },
+ {
+  "id": "p2-15-12",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a time you were a host",
+  "bullets": [
+   "who came",
+   "how you prepared",
+   "what happened"
+  ],
+  "closing": "and explain what made it easy or difficult"
+ },
+ {
+  "id": "p2-15-13",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a recipe that has been passed down",
+  "bullets": [
+   "what the dish is",
+   "who passed it on",
+   "what makes it special"
+  ],
+  "closing": "and explain why it should be preserved"
+ },
+ {
+  "id": "p2-15-14",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Intermediate",
+  "text": "Describe a change you made to your daily routine",
+  "bullets": [
+   "what you changed",
+   "why",
+   "how hard it was"
+  ],
+  "closing": "and explain what effect it has had"
+ },
+ {
+  "id": "p2-15-15",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Advanced",
+  "text": "Describe a shopping trip for an important occasion",
+  "bullets": [
+   "what the occasion was",
+   "what you needed",
+   "where you went"
+  ],
+  "closing": "and explain whether you found what you wanted"
+ },
+ {
+  "id": "p2-15-16",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Advanced",
+  "text": "Describe a foreign food that has become common locally",
+  "bullets": [
+   "what it is",
+   "where it is sold",
+   "who eats it"
+  ],
+  "closing": "and explain why it has become popular"
+ },
+ {
+  "id": "p2-15-17",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Advanced",
+  "text": "Describe a time you wasted less or reused something at home",
+  "bullets": [
+   "what it was",
+   "what you did with it",
+   "who gave you the idea"
+  ],
+  "closing": "and explain why the habit is worthwhile"
+ },
+ {
+  "id": "p2-15-18",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Advanced",
+  "text": "Describe a routine you follow before an important day",
+  "bullets": [
+   "what you do",
+   "when you begin",
+   "why you developed it"
+  ],
+  "closing": "and explain how much it helps you"
+ },
+ {
+  "id": "p2-15-19",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Advanced",
+  "text": "Describe a comfort you would find hard to give up",
+  "bullets": [
+   "what it is",
+   "when you enjoy it",
+   "how it became part of your life"
+  ],
+  "closing": "and explain why it means so much"
+ },
+ {
+  "id": "p2-15-20",
+  "part": 2,
+  "topic": "Food and Daily Life",
+  "level": "Advanced",
+  "text": "Describe an everyday problem that wastes your time",
+  "bullets": [
+   "what it is",
+   "how often it happens",
+   "what you have tried"
+  ],
+  "closing": "and explain how it could be solved"
+ },
+ {
+  "id": "p2-16-01",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe a job you would like to have",
+  "bullets": [
+   "what it is",
+   "what the duties are",
+   "what you need to do it"
+  ],
+  "closing": "and explain why it attracts you"
+ },
+ {
+  "id": "p2-16-02",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe a job you think is very interesting",
+  "bullets": [
+   "what the work involves",
+   "who does it",
+   "how you learned about it"
+  ],
+  "closing": "and explain why it is interesting"
+ },
+ {
+  "id": "p2-16-03",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe your first experience of earning money",
+  "bullets": [
+   "what you did",
+   "how old you were",
+   "what you spent it on"
+  ],
+  "closing": "and explain how you felt about it"
+ },
+ {
+  "id": "p2-16-04",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe a plan you have for the coming year",
+  "bullets": [
+   "what it is",
+   "when you will start",
+   "who is involved"
+  ],
+  "closing": "and explain why you made this plan"
+ },
+ {
+  "id": "p2-16-05",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe a business you would like to start",
+  "bullets": [
+   "what it would sell or do",
+   "where it would be",
+   "who your customers would be"
+  ],
+  "closing": "and explain why it could succeed"
+ },
+ {
+  "id": "p2-16-06",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe an ambition you had as a child",
+  "bullets": [
+   "what it was",
+   "why you had it",
+   "whether it has changed"
+  ],
+  "closing": "and explain how you feel about it now"
+ },
+ {
+  "id": "p2-16-07",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Easy",
+  "text": "Describe a workplace you have visited",
+  "bullets": [
+   "where it was",
+   "what people were doing",
+   "why you were there"
+  ],
+  "closing": "and explain whether you would like to work there"
+ },
+ {
+  "id": "p2-16-08",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a successful small business you know",
+  "bullets": [
+   "what it does",
+   "who runs it",
+   "how long it has existed"
+  ],
+  "closing": "and explain why it does well"
+ },
+ {
+  "id": "p2-16-09",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a job that helps society",
+  "bullets": [
+   "what the job is",
+   "what these workers do",
+   "what skills they need"
+  ],
+  "closing": "and explain why it deserves respect"
+ },
+ {
+  "id": "p2-16-10",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a skill you need for your future career",
+  "bullets": [
+   "what it is",
+   "how you are developing it",
+   "what is difficult"
+  ],
+  "closing": "and explain why it will be necessary"
+ },
+ {
+  "id": "p2-16-11",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a time you had a job interview or formal selection",
+  "bullets": [
+   "what it was for",
+   "what you were asked",
+   "how you prepared"
+  ],
+  "closing": "and explain how you think you performed"
+ },
+ {
+  "id": "p2-16-12",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a task at work or school that you found boring",
+  "bullets": [
+   "what it was",
+   "how often you did it",
+   "how you got through it"
+  ],
+  "closing": "and explain how it could be made better"
+ },
+ {
+  "id": "p2-16-13",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a piece of career advice you received",
+  "bullets": [
+   "who gave it",
+   "what they said",
+   "whether you followed it"
+  ],
+  "closing": "and explain why it was or was not helpful"
+ },
+ {
+  "id": "p2-16-14",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Intermediate",
+  "text": "Describe a job you would never want to do",
+  "bullets": [
+   "what it is",
+   "what it involves",
+   "who does it"
+  ],
+  "closing": "and explain why it would not suit you"
+ },
+ {
+  "id": "p2-16-15",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Advanced",
+  "text": "Describe a change you hope to make in your life",
+  "bullets": [
+   "what it is",
+   "what you need to do",
+   "when it might happen"
+  ],
+  "closing": "and explain why it is important"
+ },
+ {
+  "id": "p2-16-16",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Advanced",
+  "text": "Describe a person whose career path you would like to follow",
+  "bullets": [
+   "who they are",
+   "what they did",
+   "how you know about them"
+  ],
+  "closing": "and explain why their path appeals to you"
+ },
+ {
+  "id": "p2-16-17",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Advanced",
+  "text": "Describe a job that did not exist twenty years ago",
+  "bullets": [
+   "what it is",
+   "what people do",
+   "how they train"
+  ],
+  "closing": "and explain why it has appeared"
+ },
+ {
+  "id": "p2-16-18",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Advanced",
+  "text": "Describe a difficult professional or academic choice",
+  "bullets": [
+   "what you had to choose",
+   "whom you consulted",
+   "what you chose"
+  ],
+  "closing": "and explain how it has shaped your plans"
+ },
+ {
+  "id": "p2-16-19",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Advanced",
+  "text": "Describe a long-term goal that requires sacrifice",
+  "bullets": [
+   "what the goal is",
+   "what you have to give up",
+   "how you stay motivated"
+  ],
+  "closing": "and explain why you think the cost is justified"
+ },
+ {
+  "id": "p2-16-20",
+  "part": 2,
+  "topic": "Work and Ambitions",
+  "level": "Advanced",
+  "text": "Describe a way your idea of success has changed",
+  "bullets": [
+   "what you used to believe",
+   "what you believe now",
+   "what influenced you"
+  ],
+  "closing": "and explain why the change matters"
+ },
+ {
+  "id": "p2-17-01",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a custom from your country that you like",
+  "bullets": [
+   "what people do",
+   "when they do it",
+   "who takes part"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-17-02",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a local craft or handmade product",
+  "bullets": [
+   "what it is",
+   "who makes it",
+   "how it is made"
+  ],
+  "closing": "and explain why it is valued"
+ },
+ {
+  "id": "p2-17-03",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a piece of traditional clothing",
+  "bullets": [
+   "what it looks like",
+   "when it is worn",
+   "who wears it"
+  ],
+  "closing": "and explain what it expresses"
+ },
+ {
+  "id": "p2-17-04",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a public service you have used",
+  "bullets": [
+   "what it was",
+   "why you used it",
+   "how it worked"
+  ],
+  "closing": "and explain how it could be improved"
+ },
+ {
+  "id": "p2-17-05",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a rule at home or school that you think is good",
+  "bullets": [
+   "what the rule is",
+   "who made it",
+   "how people follow it"
+  ],
+  "closing": "and explain why it is a good rule"
+ },
+ {
+  "id": "p2-17-06",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a volunteer activity you would like to do",
+  "bullets": [
+   "what it involves",
+   "whom it would help",
+   "when you could do it"
+  ],
+  "closing": "and explain why you want to do it"
+ },
+ {
+  "id": "p2-17-07",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Easy",
+  "text": "Describe a way people in your area help each other",
+  "bullets": [
+   "what they do",
+   "when it happens",
+   "who benefits"
+  ],
+  "closing": "and explain why this matters to the community"
+ },
+ {
+  "id": "p2-17-08",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe a law you would like to introduce",
+  "bullets": [
+   "what it would say",
+   "whom it would affect",
+   "what problem it addresses"
+  ],
+  "closing": "and explain why it would improve society"
+ },
+ {
+  "id": "p2-17-09",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe a tradition that is changing",
+  "bullets": [
+   "what it used to involve",
+   "what happens now",
+   "who prefers which"
+  ],
+  "closing": "and explain why it is changing"
+ },
+ {
+  "id": "p2-17-10",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe a cultural performance you have seen",
+  "bullets": [
+   "what kind it was",
+   "where you saw it",
+   "what the performers did"
+  ],
+  "closing": "and explain why it is culturally important"
+ },
+ {
+  "id": "p2-17-11",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe a time you met someone from another culture",
+  "bullets": [
+   "where you met",
+   "what you talked about",
+   "what differed"
+  ],
+  "closing": "and explain what you learned from the meeting"
+ },
+ {
+  "id": "p2-17-12",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe a social problem you have noticed",
+  "bullets": [
+   "what it is",
+   "where you see it",
+   "who is affected"
+  ],
+  "closing": "and explain what might reduce it"
+ },
+ {
+  "id": "p2-17-13",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe an organisation that does good work",
+  "bullets": [
+   "what it is",
+   "whom it helps",
+   "how you know about it"
+  ],
+  "closing": "and explain why its work is effective"
+ },
+ {
+  "id": "p2-17-14",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Intermediate",
+  "text": "Describe a proverb or saying people use often",
+  "bullets": [
+   "what it is",
+   "when people say it",
+   "what it means"
+  ],
+  "closing": "and explain whether you think it is true"
+ },
+ {
+  "id": "p2-17-15",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Advanced",
+  "text": "Describe a public facility your town needs",
+  "bullets": [
+   "what it would be",
+   "where it should be",
+   "who would use it"
+  ],
+  "closing": "and explain why it is needed"
+ },
+ {
+  "id": "p2-17-16",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Advanced",
+  "text": "Describe a time you saw strangers being kind",
+  "bullets": [
+   "where you were",
+   "what happened",
+   "how others reacted"
+  ],
+  "closing": "and explain why it made an impression"
+ },
+ {
+  "id": "p2-17-17",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Advanced",
+  "text": "Describe an old person's account of how life used to be",
+  "bullets": [
+   "who told you",
+   "what period they described",
+   "what was different"
+  ],
+  "closing": "and explain what surprised you about it"
+ },
+ {
+  "id": "p2-17-18",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Advanced",
+  "text": "Describe a change in attitudes you have noticed",
+  "bullets": [
+   "what people used to think",
+   "what they think now",
+   "what caused it"
+  ],
+  "closing": "and explain whether it is a change for the better"
+ },
+ {
+  "id": "p2-17-19",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Advanced",
+  "text": "Describe a piece of art or monument in a public space",
+  "bullets": [
+   "where it is",
+   "what it shows",
+   "how people respond to it"
+  ],
+  "closing": "and explain why it was placed there"
+ },
+ {
+  "id": "p2-17-20",
+  "part": 2,
+  "topic": "Society and Culture",
+  "level": "Advanced",
+  "text": "Describe a debate in your community that divides opinion",
+  "bullets": [
+   "what it is about",
+   "who holds which view",
+   "how it has developed"
+  ],
+  "closing": "and explain why agreement is difficult"
+ },
+ {
+  "id": "p2-18-01",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a habit you would like to have",
+  "bullets": [
+   "what it is",
+   "how you would start",
+   "who has it already"
+  ],
+  "closing": "and explain why it would be good for you"
+ },
+ {
+  "id": "p2-18-02",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a time you tried to be healthier",
+  "bullets": [
+   "what you did",
+   "why you started",
+   "how long it lasted"
+  ],
+  "closing": "and explain how it made you feel"
+ },
+ {
+  "id": "p2-18-03",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a person or thing that motivates you",
+  "bullets": [
+   "what or who it is",
+   "when you need it",
+   "how it works on you"
+  ],
+  "closing": "and explain why it is effective"
+ },
+ {
+  "id": "p2-18-04",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a piece of advice you would give a younger person",
+  "bullets": [
+   "what it is",
+   "when they would need it",
+   "how you learned it"
+  ],
+  "closing": "and explain why it is important"
+ },
+ {
+  "id": "p2-18-05",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a time you felt proud of your patience",
+  "bullets": [
+   "what the situation was",
+   "how long it lasted",
+   "what you did"
+  ],
+  "closing": "and explain why patience helped"
+ },
+ {
+  "id": "p2-18-06",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a promise you kept",
+  "bullets": [
+   "what you promised",
+   "to whom",
+   "what made it hard"
+  ],
+  "closing": "and explain why keeping it mattered"
+ },
+ {
+  "id": "p2-18-07",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Easy",
+  "text": "Describe a time you were honest about something uncomfortable",
+  "bullets": [
+   "what it was",
+   "whom you told",
+   "how they reacted"
+  ],
+  "closing": "and explain whether you are glad you spoke"
+ },
+ {
+  "id": "p2-18-08",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe a quality you would like to improve",
+  "bullets": [
+   "what it is",
+   "when you notice the need",
+   "what you are doing about it"
+  ],
+  "closing": "and explain why it matters to you"
+ },
+ {
+  "id": "p2-18-09",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe a time you asked for help",
+  "bullets": [
+   "what you needed",
+   "whom you asked",
+   "what they did"
+  ],
+  "closing": "and explain how you felt about asking"
+ },
+ {
+  "id": "p2-18-10",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe a time you said no to something",
+  "bullets": [
+   "what you were asked",
+   "why you refused",
+   "how the other person reacted"
+  ],
+  "closing": "and explain whether it was the right decision"
+ },
+ {
+  "id": "p2-18-11",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe a decision that improved your life",
+  "bullets": [
+   "what you decided",
+   "what the alternatives were",
+   "what changed"
+  ],
+  "closing": "and explain why it had such an effect"
+ },
+ {
+  "id": "p2-18-12",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe a time you learned from criticism",
+  "bullets": [
+   "who criticised you",
+   "what they said",
+   "what you did afterwards"
+  ],
+  "closing": "and explain why it was useful in the end"
+ },
+ {
+  "id": "p2-18-13",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe something you used to worry about",
+  "bullets": [
+   "what it was",
+   "why it worried you",
+   "what changed"
+  ],
+  "closing": "and explain how you handle similar worries now"
+ },
+ {
+  "id": "p2-18-14",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Intermediate",
+  "text": "Describe a time you had to be independent",
+  "bullets": [
+   "what the situation was",
+   "what you did alone",
+   "what was difficult"
+  ],
+  "closing": "and explain what you discovered about yourself"
+ },
+ {
+  "id": "p2-18-15",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Advanced",
+  "text": "Describe a belief about success that you question",
+  "bullets": [
+   "what the belief is",
+   "where you heard it",
+   "why you doubt it"
+  ],
+  "closing": "and explain what you think instead"
+ },
+ {
+  "id": "p2-18-16",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Advanced",
+  "text": "Describe a time you gave up something for someone else",
+  "bullets": [
+   "what you gave up",
+   "who it was for",
+   "how they responded"
+  ],
+  "closing": "and explain whether you would do it again"
+ },
+ {
+  "id": "p2-18-17",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Advanced",
+  "text": "Describe an opportunity you missed",
+  "bullets": [
+   "what it was",
+   "why you missed it",
+   "what might have happened"
+  ],
+  "closing": "and explain how it affects your choices now"
+ },
+ {
+  "id": "p2-18-18",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Advanced",
+  "text": "Describe a time you changed your mind after thinking carefully",
+  "bullets": [
+   "what your first view was",
+   "what you considered",
+   "what you concluded"
+  ],
+  "closing": "and explain why careful thought mattered"
+ },
+ {
+  "id": "p2-18-19",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Advanced",
+  "text": "Describe a value you learned from your upbringing",
+  "bullets": [
+   "what it is",
+   "who showed it to you",
+   "a time it guided you"
+  ],
+  "closing": "and explain why you have kept it"
+ },
+ {
+  "id": "p2-18-20",
+  "part": 2,
+  "topic": "Decisions and Personal Growth",
+  "level": "Advanced",
+  "text": "Describe a moment when you understood someone else's point of view",
+  "bullets": [
+   "who the person was",
+   "what you disagreed about",
+   "what helped you understand"
+  ],
+  "closing": "and explain how it changed your behaviour"
+ },
+ {
+  "id": "p2-19-01",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe a friend you have known for a long time",
+  "bullets": [
+   "when you met",
+   "what you do together",
+   "how often you talk"
+  ],
+  "closing": "and explain why the friendship has lasted"
+ },
+ {
+  "id": "p2-19-02",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe a time you made a new friend",
+  "bullets": [
+   "where you were",
+   "who spoke first",
+   "what you talked about"
+  ],
+  "closing": "and explain why you got on well"
+ },
+ {
+  "id": "p2-19-03",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe someone you like talking to",
+  "bullets": [
+   "who they are",
+   "what you discuss",
+   "where you usually talk"
+  ],
+  "closing": "and explain why conversation with them is easy"
+ },
+ {
+  "id": "p2-19-04",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe a time a friend helped you",
+  "bullets": [
+   "what you needed",
+   "what your friend did",
+   "how long it took"
+  ],
+  "closing": "and explain why their help mattered"
+ },
+ {
+  "id": "p2-19-05",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe a family celebration that brought relatives together",
+  "bullets": [
+   "what the reason was",
+   "who came",
+   "what you did"
+  ],
+  "closing": "and explain how you felt seeing everyone"
+ },
+ {
+  "id": "p2-19-06",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe a relative who lives far away",
+  "bullets": [
+   "who they are",
+   "where they live",
+   "how you keep in touch"
+  ],
+  "closing": "and explain what you would like to do with them"
+ },
+ {
+  "id": "p2-19-07",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Easy",
+  "text": "Describe a person you enjoy working on projects with",
+  "bullets": [
+   "who they are",
+   "what you have made or done",
+   "how you divide tasks"
+  ],
+  "closing": "and explain why it works so well"
+ },
+ {
+  "id": "p2-19-08",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a friend whose interests differ from yours",
+  "bullets": [
+   "who they are",
+   "what they like",
+   "what you have in common"
+  ],
+  "closing": "and explain why you remain close"
+ },
+ {
+  "id": "p2-19-09",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a time you reconnected with someone",
+  "bullets": [
+   "who it was",
+   "how you lost touch",
+   "how you met again"
+  ],
+  "closing": "and explain how the relationship felt afterwards"
+ },
+ {
+  "id": "p2-19-10",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a couple or partnership you admire",
+  "bullets": [
+   "who they are",
+   "how you know them",
+   "how they treat each other"
+  ],
+  "closing": "and explain why you admire their relationship"
+ },
+ {
+  "id": "p2-19-11",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a person you trust with your problems",
+  "bullets": [
+   "who they are",
+   "what you tell them",
+   "how they respond"
+  ],
+  "closing": "and explain why you trust them"
+ },
+ {
+  "id": "p2-19-12",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a time you introduced two people to each other",
+  "bullets": [
+   "who they were",
+   "why you introduced them",
+   "what happened"
+  ],
+  "closing": "and explain how you felt about the result"
+ },
+ {
+  "id": "p2-19-13",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a relationship between generations that impresses you",
+  "bullets": [
+   "who is involved",
+   "what they do together",
+   "what each gains"
+  ],
+  "closing": "and explain why it stands out"
+ },
+ {
+  "id": "p2-19-14",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Intermediate",
+  "text": "Describe a time you supported someone through a difficult period",
+  "bullets": [
+   "who it was",
+   "what was happening",
+   "what you did"
+  ],
+  "closing": "and explain what you learned about friendship"
+ },
+ {
+  "id": "p2-19-15",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Advanced",
+  "text": "Describe a misunderstanding between you and another person",
+  "bullets": [
+   "how it began",
+   "what each of you thought",
+   "how it was cleared up"
+  ],
+  "closing": "and explain what would have prevented it"
+ },
+ {
+  "id": "p2-19-16",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Advanced",
+  "text": "Describe someone who was once a rival and became a friend",
+  "bullets": [
+   "who they are",
+   "why you competed",
+   "what changed"
+  ],
+  "closing": "and explain what the change taught you"
+ },
+ {
+  "id": "p2-19-17",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Advanced",
+  "text": "Describe a friendship that gradually faded",
+  "bullets": [
+   "who it was with",
+   "what you used to share",
+   "what changed"
+  ],
+  "closing": "and explain how you feel about it now"
+ },
+ {
+  "id": "p2-19-18",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Advanced",
+  "text": "Describe a time someone showed loyalty to you",
+  "bullets": [
+   "who it was",
+   "what the situation was",
+   "what they did"
+  ],
+  "closing": "and explain why loyalty was important then"
+ },
+ {
+  "id": "p2-19-19",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Advanced",
+  "text": "Describe a person who gives you honest feedback",
+  "bullets": [
+   "who they are",
+   "when they give it",
+   "an example of it"
+  ],
+  "closing": "and explain why you value or resist it"
+ },
+ {
+  "id": "p2-19-20",
+  "part": 2,
+  "topic": "Friendship and Relationships",
+  "level": "Advanced",
+  "text": "Describe a community of people you feel part of",
+  "bullets": [
+   "who they are",
+   "what connects you",
+   "what you do together"
+  ],
+  "closing": "and explain why belonging to it matters"
+ },
+ {
+  "id": "p2-20-01",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a picture or painting you like",
+  "bullets": [
+   "what it shows",
+   "where you saw it",
+   "what colours it uses"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-20-02",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a time you drew or painted something",
+  "bullets": [
+   "what you made",
+   "where you were",
+   "who saw it"
+  ],
+  "closing": "and explain how you felt about your work"
+ },
+ {
+  "id": "p2-20-03",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a dance you have seen or tried",
+  "bullets": [
+   "what kind of dance it is",
+   "where you saw it",
+   "who was dancing"
+  ],
+  "closing": "and explain what you thought of it"
+ },
+ {
+  "id": "p2-20-04",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a song or poem you learned as a child",
+  "bullets": [
+   "what it was about",
+   "who taught you",
+   "when you performed it"
+  ],
+  "closing": "and explain why you remember it"
+ },
+ {
+  "id": "p2-20-05",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a handmade item you admire",
+  "bullets": [
+   "what it is",
+   "who made it",
+   "what it is made of"
+  ],
+  "closing": "and explain why you admire the workmanship"
+ },
+ {
+  "id": "p2-20-06",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a creative person you know",
+  "bullets": [
+   "who they are",
+   "what they create",
+   "how often they do it"
+  ],
+  "closing": "and explain why you find them creative"
+ },
+ {
+  "id": "p2-20-07",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Easy",
+  "text": "Describe a performance you took part in",
+  "bullets": [
+   "what it was",
+   "what your role was",
+   "how you rehearsed"
+  ],
+  "closing": "and explain how you felt in front of the audience"
+ },
+ {
+  "id": "p2-20-08",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe a well-designed object",
+  "bullets": [
+   "what it is",
+   "who uses it",
+   "what makes the design good"
+  ],
+  "closing": "and explain why good design matters here"
+ },
+ {
+  "id": "p2-20-09",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe an art or craft you would like to learn",
+  "bullets": [
+   "what it is",
+   "who practises it",
+   "how you could learn it"
+  ],
+  "closing": "and explain why it attracts you"
+ },
+ {
+  "id": "p2-20-10",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe a building or interior with attractive decoration",
+  "bullets": [
+   "where it is",
+   "what the decoration is like",
+   "when you saw it"
+  ],
+  "closing": "and explain why it appeals to you"
+ },
+ {
+  "id": "p2-20-11",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe a time you came up with a new idea",
+  "bullets": [
+   "what the problem was",
+   "what your idea was",
+   "how you used it"
+  ],
+  "closing": "and explain how others responded"
+ },
+ {
+  "id": "p2-20-12",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe a film or show with impressive visual design",
+  "bullets": [
+   "what it was",
+   "what you saw",
+   "how it was different"
+  ],
+  "closing": "and explain why the visuals mattered"
+ },
+ {
+  "id": "p2-20-13",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe a style of music from your country",
+  "bullets": [
+   "what it sounds like",
+   "when it is played",
+   "who performs it"
+  ],
+  "closing": "and explain why it should be heard more"
+ },
+ {
+  "id": "p2-20-14",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Intermediate",
+  "text": "Describe a time you decorated a place",
+  "bullets": [
+   "what the place was",
+   "what you added",
+   "who helped"
+  ],
+  "closing": "and explain how the result changed the atmosphere"
+ },
+ {
+  "id": "p2-20-15",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Advanced",
+  "text": "Describe an artist from your country",
+  "bullets": [
+   "who they are",
+   "what they made",
+   "how you learned about them"
+  ],
+  "closing": "and explain why their work is significant"
+ },
+ {
+  "id": "p2-20-16",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Advanced",
+  "text": "Describe a work of art that you did not understand",
+  "bullets": [
+   "what it was",
+   "where you saw it",
+   "what puzzled you"
+  ],
+  "closing": "and explain whether it was still worth seeing"
+ },
+ {
+  "id": "p2-20-17",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Advanced",
+  "text": "Describe a creative solution someone found to an everyday problem",
+  "bullets": [
+   "who it was",
+   "what the problem was",
+   "what they did"
+  ],
+  "closing": "and explain why you thought it was clever"
+ },
+ {
+  "id": "p2-20-18",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Advanced",
+  "text": "Describe a photograph or image that carries a strong message",
+  "bullets": [
+   "what it shows",
+   "where you saw it",
+   "what the message is"
+  ],
+  "closing": "and explain why it is powerful"
+ },
+ {
+  "id": "p2-20-19",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Advanced",
+  "text": "Describe a creative activity that should be taught in schools",
+  "bullets": [
+   "what it is",
+   "how it could be taught",
+   "who would benefit"
+  ],
+  "closing": "and explain why it deserves a place"
+ },
+ {
+  "id": "p2-20-20",
+  "part": 2,
+  "topic": "Art and Creativity",
+  "level": "Advanced",
+  "text": "Describe a time creativity helped you express a feeling",
+  "bullets": [
+   "what you felt",
+   "what you created",
+   "whether you shared it"
+  ],
+  "closing": "and explain why this form of expression helped"
+ },
+ {
+  "id": "p2-21-01",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a way you keep fit",
+  "bullets": [
+   "what you do",
+   "where you do it",
+   "how often"
+  ],
+  "closing": "and explain why you chose this way"
+ },
+ {
+  "id": "p2-21-02",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a time you had a really good sleep or rest",
+  "bullets": [
+   "when it was",
+   "where you were",
+   "what you had done before"
+  ],
+  "closing": "and explain why it felt so good"
+ },
+ {
+  "id": "p2-21-03",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a place where you go to get fresh air",
+  "bullets": [
+   "where it is",
+   "how you get there",
+   "what you do there"
+  ],
+  "closing": "and explain how it makes you feel"
+ },
+ {
+  "id": "p2-21-04",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a sport or exercise you would like to try",
+  "bullets": [
+   "what it is",
+   "where it can be done",
+   "what equipment is needed"
+  ],
+  "closing": "and explain why you want to try it"
+ },
+ {
+  "id": "p2-21-05",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a time you encouraged someone to be active",
+  "bullets": [
+   "who it was",
+   "what you suggested",
+   "what you did together"
+  ],
+  "closing": "and explain how they responded"
+ },
+ {
+  "id": "p2-21-06",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a relaxing day you spent",
+  "bullets": [
+   "when it was",
+   "what you did",
+   "who was there"
+  ],
+  "closing": "and explain why it helped you recover"
+ },
+ {
+  "id": "p2-21-07",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Easy",
+  "text": "Describe a healthy meal you know how to prepare",
+  "bullets": [
+   "what is in it",
+   "how you make it",
+   "who taught you"
+  ],
+  "closing": "and explain why you consider it healthy"
+ },
+ {
+  "id": "p2-21-08",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe something you do when you feel stressed",
+  "bullets": [
+   "what it is",
+   "when you started doing it",
+   "how long you do it"
+  ],
+  "closing": "and explain why it helps you"
+ },
+ {
+  "id": "p2-21-09",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe a person who has a healthy lifestyle",
+  "bullets": [
+   "who they are",
+   "what they eat and do",
+   "how long they have lived this way"
+  ],
+  "closing": "and explain what you could learn from them"
+ },
+ {
+  "id": "p2-21-10",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe a time you spent a long period away from screens",
+  "bullets": [
+   "when it was",
+   "what you did instead",
+   "what was difficult"
+  ],
+  "closing": "and explain how you felt afterwards"
+ },
+ {
+  "id": "p2-21-11",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe a public facility that helps people stay healthy",
+  "bullets": [
+   "what it is",
+   "who uses it",
+   "what it offers"
+  ],
+  "closing": "and explain why it benefits the area"
+ },
+ {
+  "id": "p2-21-12",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe a time you recovered your energy after a tiring period",
+  "bullets": [
+   "what had tired you",
+   "what you did",
+   "how long it took"
+  ],
+  "closing": "and explain what worked best"
+ },
+ {
+  "id": "p2-21-13",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe a piece of health advice you follow",
+  "bullets": [
+   "what it is",
+   "where you heard it",
+   "how you apply it"
+  ],
+  "closing": "and explain why you trust it"
+ },
+ {
+  "id": "p2-21-14",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Intermediate",
+  "text": "Describe a change that helped you concentrate better",
+  "bullets": [
+   "what you changed",
+   "why",
+   "what happened"
+  ],
+  "closing": "and explain whether others could try it"
+ },
+ {
+  "id": "p2-21-15",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Advanced",
+  "text": "Describe a time you joined others for a physical activity",
+  "bullets": [
+   "what the activity was",
+   "who took part",
+   "where it was"
+  ],
+  "closing": "and explain what was enjoyable about doing it together"
+ },
+ {
+  "id": "p2-21-16",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Advanced",
+  "text": "Describe a workplace or school that looks after wellbeing",
+  "bullets": [
+   "which place it is",
+   "what it provides",
+   "how people use it"
+  ],
+  "closing": "and explain why more places should do this"
+ },
+ {
+  "id": "p2-21-17",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Advanced",
+  "text": "Describe a time you had to balance several responsibilities",
+  "bullets": [
+   "what they were",
+   "how you arranged your time",
+   "what suffered"
+  ],
+  "closing": "and explain what you would change"
+ },
+ {
+  "id": "p2-21-18",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Advanced",
+  "text": "Describe a health campaign you have noticed",
+  "bullets": [
+   "what it encouraged",
+   "where you saw it",
+   "how people reacted"
+  ],
+  "closing": "and explain whether it was persuasive"
+ },
+ {
+  "id": "p2-21-19",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Advanced",
+  "text": "Describe a time you broke an unhelpful habit",
+  "bullets": [
+   "what the habit was",
+   "why you decided to stop",
+   "what you did"
+  ],
+  "closing": "and explain how difficult the process was"
+ },
+ {
+  "id": "p2-21-20",
+  "part": 2,
+  "topic": "Health and Wellbeing",
+  "level": "Advanced",
+  "text": "Describe an attitude that helps you stay calm",
+  "bullets": [
+   "what it is",
+   "when you developed it",
+   "a time it helped"
+  ],
+  "closing": "and explain why it works for you"
+ },
+ {
+  "id": "p2-22-01",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe something you bought that you really like",
+  "bullets": [
+   "what it is",
+   "where you bought it",
+   "how much you use it"
+  ],
+  "closing": "and explain why you like it so much"
+ },
+ {
+  "id": "p2-22-02",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe a shopping centre you know",
+  "bullets": [
+   "where it is",
+   "what it has",
+   "when people go there"
+  ],
+  "closing": "and explain why it is popular or unpopular"
+ },
+ {
+  "id": "p2-22-03",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe a present you bought for yourself",
+  "bullets": [
+   "what it was",
+   "why you bought it",
+   "when you did so"
+  ],
+  "closing": "and explain how it made you feel"
+ },
+ {
+  "id": "p2-22-04",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe a time you found a bargain",
+  "bullets": [
+   "what you bought",
+   "where you found it",
+   "how much you saved"
+  ],
+  "closing": "and explain why you considered it a good deal"
+ },
+ {
+  "id": "p2-22-05",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe something you decided not to buy",
+  "bullets": [
+   "what it was",
+   "why you wanted it",
+   "why you decided against it"
+  ],
+  "closing": "and explain whether you regret it"
+ },
+ {
+  "id": "p2-22-06",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe a time you bought something unsuitable",
+  "bullets": [
+   "what it was",
+   "why you chose it",
+   "what was wrong"
+  ],
+  "closing": "and explain what you did with it"
+ },
+ {
+  "id": "p2-22-07",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Easy",
+  "text": "Describe a street vendor or small seller you know",
+  "bullets": [
+   "where they are",
+   "what they sell",
+   "who buys from them"
+  ],
+  "closing": "and explain why they are part of local life"
+ },
+ {
+  "id": "p2-22-08",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe a product made in your country that you are proud of",
+  "bullets": [
+   "what it is",
+   "where it is made",
+   "who uses it"
+  ],
+  "closing": "and explain why you are proud of it"
+ },
+ {
+  "id": "p2-22-09",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe a service you think is worth paying for",
+  "bullets": [
+   "what it is",
+   "how often you use it",
+   "what it costs you"
+  ],
+  "closing": "and explain why it is good value"
+ },
+ {
+  "id": "p2-22-10",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe a time you received money as a gift",
+  "bullets": [
+   "who gave it",
+   "what the occasion was",
+   "what you did with it"
+  ],
+  "closing": "and explain why you used it that way"
+ },
+ {
+  "id": "p2-22-11",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe something expensive you would like to own one day",
+  "bullets": [
+   "what it is",
+   "what you would use it for",
+   "how you would pay for it"
+  ],
+  "closing": "and explain why you want it"
+ },
+ {
+  "id": "p2-22-12",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe a time you borrowed or lent something",
+  "bullets": [
+   "what it was",
+   "who was involved",
+   "what happened"
+  ],
+  "closing": "and explain whether it caused any difficulty"
+ },
+ {
+  "id": "p2-22-13",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe a shop that has closed or changed",
+  "bullets": [
+   "where it was",
+   "what it sold",
+   "what replaced it"
+  ],
+  "closing": "and explain how you feel about the change"
+ },
+ {
+  "id": "p2-22-14",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Intermediate",
+  "text": "Describe an online shop or marketplace you know",
+  "bullets": [
+   "what it sells",
+   "how it works",
+   "who uses it"
+  ],
+  "closing": "and explain its advantages and disadvantages"
+ },
+ {
+  "id": "p2-22-15",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Advanced",
+  "text": "Describe a time you negotiated a price",
+  "bullets": [
+   "what you were buying",
+   "where you were",
+   "what was said"
+  ],
+  "closing": "and explain how satisfied you were"
+ },
+ {
+  "id": "p2-22-16",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Advanced",
+  "text": "Describe a purchase that required a lot of research",
+  "bullets": [
+   "what you bought",
+   "what you compared",
+   "how long it took"
+  ],
+  "closing": "and explain whether the research paid off"
+ },
+ {
+  "id": "p2-22-17",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Advanced",
+  "text": "Describe a brand you trust",
+  "bullets": [
+   "what it makes",
+   "how long you have used it",
+   "what experience you have had"
+  ],
+  "closing": "and explain why you trust it"
+ },
+ {
+  "id": "p2-22-18",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Advanced",
+  "text": "Describe a way you control your spending",
+  "bullets": [
+   "what you do",
+   "when you started",
+   "how well it works"
+  ],
+  "closing": "and explain why you chose this method"
+ },
+ {
+  "id": "p2-22-19",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Advanced",
+  "text": "Describe something free that gives you great pleasure",
+  "bullets": [
+   "what it is",
+   "where you find it",
+   "how often you enjoy it"
+  ],
+  "closing": "and explain why it is worth more than it costs"
+ },
+ {
+  "id": "p2-22-20",
+  "part": 2,
+  "topic": "Money and Shopping",
+  "level": "Advanced",
+  "text": "Describe a time your opinion about a purchase changed",
+  "bullets": [
+   "what you bought",
+   "how you felt at first",
+   "how you felt later"
+  ],
+  "closing": "and explain what caused the change"
+ },
+ {
+  "id": "p2-23-01",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a time you spoke English with someone",
+  "bullets": [
+   "who you spoke to",
+   "where you were",
+   "what you talked about"
+  ],
+  "closing": "and explain how you felt about your English"
+ },
+ {
+  "id": "p2-23-02",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a word or phrase you like",
+  "bullets": [
+   "what it means",
+   "where you learned it",
+   "when you use it"
+  ],
+  "closing": "and explain why you like it"
+ },
+ {
+  "id": "p2-23-03",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a letter or card you received",
+  "bullets": [
+   "who sent it",
+   "what it said",
+   "whether you kept it"
+  ],
+  "closing": "and explain how it made you feel"
+ },
+ {
+  "id": "p2-23-04",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a phone conversation you remember",
+  "bullets": [
+   "who you spoke to",
+   "what it was about",
+   "how long it lasted"
+  ],
+  "closing": "and explain why you remember it"
+ },
+ {
+  "id": "p2-23-05",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a person who tells stories well",
+  "bullets": [
+   "who they are",
+   "what stories they tell",
+   "how they tell them"
+  ],
+  "closing": "and explain why people enjoy listening"
+ },
+ {
+  "id": "p2-23-06",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a time you gave a presentation",
+  "bullets": [
+   "what the topic was",
+   "who listened",
+   "how you prepared"
+  ],
+  "closing": "and explain what went well or badly"
+ },
+ {
+  "id": "p2-23-07",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Easy",
+  "text": "Describe a time you had a good conversation with a stranger",
+  "bullets": [
+   "where you were",
+   "how it started",
+   "what you discussed"
+  ],
+  "closing": "and explain why it was enjoyable"
+ },
+ {
+  "id": "p2-23-08",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a speech you found impressive",
+  "bullets": [
+   "who gave it",
+   "where you heard it",
+   "what it was about"
+  ],
+  "closing": "and explain why it was impressive"
+ },
+ {
+  "id": "p2-23-09",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a time you could not understand someone",
+  "bullets": [
+   "where you were",
+   "what language or accent it was",
+   "what you did"
+  ],
+  "closing": "and explain how the situation ended"
+ },
+ {
+  "id": "p2-23-10",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a method you use to practise speaking",
+  "bullets": [
+   "what you do",
+   "how often",
+   "what tools you use"
+  ],
+  "closing": "and explain how much it helps"
+ },
+ {
+  "id": "p2-23-11",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a time you sent a message to the wrong person",
+  "bullets": [
+   "what you sent",
+   "who received it",
+   "what happened next"
+  ],
+  "closing": "and explain what you did to fix it"
+ },
+ {
+  "id": "p2-23-12",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a discussion in which you changed someone's view",
+  "bullets": [
+   "what the topic was",
+   "who was involved",
+   "what you argued"
+  ],
+  "closing": "and explain why your argument worked"
+ },
+ {
+  "id": "p2-23-13",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a time silence communicated more than words",
+  "bullets": [
+   "where you were",
+   "who was there",
+   "what happened"
+  ],
+  "closing": "and explain why words were not needed"
+ },
+ {
+  "id": "p2-23-14",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Intermediate",
+  "text": "Describe a public announcement or sign that was confusing",
+  "bullets": [
+   "where you saw it",
+   "what it said",
+   "why it confused people"
+  ],
+  "closing": "and explain how it should have been written"
+ },
+ {
+  "id": "p2-23-15",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Advanced",
+  "text": "Describe a good listener you know",
+  "bullets": [
+   "who they are",
+   "what they do when listening",
+   "a time they listened to you"
+  ],
+  "closing": "and explain why this is a valuable quality"
+ },
+ {
+  "id": "p2-23-16",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Advanced",
+  "text": "Describe a time you translated or interpreted for someone",
+  "bullets": [
+   "who needed help",
+   "what you translated",
+   "where you were"
+  ],
+  "closing": "and explain how difficult it was"
+ },
+ {
+  "id": "p2-23-17",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Advanced",
+  "text": "Describe a nickname or name with an interesting story",
+  "bullets": [
+   "whose name it is",
+   "where it came from",
+   "who uses it"
+  ],
+  "closing": "and explain why the story interests you"
+ },
+ {
+  "id": "p2-23-18",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Advanced",
+  "text": "Describe a way of communicating you prefer",
+  "bullets": [
+   "what it is",
+   "whom you use it with",
+   "when you use it"
+  ],
+  "closing": "and explain why you prefer it"
+ },
+ {
+  "id": "p2-23-19",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Advanced",
+  "text": "Describe a time a gesture or expression was misunderstood",
+  "bullets": [
+   "where it happened",
+   "what the gesture was",
+   "how people reacted"
+  ],
+  "closing": "and explain what you learned from it"
+ },
+ {
+  "id": "p2-23-20",
+  "part": 2,
+  "topic": "Language and Communication",
+  "level": "Advanced",
+  "text": "Describe a public speaker or presenter you could learn from",
+  "bullets": [
+   "who they are",
+   "where you have heard them",
+   "what techniques they use"
+  ],
+  "closing": "and explain why their delivery is effective"
+ },
+ {
+  "id": "p2-24-01",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe a day that is special to you",
+  "bullets": [
+   "when it is",
+   "what you do",
+   "who you spend it with"
+  ],
+  "closing": "and explain why it is special"
+ },
+ {
+  "id": "p2-24-02",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe a New Year celebration you remember",
+  "bullets": [
+   "where you were",
+   "what you did",
+   "what you ate"
+  ],
+  "closing": "and explain why it was memorable"
+ },
+ {
+  "id": "p2-24-03",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe a graduation or end-of-year celebration",
+  "bullets": [
+   "whose it was",
+   "where it took place",
+   "what happened"
+  ],
+  "closing": "and explain how people felt"
+ },
+ {
+  "id": "p2-24-04",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe a surprise that you organised or received",
+  "bullets": [
+   "who it was for",
+   "how it was planned",
+   "what happened"
+  ],
+  "closing": "and explain how the person reacted"
+ },
+ {
+  "id": "p2-24-05",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe a public holiday you look forward to",
+  "bullets": [
+   "when it is",
+   "what people do",
+   "what you usually do"
+  ],
+  "closing": "and explain why you look forward to it"
+ },
+ {
+  "id": "p2-24-06",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe an anniversary that someone celebrated",
+  "bullets": [
+   "whose it was",
+   "what it marked",
+   "how it was celebrated"
+  ],
+  "closing": "and explain why it meant a lot to them"
+ },
+ {
+  "id": "p2-24-07",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Easy",
+  "text": "Describe a time you helped prepare a celebration",
+  "bullets": [
+   "what the occasion was",
+   "what your task was",
+   "who else helped"
+  ],
+  "closing": "and explain how it turned out"
+ },
+ {
+  "id": "p2-24-08",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a celebration that was simpler than usual",
+  "bullets": [
+   "what it was for",
+   "what was different",
+   "who attended"
+  ],
+  "closing": "and explain whether you preferred it that way"
+ },
+ {
+  "id": "p2-24-09",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a festival from another country you would like to see",
+  "bullets": [
+   "what it is",
+   "where it happens",
+   "how you learned of it"
+  ],
+  "closing": "and explain why you want to experience it"
+ },
+ {
+  "id": "p2-24-10",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a day at school that was celebrated in a special way",
+  "bullets": [
+   "what the day was",
+   "what students did",
+   "what teachers did"
+  ],
+  "closing": "and explain what you liked about it"
+ },
+ {
+  "id": "p2-24-11",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a welcome or farewell gathering",
+  "bullets": [
+   "who it was for",
+   "where it was held",
+   "what people said"
+  ],
+  "closing": "and explain how you felt during it"
+ },
+ {
+  "id": "p2-24-12",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a family custom for special days",
+  "bullets": [
+   "what you do",
+   "who started it",
+   "when it happens"
+  ],
+  "closing": "and explain why your family keeps it"
+ },
+ {
+  "id": "p2-24-13",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a time a special day did not go as expected",
+  "bullets": [
+   "what the day was",
+   "what you expected",
+   "what happened"
+  ],
+  "closing": "and explain how people dealt with it"
+ },
+ {
+  "id": "p2-24-14",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Intermediate",
+  "text": "Describe a celebration of a personal success",
+  "bullets": [
+   "whose success it was",
+   "what had been achieved",
+   "how it was marked"
+  ],
+  "closing": "and explain why celebrating it mattered"
+ },
+ {
+  "id": "p2-24-15",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Advanced",
+  "text": "Describe a festival food you enjoy",
+  "bullets": [
+   "what it is",
+   "when it is made",
+   "who prepares it"
+  ],
+  "closing": "and explain why it belongs to the occasion"
+ },
+ {
+  "id": "p2-24-16",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Advanced",
+  "text": "Describe a time you wore special clothes for an occasion",
+  "bullets": [
+   "what you wore",
+   "what the occasion was",
+   "how you chose it"
+  ],
+  "closing": "and explain how you felt wearing it"
+ },
+ {
+  "id": "p2-24-17",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Advanced",
+  "text": "Describe a modern celebration that has become popular",
+  "bullets": [
+   "what it is",
+   "when it started appearing",
+   "who celebrates it"
+  ],
+  "closing": "and explain your opinion of it"
+ },
+ {
+  "id": "p2-24-18",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Advanced",
+  "text": "Describe a celebration you would like to organise",
+  "bullets": [
+   "what it would be for",
+   "whom you would invite",
+   "what you would arrange"
+  ],
+  "closing": "and explain why you would do it this way"
+ },
+ {
+  "id": "p2-24-19",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Advanced",
+  "text": "Describe a time you celebrated away from home",
+  "bullets": [
+   "where you were",
+   "what the occasion was",
+   "who was with you"
+  ],
+  "closing": "and explain how it differed from usual"
+ },
+ {
+  "id": "p2-24-20",
+  "part": 2,
+  "topic": "Celebrations and Special Days",
+  "level": "Advanced",
+  "text": "Describe a special day you think should exist",
+  "bullets": [
+   "what it would mark",
+   "when it would be",
+   "what people would do"
+  ],
+  "closing": "and explain why it deserves recognition"
+ },
+ {
+  "id": "p2-25-01",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe a day you would plan if you had no responsibilities",
+  "bullets": [
+   "where you would go",
+   "what you would do",
+   "who would join you"
+  ],
+  "closing": "and explain why this would be ideal"
+ },
+ {
+  "id": "p2-25-02",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe a skill you wish you had naturally",
+  "bullets": [
+   "what it is",
+   "when you would use it",
+   "who already has it"
+  ],
+  "closing": "and explain why you wish for it"
+ },
+ {
+  "id": "p2-25-03",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe a person from history you would like to meet",
+  "bullets": [
+   "who they were",
+   "what you would ask",
+   "where you would meet"
+  ],
+  "closing": "and explain why you chose them"
+ },
+ {
+  "id": "p2-25-04",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe a place you would design for your community",
+  "bullets": [
+   "what it would be",
+   "what it would contain",
+   "who would use it"
+  ],
+  "closing": "and explain why it would be valuable"
+ },
+ {
+  "id": "p2-25-05",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe a period in the past you would like to visit",
+  "bullets": [
+   "which period",
+   "what you would see",
+   "how you know about it"
+  ],
+  "closing": "and explain why it interests you"
+ },
+ {
+  "id": "p2-25-06",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe an ideal home you imagine",
+  "bullets": [
+   "where it would be",
+   "what it would look like",
+   "who would live there"
+  ],
+  "closing": "and explain why these features matter to you"
+ },
+ {
+  "id": "p2-25-07",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Easy",
+  "text": "Describe something you would do with a large sum of money",
+  "bullets": [
+   "what you would do",
+   "whom it would help",
+   "what you would keep"
+  ],
+  "closing": "and explain why you would use it this way"
+ },
+ {
+  "id": "p2-25-08",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe a change you would make to your school or workplace",
+  "bullets": [
+   "what you would change",
+   "how you would do it",
+   "who would be affected"
+  ],
+  "closing": "and explain why it is needed"
+ },
+ {
+  "id": "p2-25-09",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe a year you would spend learning one thing",
+  "bullets": [
+   "what you would learn",
+   "where you would study",
+   "how you would practise"
+  ],
+  "closing": "and explain why that subject deserves a year"
+ },
+ {
+  "id": "p2-25-10",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe an adventure you would like to have",
+  "bullets": [
+   "what it would involve",
+   "where it would happen",
+   "how you would prepare"
+  ],
+  "closing": "and explain why it excites you"
+ },
+ {
+  "id": "p2-25-11",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe a famous person you would like to spend a day with",
+  "bullets": [
+   "who it is",
+   "what you would do",
+   "what you would discuss"
+  ],
+  "closing": "and explain why you would choose them"
+ },
+ {
+  "id": "p2-25-12",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe a problem in the world you would solve first",
+  "bullets": [
+   "what it is",
+   "whom it affects",
+   "how you would begin"
+  ],
+  "closing": "and explain why it comes first for you"
+ },
+ {
+  "id": "p2-25-13",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe a way your town could look in thirty years",
+  "bullets": [
+   "what would be different",
+   "what would remain",
+   "who would benefit"
+  ],
+  "closing": "and explain whether this is likely"
+ },
+ {
+  "id": "p2-25-14",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Intermediate",
+  "text": "Describe a message you would send to people in the future",
+  "bullets": [
+   "what it would say",
+   "how you would preserve it",
+   "who might read it"
+  ],
+  "closing": "and explain why you chose that message"
+ },
+ {
+  "id": "p2-25-15",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Advanced",
+  "text": "Describe a talent show or competition you would enter",
+  "bullets": [
+   "what it would be",
+   "what you would perform or present",
+   "how you would prepare"
+  ],
+  "closing": "and explain why you would take part"
+ },
+ {
+  "id": "p2-25-16",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Advanced",
+  "text": "Describe a tool or service you would create for students",
+  "bullets": [
+   "what it would do",
+   "how it would work",
+   "who would use it"
+  ],
+  "closing": "and explain why students need it"
+ },
+ {
+  "id": "p2-25-17",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Advanced",
+  "text": "Describe a second career you might choose later in life",
+  "bullets": [
+   "what it is",
+   "when you might start",
+   "what you would need"
+  ],
+  "closing": "and explain why it suits an older you"
+ },
+ {
+  "id": "p2-25-18",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Advanced",
+  "text": "Describe a journey you would take with your family",
+  "bullets": [
+   "where you would go",
+   "how you would travel",
+   "what you would do together"
+  ],
+  "closing": "and explain why it would matter to all of you"
+ },
+ {
+  "id": "p2-25-19",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Advanced",
+  "text": "Describe a custom you would like to start",
+  "bullets": [
+   "what people would do",
+   "how often",
+   "who would take part"
+  ],
+  "closing": "and explain why it would be worth continuing"
+ },
+ {
+  "id": "p2-25-20",
+  "part": 2,
+  "topic": "Plans and Imagination",
+  "level": "Advanced",
+  "text": "Describe a decision you expect to face in the future",
+  "bullets": [
+   "what it is",
+   "when you might face it",
+   "what options there are"
+  ],
+  "closing": "and explain how you intend to make it"
+ }
+]

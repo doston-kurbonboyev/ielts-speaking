@@ -1,0 +1,242 @@
+#Quick Fire
+10|What word best describes your week so far?
+10|Which smell instantly makes you happy?
+10|What could you talk about for hours?
+10|What is the most overrated food?
+10|Which emoji describes you, and why?
+10|What would your perfect breakfast be?
+10|What is one thing you can't start your day without?
+10|Which animal would make the worst pet?
+10|What is your most useless talent?
+10|Which colour is your mood today?
+10|What is the best sound in the world?
+10|Which app would you delete forever?
+10|What is a small thing that annoys you a lot?
+10|What would you name a boat?
+10|Which season would you remove from the year?
+10|What is the last thing that made you laugh?
+10|Which household chore is the worst?
+10|What is your go-to comfort film or show?
+10|If today had a title, what would it be?
+10|Which word in English do you love saying?
+10|What is one thing you are looking forward to?
+10|Sunrise or sunset, and why?
+10|What is the strangest food combination you enjoy?
+10|Which job sounds the most fun for one day?
+10|What did you believe as a child that now seems funny?
+10|What would you buy with your first million?
+10|Which song would play when you enter a room?
+10|What is the best gift that costs nothing?
+10|What are you secretly proud of?
+10|Which chore would you give to a robot first?
+10|What is your favourite way to waste time?
+10|Which fictional place would you visit for an afternoon?
+10|What makes someone instantly likeable?
+10|What is one rule you always break?
+10|Which three words would your friends use about you?
+#Would You Rather
+15|Would you rather be able to fly or be invisible?
+15|Would you rather speak every language or talk to animals?
+15|Would you rather live by the sea or in the mountains?
+15|Would you rather always be ten minutes early or ten minutes late?
+15|Would you rather have more time or more money?
+15|Would you rather be famous or be rich and unknown?
+15|Would you rather give up music or films for a year?
+15|Would you rather visit the past or see the future?
+15|Would you rather work a job you love for little pay or a dull job for a fortune?
+15|Would you rather never use a phone again or never travel again?
+15|Would you rather know the date of an important event or be surprised?
+15|Would you rather be the funniest or the wisest person in the room?
+15|Would you rather live without summer or without winter?
+15|Would you rather have a personal chef or a personal driver?
+15|Would you rather always tell the truth or always know when others lie?
+15|Would you rather explore space or the deep ocean?
+15|Would you rather remember everything or be able to forget on purpose?
+15|Would you rather have one close friend or twenty casual ones?
+15|Would you rather read minds or see one hour ahead?
+15|Would you rather live in a tiny house in a great city or a palace far from everyone?
+15|Would you rather be brilliant at one thing or good at many things?
+15|Would you rather lose your photos or your messages?
+15|Would you rather never feel tired or never feel stressed?
+15|Would you rather teach children or teach adults?
+15|Would you rather start your own company or lead someone else's?
+15|Would you rather have dinner with a great scientist or a great artist?
+15|Would you rather restart your life at ten or jump to age forty?
+15|Would you rather always sing instead of speaking or dance instead of walking?
+15|Would you rather be praised in public or thanked in private?
+15|Would you rather have a rewind button or a pause button for life?
+15|Would you rather live a year without sweets or without social media?
+15|Would you rather win an argument or keep a friend happy?
+15|Would you rather be a film hero or a film director?
+15|Would you rather learn from books or from mistakes?
+15|Would you rather wake up in a new country every week or never move?
+#What If
+20|What if the internet disappeared for a whole month?
+20|What if nobody needed to sleep?
+20|What if you woke up as the head of your country tomorrow?
+20|What if animals could give their opinion about humans?
+20|What if money had an expiry date?
+20|What if everyone could hear your thoughts for one day?
+20|What if school started at noon?
+20|What if you could remove one invention from history?
+20|What if people lived to two hundred?
+20|What if there were only one language in the world?
+20|What if cars had never been invented?
+20|What if you could instantly master one skill?
+20|What if every home grew its own food?
+20|What if phones only worked for one hour a day?
+20|What if you met yourself from ten years ago?
+20|What if exams were banned everywhere?
+20|What if robots did all the jobs?
+20|What if you found a wallet full of cash with no name in it?
+20|What if it never rained in your country again?
+20|What if you had to live on another planet for a year?
+20|What if nobody could lie?
+20|What if you could swap lives with a friend for a week?
+20|What if advertisements were illegal?
+20|What if your best friend asked you to keep a dangerous secret?
+20|What if the weekend lasted four days?
+20|What if you could ask the future one question?
+20|What if every mistake you made was shown on television?
+20|What if books disappeared and only videos remained?
+20|What if you lost your luggage in a country where nobody spoke your language?
+20|What if people were paid to be kind?
+20|What if you had to give a speech to the whole world in one minute?
+20|What if trees could send us messages?
+20|What if you were invisible only when you told the truth?
+20|What if your city banned all private cars tomorrow?
+20|What if a machine could choose your career perfectly?
+#Story Time
+20|Tell me about a time something small made your whole day better.
+20|Start a story with these words: the door was already open.
+20|Describe the most awkward moment you can talk about comfortably.
+20|Tell me about a time your plan failed in a funny way.
+20|Describe a stranger you still remember.
+20|Invent a story about a key that opens nothing.
+20|Tell me about the best advice you ignored.
+20|Describe a meal that felt like a celebration.
+20|Tell a story that ends with: and that is why I never do that now.
+20|Describe a day when you felt completely free.
+20|Tell me about something you were wrong about.
+20|Invent a story about a message that arrived ten years late.
+20|Describe the bravest thing you have seen someone do.
+20|Tell me about a time you got something unexpected for free.
+20|Describe your hometown as if it were a person.
+20|Tell a story about an umbrella, a taxi and a birthday.
+20|Describe a moment when you wanted time to stop.
+20|Tell me about a time a teacher or friend surprised you.
+20|Invent the story of the oldest object in a museum.
+20|Describe a journey where the best part was not the destination.
+20|Tell me about a game you took far too seriously.
+20|Start a story with: nobody believed me when I said it.
+20|Describe a time you had to be patient and hated it.
+20|Tell me about a tradition you would pass on.
+20|Invent a story about the last shop open at midnight.
+20|Describe a sound that takes you back in time.
+20|Tell me about a decision you made very quickly.
+20|Describe what a perfect ordinary day looks like.
+20|Tell a story about two neighbours who never spoke until one night.
+20|Tell me about the first time you did something on your own.
+20|Describe a photo that does not exist but should.
+20|Invent a holiday and tell me how people celebrate it.
+20|Tell me about a time you changed your mind about a person.
+20|Describe a place you would take someone to cheer them up.
+20|Tell a story in which being late saves the day.
+#Role Play
+20|You are a tour guide. Welcome me to your town.
+20|Your flight is cancelled. Explain your problem to the airline staff.
+20|Persuade your boss to give you Friday off.
+20|You are returning a broken phone. Speak to the shop assistant.
+20|Invite a new neighbour to dinner.
+20|Apologise to a friend for forgetting their birthday.
+20|Sell me the pen on your desk.
+20|You are a doctor of habits. Advise someone who sleeps too little.
+20|Convince a child that vegetables are exciting.
+20|Ask a stranger politely to stop talking in the library.
+20|You are in a job interview. Why should we hire you?
+20|Order a meal for someone with very unusual tastes.
+20|Explain the internet to a person from two hundred years ago.
+20|You found someone's dog. Call the owner.
+20|Negotiate a lower price with a market seller.
+20|You are a weather presenter during a very strange storm.
+20|Welcome new students on their first day.
+20|Refuse an invitation without hurting anyone's feelings.
+20|You are a sports commentator. Describe someone making tea.
+20|Ask your teacher for more time on an assignment.
+20|Give a toast at a friend's wedding.
+20|Report a lost backpack at a train station.
+20|You are an inventor. Pitch your newest machine to investors.
+20|Comfort a friend who failed an important test.
+20|Complain politely that your hotel room faces a building site.
+20|You are a museum guide showing an ordinary chair.
+20|Persuade your family to adopt a cat.
+20|Explain to an alien what a birthday is.
+20|You are the captain. Announce a two-hour delay calmly.
+20|Ask to join a club that is already full.
+#Debate
+25|Homework should be abolished. Do you agree?
+25|Is it better to be honest or to be kind?
+25|Social media does more harm than good. What is your view?
+25|Should public transport be free for everyone?
+25|Are exams a fair test of intelligence?
+25|Should zoos exist in the modern world?
+25|Is working from home better for society?
+25|Should children be allowed to own smartphones?
+25|Does money buy happiness? Defend your answer.
+25|Should everyone learn to cook at school?
+25|Are cities better places to live than villages?
+25|Should voting be compulsory?
+25|Is competition good for young people?
+25|Should university be free?
+25|Are online friends real friends?
+25|Should advertising aimed at children be banned?
+25|Is tourism good for local people?
+25|Should school uniforms be required?
+25|Is it acceptable to read a partner or child's messages?
+25|Should wealthy countries do more about climate change than others?
+25|Are celebrities good role models?
+25|Should cars be banned from city centres?
+25|Is failure more useful than success?
+25|Should artificial intelligence be allowed to mark students' work?
+25|Is it better to follow passion or a secure career?
+25|Should plastic packaging be illegal?
+25|Do video games deserve their bad reputation?
+25|Should people retire earlier to give the young jobs?
+25|Is learning a foreign language still necessary with translation apps?
+25|Should history lessons focus on the present instead?
+25|Is space exploration a waste of money?
+25|Should junk food be taxed?
+25|Are printed books better than screens for learning?
+25|Should parents choose their children's subjects?
+25|Is a four-day working week realistic?
+#Deep Thinking
+25|What does a successful life look like, and who decides?
+25|Can a person be truly free and still follow rules?
+25|Why do we often want what we do not have?
+25|Is it possible to be happy all the time, and would you want to be?
+25|What makes a person wise rather than just clever?
+25|Do people really change, or only their behaviour?
+25|What will people a century from now find strange about us?
+25|Is a good result enough if the method was unfair?
+25|Why is silence uncomfortable for some people?
+25|How much of who you are was chosen by you?
+25|Is comfort the enemy of growth?
+25|What do we owe to people we will never meet?
+25|When is it right to break a promise?
+25|Why do people trust stories more than statistics?
+25|Does technology make us more connected or just busier?
+25|What is something society values too much?
+25|Can art change the world?
+25|Is it better to be respected or liked?
+25|Why is it easier to notice faults in others?
+25|What would you keep if memory could hold only one year?
+25|Is luck more important than effort?
+25|What makes something beautiful?
+25|Should we always forgive?
+25|Why are people afraid of being ordinary?
+25|What is the difference between being alone and being lonely?
+25|Can too much information make us know less?
+25|What is courage in everyday life?
+25|Is it selfish to put your own dreams first?
+25|What would a fair world need that ours lacks?
+25|Which matters more, where you start or where you are going?

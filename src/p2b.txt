@@ -1,0 +1,210 @@
+#Technology
+an app you use often|what it is;how you found it;what you use it for|~why you find it useful
+a website you like visiting|what it is;how often you visit;what you do there|~why you like it
+your first mobile phone|when you got it;who gave it to you;what you used it for|~how you felt about it
+an electronic device you would like to buy|what it is;what it can do;how much it might cost|~why you want it
+a video game you or someone you know enjoys|what the game is;how it is played;who plays it|~why it is popular
+a time you video-called someone|who you called;why you called;what you talked about|~how it compared with meeting in person
+a time technology did not work properly|what the device was;what went wrong;what you did|~how you felt about the problem
+a piece of software that saves you time|what it does;when you started using it;what you did before|~how much difference it makes
+a time you taught someone to use a device|who you taught;what the device was;what they found difficult|~how you felt about teaching them
+something useful you learned from an online video|what you learned;why you searched for it;how you applied it|~whether this is a good way to learn
+a household appliance that is important to you|what it is;how often it is used;who uses it|~why it matters at home
+a message or email that was important|who sent it;what it said;how you replied|~why it was important
+a time you went without your phone|when it happened;why;what you did instead|~what you noticed about yourself
+an online purchase you remember|what you bought;why you bought it online;what happened when it arrived|~whether you would do it again
+a technology that older people find difficult|what it is;why people use it;what problems they have|~how it could be made easier
+a time the internet helped you solve a problem|what the problem was;where you searched;what you found|~how reliable the answer was
+a technology that has changed your daily routine|what it is;what you did before;what you do now|~whether the change is an improvement
+a digital tool you stopped using|what it was;why you started;why you stopped|~what this shows about your priorities
+a future invention you would welcome|what it would do;who would use it;what problem it would solve|~why society would benefit
+a time you were concerned about online privacy|what happened;what information was involved;what you did|~why it worried you
+#Media
+a film you enjoyed|what it was about;when you saw it;who you watched it with|~why you enjoyed it
+a television programme you watch|what kind of programme it is;when it is on;what happens in it|~why you watch it
+a song you like|what it is called or about;who sings it;when you listen to it|~why you like it
+a cartoon you watched as a child|what it was;what the characters were like;when you watched it|~why children liked it
+a singer or musician you like|who they are;what music they make;how you discovered them|~why their work appeals to you
+an advertisement you remember|what it advertised;where you saw it;what happened in it|~why it was memorable
+a radio programme or podcast you enjoy|what it is about;who presents it;when you listen|~what you get from it
+a film that made you think|what the story was;what question it raised;who you discussed it with|~how it influenced you
+a magazine or newspaper article you read|where you read it;what it was about;what it claimed|~your opinion of it
+a documentary you found interesting|what it was about;where you watched it;what you learned|~why it held your attention
+a character from a film or series|who the character is;what they do;what they are like|~why you like or dislike them
+a time you saw something funny online|what it was;where you saw it;whom you showed it to|~why it amused you
+a piece of news you were happy to hear|what it was;how you learned it;who else was interested|~why it pleased you
+a film you watched more than once|what it is;how many times you have seen it;what you notice each time|~why you return to it
+a public figure you follow in the media|who they are;where you see them;what they talk about|~why you follow them
+a time a review influenced your choice|what you were choosing;what the review said;what you decided|~whether the review was accurate
+a media story that turned out to be false|what the story claimed;how you discovered the truth;how people reacted|~why it spread
+a programme that could teach people something valuable|what it is;who should watch it;what it shows|~why its lessons matter
+a work of fiction that changed your view of something|what it was;what you thought before;what changed|~why fiction affected you in this way
+a type of media you have stopped consuming|what it was;how often you used it;why you stopped|~what has replaced it
+#Books and Learning
+a book you have enjoyed|what it is about;when you read it;how you heard of it|~why you enjoyed it
+a school subject you liked|what it was;who taught it;what you did in lessons|~why you liked it
+a language you would like to learn|which language;how you would learn it;where you would use it|~why you want to learn it
+a children's story you know well|what happens;who the characters are;who told it to you|~what lesson it teaches
+an interesting lesson you attended|what the lesson was about;who taught it;what you did|~why it was interesting
+a book you would like to read|what it is about;how you know of it;when you might read it|~why it interests you
+a way of learning vocabulary that works for you|what you do;how often;how you discovered it|~why it works
+a course you would like to take|what it teaches;where it is offered;how long it lasts|~how it would help you
+a book you were given as a present|who gave it;what it was;whether you read it|~what you thought of the choice
+a time you studied for something important|what it was;where you studied;what methods you used|~how effective your preparation was
+something you learned from a family member|what it was;who taught you;how they taught it|~why it is valuable
+a subject you found difficult|what it was;why it was hard;what you did about it|~how you feel about it now
+a time you read something that was hard to understand|what you were reading;why you needed it;how you tackled it|~what you gained from the effort
+a field trip or visit that taught you something|where you went;who organised it;what you saw|~why learning there was effective
+an author or writer you respect|who they are;what they write about;what you have read|~why you respect their work
+an idea you learned that you found fascinating|what the idea is;where you met it;how you explored it|~why it fascinated you
+a study habit you would like to change|what the habit is;how it started;what you would do instead|~why changing it is difficult
+a piece of knowledge everyone should have|what it is;how you acquired it;when it is useful|~why it should be universal
+a book whose message you disagreed with|what the book argued;why you read it;what you objected to|~whether it was still worth reading
+a time you discovered you were wrong about a fact|what you believed;how you found out;what you did|~how it affected the way you check information
+#Hobbies and Leisure
+a hobby you enjoy|what it is;when you started;how often you do it|~why you enjoy it
+a sport you like to play or watch|what it is;where it is played;who you share it with|~why you like it
+an outdoor activity you do|what you do;where you do it;what you need|~why it is enjoyable
+something you do to relax|what it is;when you do it;where you do it|~why it relaxes you
+a board game or card game you know|how it is played;who taught you;when you play|~why you like it or not
+a way you like to spend weekends|what you do;who joins you;where you go|~why this is a good weekend
+a kind of exercise you do|what it is;how often;how you started|~how it makes you feel
+a creative activity you have tried|what it was;why you tried it;what you made|~whether you would continue it
+a new hobby you would like to take up|what it is;what you would need;who could teach you|~why it attracts you
+a club or group you have joined|what it does;why you joined;what you do there|~what you get from membership
+a collection that you or someone else keeps|what is collected;how it began;where it is kept|~why collecting it is appealing
+a hobby that someone in your family has|who has it;what they do;how much time they spend|~why they are so keen
+an activity you used to do but gave up|what it was;when you did it;why you stopped|~whether you would return to it
+a time you spent a day without any plans|when it was;what you ended up doing;how you felt|~whether you would like more such days
+a traditional game or sport from your country|how it is played;who plays it;when it is played|~why it has survived
+an activity that requires a lot of patience|what it is;who does it;what makes it slow|~why people still choose it
+a leisure activity that has become more popular|what it is;who does it;how it has grown|~why it has caught on
+a hobby that could become a career|what it is;what skills it needs;how it could earn money|~what the risks would be
+an activity you once disliked but now enjoy|what it is;why you disliked it;what changed|~what this tells you about yourself
+a way of spending free time that you think is wasteful|what it is;who does it;how long they spend|~why you hold this view
+#Travel and Journeys
+a journey you make regularly|where you go;how you travel;how long it takes|~how you feel about the journey
+a holiday you would like to take|where you would go;who with;what you would do|~why you would choose it
+a train or bus ride you remember|where you were going;what you saw;what you did on the way|~why you remember it
+a tourist attraction in your country|where it is;what visitors can do;when they go|~why it attracts people
+a hotel or guesthouse you stayed in|where it was;what it was like;why you were there|~whether you would stay again
+a country you would like to visit|which country;what you know about it;what you would see|~why it interests you
+a time you showed a visitor around|who the visitor was;where you took them;what they thought|~why you chose those places
+a long journey you made|where you went;how you prepared;what happened|~whether you enjoyed it
+a place you visited that was very different from home|where it was;what was different;how you coped|~what you thought of the differences
+a trip that did not go as planned|where you went;what went wrong;what you did|~how you view it now
+a means of transport you would like to try|what it is;where it operates;how you know about it|~why you would like to try it
+a journey through beautiful countryside|where it was;who was with you;what you saw|~why the scenery impressed you
+a souvenir you brought home|what it is;where you got it;where you keep it|~what it reminds you of
+a time you travelled with a group|where you went;who was in the group;what you did together|~what travelling in a group was like
+a historic route or city you want to explore|where it is;what happened there;what you would look for|~why its history draws you
+a journey you would not like to repeat|where you were going;what the conditions were;what made it unpleasant|~what would have improved it
+a place that was better than photographs suggested|what you had seen beforehand;what you found;how long you stayed|~why pictures could not capture it
+a trip that taught you something about another culture|where you went;whom you met;what you observed|~how it changed your assumptions
+a remote place you would like to visit|where it is;how you would get there;what challenges there would be|~why its remoteness appeals to you
+a time you chose to stay at home instead of travelling|what the plan had been;why you stayed;what you did|~whether it was a wise decision
+#Nature and Environment
+your favourite season|what the weather is like;what people do;what you enjoy|~why it is your favourite
+an animal you like|what it looks like;where it lives;where you have seen it|~why you like it
+a flower or tree that is common where you live|what it looks like;where it grows;when you notice it|~what it means to local people
+a time you saw animals in the wild or in a zoo|where you were;which animals you saw;what they were doing|~how you felt
+a river, lake or sea you know|where it is;what it looks like;what people do there|~why it is important
+a plant you or your family grew|what it was;where you grew it;how you cared for it|~what you learned from growing it
+a time you enjoyed the rain or snow|where you were;who you were with;what you did|~why it was enjoyable
+a mountain or hill area you know about|where it is;what it is like;what people do there|~why you would recommend it
+an environmental problem in your area|what it is;what causes it;who is affected|~what could be done about it
+a way you have saved energy or water|what you did;why you started;how others reacted|~whether it made a difference
+a law to protect the environment you would like|what it would require;who would follow it;how it would be enforced|~why it is needed
+a time extreme weather affected you|what happened;where you were;what people did|~how it changed your plans or views
+a green area that was lost to building|where it was;what used to be there;what is there now|~how local people felt
+an animal that needs protection|what it is;why it is threatened;what is being done|~why it is worth saving
+a person or group that works to protect nature|who they are;what they do;how you heard of them|~why their work matters
+a clean-up or tree-planting activity|where it happened;who took part;what was done|~what effect it had
+a natural event you would like to witness|what it is;where it happens;how you learned about it|~why it fascinates you
+a change in the climate that people around you discuss|what has changed;when people noticed;how it affects them|~how concerned you are
+a product you avoid because of its effect on nature|what it is;what you use instead;how you decided|~why you think others should consider it
+a situation where nature and development came into conflict|where it was;who wanted what;what was decided|~whether the outcome was fair
+#Food and Daily Life
+a meal you like to eat|what is in it;how it is made;when you eat it|~why you like it
+a traditional dish from your country|what the ingredients are;who usually makes it;when it is served|~why it is important
+your morning routine|what time you start;what you do first;how long it takes|~whether you would change it
+a drink that is popular where you live|what it is;how it is prepared;when people drink it|~why it is so popular
+a time you cooked for other people|what you made;for whom;how it went|~how you felt about cooking for them
+a restaurant meal that you remember|where you were;what you ate;who paid for or joined you|~why it stands out
+a household task you do|what it involves;how often you do it;who taught you|~how you feel about doing it
+a healthy food you have started to eat|what it is;why you started;how you prepare it|~whether you will continue
+a part of your day that you value most|when it is;what you do;who is with you|~why it is valuable
+a custom related to eating in your culture|what people do;when they do it;who teaches it|~why the custom continues
+a time you were a guest in someone's home|whose home it was;what they offered you;what you talked about|~how you felt as a guest
+a time you were a host|who came;how you prepared;what happened|~what made it easy or difficult
+a recipe that has been passed down|what the dish is;who passed it on;what makes it special|~why it should be preserved
+a change you made to your daily routine|what you changed;why;how hard it was|~what effect it has had
+a shopping trip for an important occasion|what the occasion was;what you needed;where you went|~whether you found what you wanted
+a foreign food that has become common locally|what it is;where it is sold;who eats it|~why it has become popular
+a time you wasted less or reused something at home|what it was;what you did with it;who gave you the idea|~why the habit is worthwhile
+a routine you follow before an important day|what you do;when you begin;why you developed it|~how much it helps you
+a comfort you would find hard to give up|what it is;when you enjoy it;how it became part of your life|~why it means so much
+an everyday problem that wastes your time|what it is;how often it happens;what you have tried|~how it could be solved
+#Work and Ambitions
+a job you would like to have|what it is;what the duties are;what you need to do it|~why it attracts you
+a job you think is very interesting|what the work involves;who does it;how you learned about it|~why it is interesting
+your first experience of earning money|what you did;how old you were;what you spent it on|~how you felt about it
+a plan you have for the coming year|what it is;when you will start;who is involved|~why you made this plan
+a business you would like to start|what it would sell or do;where it would be;who your customers would be|~why it could succeed
+an ambition you had as a child|what it was;why you had it;whether it has changed|~how you feel about it now
+a workplace you have visited|where it was;what people were doing;why you were there|~whether you would like to work there
+a successful small business you know|what it does;who runs it;how long it has existed|~why it does well
+a job that helps society|what the job is;what these workers do;what skills they need|~why it deserves respect
+a skill you need for your future career|what it is;how you are developing it;what is difficult|~why it will be necessary
+a time you had a job interview or formal selection|what it was for;what you were asked;how you prepared|~how you think you performed
+a task at work or school that you found boring|what it was;how often you did it;how you got through it|~how it could be made better
+a piece of career advice you received|who gave it;what they said;whether you followed it|~why it was or was not helpful
+a job you would never want to do|what it is;what it involves;who does it|~why it would not suit you
+a change you hope to make in your life|what it is;what you need to do;when it might happen|~why it is important
+a person whose career path you would like to follow|who they are;what they did;how you know about them|~why their path appeals to you
+a job that did not exist twenty years ago|what it is;what people do;how they train|~why it has appeared
+a difficult professional or academic choice|what you had to choose;whom you consulted;what you chose|~how it has shaped your plans
+a long-term goal that requires sacrifice|what the goal is;what you have to give up;how you stay motivated|~why you think the cost is justified
+a way your idea of success has changed|what you used to believe;what you believe now;what influenced you|~why the change matters
+#Society and Culture
+a custom from your country that you like|what people do;when they do it;who takes part|~why you like it
+a local craft or handmade product|what it is;who makes it;how it is made|~why it is valued
+a piece of traditional clothing|what it looks like;when it is worn;who wears it|~what it expresses
+a public service you have used|what it was;why you used it;how it worked|~how it could be improved
+a rule at home or school that you think is good|what the rule is;who made it;how people follow it|~why it is a good rule
+a volunteer activity you would like to do|what it involves;whom it would help;when you could do it|~why you want to do it
+a way people in your area help each other|what they do;when it happens;who benefits|~why this matters to the community
+a law you would like to introduce|what it would say;whom it would affect;what problem it addresses|~why it would improve society
+a tradition that is changing|what it used to involve;what happens now;who prefers which|~why it is changing
+a cultural performance you have seen|what kind it was;where you saw it;what the performers did|~why it is culturally important
+a time you met someone from another culture|where you met;what you talked about;what differed|~what you learned from the meeting
+a social problem you have noticed|what it is;where you see it;who is affected|~what might reduce it
+an organisation that does good work|what it is;whom it helps;how you know about it|~why its work is effective
+a proverb or saying people use often|what it is;when people say it;what it means|~whether you think it is true
+a public facility your town needs|what it would be;where it should be;who would use it|~why it is needed
+a time you saw strangers being kind|where you were;what happened;how others reacted|~why it made an impression
+an old person's account of how life used to be|who told you;what period they described;what was different|~what surprised you about it
+a change in attitudes you have noticed|what people used to think;what they think now;what caused it|~whether it is a change for the better
+a piece of art or monument in a public space|where it is;what it shows;how people respond to it|~why it was placed there
+a debate in your community that divides opinion|what it is about;who holds which view;how it has developed|~why agreement is difficult
+#Decisions and Personal Growth
+a habit you would like to have|what it is;how you would start;who has it already|~why it would be good for you
+a time you tried to be healthier|what you did;why you started;how long it lasted|~how it made you feel
+a person or thing that motivates you|what or who it is;when you need it;how it works on you|~why it is effective
+a piece of advice you would give a younger person|what it is;when they would need it;how you learned it|~why it is important
+a time you felt proud of your patience|what the situation was;how long it lasted;what you did|~why patience helped
+a promise you kept|what you promised;to whom;what made it hard|~why keeping it mattered
+a time you were honest about something uncomfortable|what it was;whom you told;how they reacted|~whether you are glad you spoke
+a quality you would like to improve|what it is;when you notice the need;what you are doing about it|~why it matters to you
+a time you asked for help|what you needed;whom you asked;what they did|~how you felt about asking
+a time you said no to something|what you were asked;why you refused;how the other person reacted|~whether it was the right decision
+a decision that improved your life|what you decided;what the alternatives were;what changed|~why it had such an effect
+a time you learned from criticism|who criticised you;what they said;what you did afterwards|~why it was useful in the end
+something you used to worry about|what it was;why it worried you;what changed|~how you handle similar worries now
+a time you had to be independent|what the situation was;what you did alone;what was difficult|~what you discovered about yourself
+a belief about success that you question|what the belief is;where you heard it;why you doubt it|~what you think instead
+a time you gave up something for someone else|what you gave up;who it was for;how they responded|~whether you would do it again
+an opportunity you missed|what it was;why you missed it;what might have happened|~how it affects your choices now
+a time you changed your mind after thinking carefully|what your first view was;what you considered;what you concluded|~why careful thought mattered
+a value you learned from your upbringing|what it is;who showed it to you;a time it guided you|~why you have kept it
+a moment when you understood someone else's point of view|who the person was;what you disagreed about;what helped you understand|~how it changed your behaviour
