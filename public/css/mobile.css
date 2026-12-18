@@ -1,0 +1,37 @@
+/* Native mobile layout: safe areas, touch targets, compact navigation and keyboard-safe forms. */
+html,body{min-height:100%;overscroll-behavior-y:contain}
+body{padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+.top{padding-top:max(10px,env(safe-area-inset-top));gap:8px}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,.btn,a,select,input,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{min-height:44px;touch-action:manipulation}
+nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:2px 0 5px;scrollbar-width:none;overscroll-behavior-x:contain}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;flex:none;padding:8px 13px}
+.card{border-radius:18px;padding:17px}
+.hero{border-radius:22px}
+input,select,textarea{font-size:16px!important}
+textarea{min-height:110px}
+audio{min-height:42px}
+@media(max-width:600px){
+  .top{align-items:flex-start;flex-direction:column;padding-left:16px;padding-right:16px}
+  .brand{font-size:1.1rem}
+  nav{width:100%;margin:0 -2px}
+  main{padding-top:20px}
+  .grid{grid-template-columns:1fr}
+  .grid .card{min-width:0}
+  .row{align-items:stretch}
+  .row button,.row .btn{flex:1 1 auto}
+  .examiner{align-items:flex-start}
+  .stage{padding:16px 12px}
+  .ring{width:min(210px,62vw)}
+  .profile-banner{align-items:flex-start;flex-wrap:wrap;padding:18px}
+  .profile-target{padding:4px 14px;border-left:0;border-top:1px solid #ffffff24}
+  .profile-main-grid{grid-template-columns:1fr}
+  .profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-goal-form{grid-template-columns:1fr}
+  .profile-goal-form label:nth-child(3){grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
