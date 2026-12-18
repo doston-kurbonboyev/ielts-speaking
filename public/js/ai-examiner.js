@@ -90,12 +90,5 @@
     };
   }
 
-  const original = window.Views?.attemptCard;
-  if (typeof original === 'function') {
-    window.Views.attemptCard = async function (host, id, open) {
-      const before = host.children.length;
-      await original(host, id, open);
-      if (host.children.length > before) await addControls(host, id);
-    };
-  }
+  window.AIExaminer = { attach: addControls };
 })();
