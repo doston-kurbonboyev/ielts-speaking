@@ -1,0 +1,26 @@
+/* Account experience — playful, polished, and responsive. */
+main:has(#f){position:relative;isolation:isolate;max-width:1180px;min-height:calc(100vh - 116px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.8fr);align-items:center;gap:clamp(28px,6vw,90px);padding:clamp(30px,6vw,76px) clamp(18px,5vw,64px);overflow:hidden}
+main:has(#f)::before{content:"";position:absolute;z-index:-1;width:540px;height:540px;left:-170px;top:8%;border-radius:50%;background:radial-gradient(circle,#8d5bff55 0, #8d5bff12 48%,transparent 70%);filter:blur(8px);animation:authGlow 9s ease-in-out infinite alternate}
+main:has(#f)::after{content:"✦";position:absolute;z-index:-1;right:8%;top:14%;font-size:clamp(100px,18vw,220px);line-height:1;color:#a98bff18;transform:rotate(14deg);animation:authFloat 7s ease-in-out infinite}
+main:has(#f)>h1{font-size:clamp(2.7rem,5.5vw,5rem);max-width:8ch;line-height:.98;letter-spacing:-.06em;margin:0;position:relative}
+main:has(#f)>h1::after{content:"Your next breakthrough starts here.";display:block;margin-top:22px;max-width:18em;font:500 clamp(1rem,1.5vw,1.2rem)/1.65 var(--body);letter-spacing:0;color:var(--soft)}
+main:has(#f)>h1::before{content:"✦  SPEAK WITH CONFIDENCE";display:block;margin-bottom:22px;color:#e879c2;font:800 .76rem var(--body);letter-spacing:.18em}
+#f.card{width:100%;max-width:490px!important;margin:0;justify-self:end;padding:clamp(22px,3.5vw,38px);border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--card) 92%,#8c5cff 8%),var(--card));box-shadow:0 28px 90px #08031e55, inset 0 1px #ffffff18;position:relative;overflow:hidden;backdrop-filter:blur(18px)}
+#f.card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#ff6bb5,#9c70ff,#42d8cb,#ffd166);background-size:200% 100%;animation:authShimmer 5s linear infinite}
+#f.card::after{content:"🎧";position:absolute;right:26px;top:22px;font-size:25px;filter:drop-shadow(0 6px 12px #9c70ff55);transform:rotate(10deg)}
+#f.card>p:first-child{margin-top:24px}
+#f label{display:grid;gap:8px;color:var(--ink);font-size:.86rem;font-weight:700}
+#f input{width:100%;min-height:52px;padding:13px 15px;border-radius:15px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,var(--card));transition:border-color .2s,box-shadow .2s,transform .2s}
+#f input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent);outline:0;transform:translateY(-1px)}
+#f .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+#f .row button{min-height:50px;border-radius:15px}
+#f .row button[name=login]{background:linear-gradient(115deg,#8658f5,#bd67d7);border:0;color:white;box-shadow:0 12px 25px #8c55ed40}
+#f .row button[name=register]{background:transparent;border:1px solid var(--line);color:var(--ink)}
+#f .row button[name=register]:hover{border-color:var(--accent);background:var(--tint)}
+#f #msg{min-height:24px;margin:14px 0 0;font-weight:600}
+#f>p:last-child{display:none}
+@keyframes authGlow{to{transform:translate(70px,45px) scale(1.12)}}
+@keyframes authFloat{50%{transform:translateY(-18px) rotate(22deg)}}
+@keyframes authShimmer{to{background-position:200% 0}}
+@media(max-width:760px){main:has(#f){grid-template-columns:1fr;gap:28px;min-height:auto;padding-top:42px}main:has(#f)>h1{max-width:12ch;font-size:clamp(2.5rem,12vw,4rem)}#f.card{justify-self:stretch;max-width:none!important}main:has(#f)::after{right:3%;top:7%;font-size:100px}}
+@media(prefers-reduced-motion:reduce){main:has(#f)::before,main:has(#f)::after,#f.card::before{animation:none}}
