@@ -171,10 +171,10 @@ async function assess(req, env, user) {
     if (jsonStart < 0 || jsonEnd <= jsonStart) throw new Error('The AI model did not return a valid JSON assessment.');
     const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
     if (!parsed.criteria || !parsed.improved_answer || !parsed.action_plan) throw new Error('Incomplete assessment response');
-    parsed.assessment_type = 'transcript_only';
+    parsed.assessment_type = 'practice_coaching';
     parsed.overall_band = null;
-    if (parsed.criteria.pr) parsed.criteria.pr.band = null;
-    if (part === 4) { for (const key of ['fc', 'lr', 'gr']) if (parsed.criteria[key]) parsed.criteria[key].band = null; parsed.overall_note = 'General speaking practice feedback only; this is not an IELTS test score.'; }
+    for (const key of ['fc', 'lr', 'gr', 'pr']) if (parsed.criteria[key]) parsed.criteria[key].band = null;
+    parsed.overall_note = 'Practice coaching only. Band scores are reserved for a completed full mock exam.';
     await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user, day).run();
     return json({ assessment: parsed, model: ASSESSMENT_MODEL });
   } catch (e) {
