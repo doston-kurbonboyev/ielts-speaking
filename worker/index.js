@@ -248,6 +248,16 @@ export default {
     const path = new URL(req.url).pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
     try { return await api(req, env, path, ctx); }
-    catch (e) { console.error(e); return fail(500, 'Server error.'); }
+    catch (e) {
+      const incident = crypto.randomUUID();
+      console.error('Unhandled Worker error', incident, e?.stack || e);
+      // Preview deployments expose a short diagnostic to help isolate integration failures.
+      // Production responses remain generic and never disclose internal error details.
+      const host = new URL(req.url).hostname;
+      const isPreview = host !== 'ielts-speaking.kurbonboyevdoston01.workers.dev';
+      return isPreview
+        ? json({ error: 'Server error.', incident, diagnostic: String(e?.message || e).slice(0, 240) }, 500)
+        : json({ error: 'Server error.', incident }, 500);
+    }
   }
 };
