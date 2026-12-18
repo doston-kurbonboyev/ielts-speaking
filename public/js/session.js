@@ -12,6 +12,7 @@
   let run = null;
   const phone = () => /Android|iPhone|iPad/i.test(navigator.userAgent);
   const scriptFrom = s => !s.transcribe ? 'off' : location.protocol.startsWith('http') && s.record ? 'server' : Mic.canTranscribe && !phone() ? 'browser' : 'none';
+  const liveOn = s => !!s.transcribe && Mic.canTranscribe && !phone();
   const scriptNote = s => ({ server: 'Your script appears a few seconds after each answer.', browser: 'Your script is written while you speak.', none: 'Sign in to get an automatic script on this device.', off: 'Automatic script is turned off in Settings.' })[scriptFrom(s)];
 
   function start(questions, { mode, title }) {
@@ -63,7 +64,7 @@
         <div class="ring" id="ring"><div class="clock" id="clock" role="timer">--</div></div>
         <div class="wave" id="wave" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
         <p><span class="rec" id="rec">Not recording</span></p>
-        <div class="script"><b>Your script</b><div id="live">${scriptFrom(r.s) === 'browser' ? '' : esc(r.lastScript || scriptNote(r.s))}</div></div>
+        <div class="script"><b>Live captions</b><div id="live" class="caption">${liveOn(r.s) ? '<span class="soft">Start speaking and your words appear here.</span>' : esc(r.lastScript || scriptNote(r.s))}</div></div>
         <div class="row" style="justify-content:center">
           <button id="skipPrep" hidden>Start speaking now</button>
           <button id="pause" class="ghost" hidden>Pause</button>
@@ -117,7 +118,7 @@
     const r = run, q = r.questions[r.i], $ = id => document.getElementById(id);
     r.phase = 'answer';
     const seconds = q.part === 4 ? q.time : q.part === 1 ? r.t.p1 : q.part === 2 ? r.t.p2 : r.t.p3;
-    r.take = new Take({ transcribe: scriptFrom(r.s) === 'browser' && (Mic.status === 'granted' || !r.s.record), lang: r.s.lang, onText: t => { const l = $('live'); if (l) { l.textContent = t; l.scrollTop = l.scrollHeight; } } });
+    r.take = new Take({ transcribe: liveOn(r.s) && (Mic.status === 'granted' || !r.s.record), lang: r.s.lang, onText: t => { const l = $('live'); if (l) { l.textContent = t; l.scrollTop = l.scrollHeight; } } });
     r.take.start();
     $('phase').textContent = 'Speak now';
     $('skipPrep').hidden = true;
@@ -152,7 +153,7 @@
     const res = await take.stop();
     const id = uid();
     const server = res.blob && scriptFrom(r.s) === 'server';
-    if (server) res.tStatus = 'pending';
+    if (server) res.tStatus = 'pending'; // live captions (if any) stay as the first draft until the server script arrives
     if (res.blob) await Store.put('audio', { id, blob: res.blob });
     await Store.put('attempts', {
       id, sessionId: r.id, qid: q.id, part: q.part, topic: q.topic, question: q.text, mode: r.mode, at: Date.now(),

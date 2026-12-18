@@ -3568,5 +3568,1405 @@
   "topic": "Urban Development",
   "level": "Advanced",
   "text": "Would you say cities make people happier or more stressed?"
+ },
+ {
+  "id": "p3-16-01",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "Why do countries have national holidays?"
+ },
+ {
+  "id": "p3-16-02",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "Are traditional celebrations losing their meaning today?"
+ },
+ {
+  "id": "p3-16-03",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "How do festivals affect local businesses?"
+ },
+ {
+  "id": "p3-16-04",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "Should employers give more public holidays?"
+ },
+ {
+  "id": "p3-16-05",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Intermediate",
+  "text": "How do celebrations help people feel part of a community?"
+ },
+ {
+  "id": "p3-16-06",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Intermediate",
+  "text": "Is it right for tourists to take part in local religious festivals?"
+ },
+ {
+  "id": "p3-16-07",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Intermediate",
+  "text": "Do you think families spend enough time together on holidays?"
+ },
+ {
+  "id": "p3-16-08",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Advanced",
+  "text": "Why do some people dislike big celebrations?"
+ },
+ {
+  "id": "p3-16-09",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Advanced",
+  "text": "How might holidays change in the future?"
+ },
+ {
+  "id": "p3-16-10",
+  "part": 3,
+  "topic": "Festivals and Holidays",
+  "level": "Advanced",
+  "text": "What can festivals teach young people about their heritage?"
+ },
+ {
+  "id": "p3-17-01",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "Why are people in cities often less friendly to neighbours?"
+ },
+ {
+  "id": "p3-17-02",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "How can local authorities strengthen community bonds?"
+ },
+ {
+  "id": "p3-17-03",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "Is online community a replacement for the local one?"
+ },
+ {
+  "id": "p3-17-04",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "What are the advantages of knowing your neighbours well?"
+ },
+ {
+  "id": "p3-17-05",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Intermediate",
+  "text": "Should communities have more say in local planning?"
+ },
+ {
+  "id": "p3-17-06",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Intermediate",
+  "text": "How do shared spaces change the way neighbours behave?"
+ },
+ {
+  "id": "p3-17-07",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Intermediate",
+  "text": "Why do some communities stay close for generations?"
+ },
+ {
+  "id": "p3-17-08",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Advanced",
+  "text": "What responsibilities do residents have towards their area?"
+ },
+ {
+  "id": "p3-17-09",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Advanced",
+  "text": "How could technology help neighbours help each other?"
+ },
+ {
+  "id": "p3-17-10",
+  "part": 3,
+  "topic": "Neighbours and Community",
+  "level": "Advanced",
+  "text": "Do people value community less than they used to?"
+ },
+ {
+  "id": "p3-18-01",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "Why do many people today sleep less than they need?"
+ },
+ {
+  "id": "p3-18-02",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "Should schools start later in the morning?"
+ },
+ {
+  "id": "p3-18-03",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "How does lack of sleep affect work and study?"
+ },
+ {
+  "id": "p3-18-04",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "Is it a good idea to rest during the working day?"
+ },
+ {
+  "id": "p3-18-05",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Intermediate",
+  "text": "Why is it so hard for some people to switch off?"
+ },
+ {
+  "id": "p3-18-06",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Intermediate",
+  "text": "Do cultures differ in their attitude to rest?"
+ },
+ {
+  "id": "p3-18-07",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Intermediate",
+  "text": "Should employers care how well their staff sleep?"
+ },
+ {
+  "id": "p3-18-08",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Advanced",
+  "text": "How might screens affect sleep in the long term?"
+ },
+ {
+  "id": "p3-18-09",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Advanced",
+  "text": "Is being busy seen as a sign of success?"
+ },
+ {
+  "id": "p3-18-10",
+  "part": 3,
+  "topic": "Sleep and Rest",
+  "level": "Advanced",
+  "text": "What would a healthier balance between work and rest look like?"
+ },
+ {
+  "id": "p3-19-01",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "Why do some people find it hard to save?"
+ },
+ {
+  "id": "p3-19-02",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "Should financial education be taught in schools?"
+ },
+ {
+  "id": "p3-19-03",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "Is borrowing money ever a sensible choice?"
+ },
+ {
+  "id": "p3-19-04",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "How has digital payment changed the way people spend?"
+ },
+ {
+  "id": "p3-19-05",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Intermediate",
+  "text": "Do people spend too much on things they do not need?"
+ },
+ {
+  "id": "p3-19-06",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Intermediate",
+  "text": "Should the government encourage citizens to save?"
+ },
+ {
+  "id": "p3-19-07",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Intermediate",
+  "text": "How do attitudes to money differ between generations?"
+ },
+ {
+  "id": "p3-19-08",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Advanced",
+  "text": "Is it fair that some people earn far more than others?"
+ },
+ {
+  "id": "p3-19-09",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Advanced",
+  "text": "What are the dangers of comparing your finances with others?"
+ },
+ {
+  "id": "p3-19-10",
+  "part": 3,
+  "topic": "Money and Saving",
+  "level": "Advanced",
+  "text": "Can money bring real security?"
+ },
+ {
+  "id": "p3-20-01",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "Why do people often say they have no time?"
+ },
+ {
+  "id": "p3-20-02",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "Is multitasking really effective?"
+ },
+ {
+  "id": "p3-20-03",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "Should schools teach time-management skills?"
+ },
+ {
+  "id": "p3-20-04",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "How does technology help or harm the way we use time?"
+ },
+ {
+  "id": "p3-20-05",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Intermediate",
+  "text": "Do you think punctuality is equally important in every culture?"
+ },
+ {
+  "id": "p3-20-06",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Intermediate",
+  "text": "Are people with strict schedules happier?"
+ },
+ {
+  "id": "p3-20-07",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Intermediate",
+  "text": "How can employers help staff manage workloads?"
+ },
+ {
+  "id": "p3-20-08",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Advanced",
+  "text": "Is it better to plan every day or stay flexible?"
+ },
+ {
+  "id": "p3-20-09",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Advanced",
+  "text": "What are the consequences of constant rushing?"
+ },
+ {
+  "id": "p3-20-10",
+  "part": 3,
+  "topic": "Time Management",
+  "level": "Advanced",
+  "text": "How might attitudes to time change in the future?"
+ },
+ {
+  "id": "p3-21-01",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "Why have coffee shops become so popular around the world?"
+ },
+ {
+  "id": "p3-21-02",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "How do drinking habits show cultural differences?"
+ },
+ {
+  "id": "p3-21-03",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "Should sugary drinks be taxed?"
+ },
+ {
+  "id": "p3-21-04",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "Is it healthy to depend on caffeine?"
+ },
+ {
+  "id": "p3-21-05",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Intermediate",
+  "text": "How do drinks play a part in social life?"
+ },
+ {
+  "id": "p3-21-06",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Intermediate",
+  "text": "Why do some traditional drinks lose popularity among young people?"
+ },
+ {
+  "id": "p3-21-07",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Intermediate",
+  "text": "What role do advertisements play in what people drink?"
+ },
+ {
+  "id": "p3-21-08",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Advanced",
+  "text": "Is bottled water a problem for the environment?"
+ },
+ {
+  "id": "p3-21-09",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Advanced",
+  "text": "Do you think children should be allowed energy drinks?"
+ },
+ {
+  "id": "p3-21-10",
+  "part": 3,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Advanced",
+  "text": "How might the drinks industry change in the future?"
+ },
+ {
+  "id": "p3-22-01",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Why do city dwellers want green spaces?"
+ },
+ {
+  "id": "p3-22-02",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Should every school have a garden?"
+ },
+ {
+  "id": "p3-22-03",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "How do plants affect people's mood and health?"
+ },
+ {
+  "id": "p3-22-04",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Is it important to protect old trees in cities?"
+ },
+ {
+  "id": "p3-22-05",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Intermediate",
+  "text": "Why are more people growing their own food?"
+ },
+ {
+  "id": "p3-22-06",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Intermediate",
+  "text": "Should governments give money to public gardens?"
+ },
+ {
+  "id": "p3-22-07",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Intermediate",
+  "text": "What can gardening teach children?"
+ },
+ {
+  "id": "p3-22-08",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Advanced",
+  "text": "How can cities use plants to reduce pollution?"
+ },
+ {
+  "id": "p3-22-09",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Advanced",
+  "text": "Are indoor plants a useful substitute for nature?"
+ },
+ {
+  "id": "p3-22-10",
+  "part": 3,
+  "topic": "Gardens and Plants",
+  "level": "Advanced",
+  "text": "What might gardens look like in fifty years?"
+ },
+ {
+  "id": "p3-23-01",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "Why is it difficult to learn a language as an adult?"
+ },
+ {
+  "id": "p3-23-02",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "Should every child learn at least two languages?"
+ },
+ {
+  "id": "p3-23-03",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "Is it important to speak with a native-like accent?"
+ },
+ {
+  "id": "p3-23-04",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "How does language shape the way people think?"
+ },
+ {
+  "id": "p3-23-05",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Intermediate",
+  "text": "Can translation tools replace language learning?"
+ },
+ {
+  "id": "p3-23-06",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Intermediate",
+  "text": "Why do some languages disappear?"
+ },
+ {
+  "id": "p3-23-07",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Intermediate",
+  "text": "Do people judge others by their accent?"
+ },
+ {
+  "id": "p3-23-08",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Advanced",
+  "text": "What are the benefits of a common global language?"
+ },
+ {
+  "id": "p3-23-09",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Advanced",
+  "text": "How does travel help language learning?"
+ },
+ {
+  "id": "p3-23-10",
+  "part": 3,
+  "topic": "Languages and Accents",
+  "level": "Advanced",
+  "text": "Will English remain the main international language?"
+ },
+ {
+  "id": "p3-24-01",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "Why is it important to teach history at school?"
+ },
+ {
+  "id": "p3-24-02",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "Should museums be free for everyone?"
+ },
+ {
+  "id": "p3-24-03",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "Do virtual tours replace the experience of a visit?"
+ },
+ {
+  "id": "p3-24-04",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "How should a country deal with painful parts of its past?"
+ },
+ {
+  "id": "p3-24-05",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Intermediate",
+  "text": "Are old buildings worth the cost of preserving?"
+ },
+ {
+  "id": "p3-24-06",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Intermediate",
+  "text": "Why do some people have no interest in history?"
+ },
+ {
+  "id": "p3-24-07",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Intermediate",
+  "text": "How do museums make learning enjoyable for children?"
+ },
+ {
+  "id": "p3-24-08",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Advanced",
+  "text": "Should historical objects be returned to their original countries?"
+ },
+ {
+  "id": "p3-24-09",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Advanced",
+  "text": "Can history repeat itself?"
+ },
+ {
+  "id": "p3-24-10",
+  "part": 3,
+  "topic": "Museums and History",
+  "level": "Advanced",
+  "text": "How might museums change with new technology?"
+ },
+ {
+  "id": "p3-25-01",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "Why are fewer young people cooking at home?"
+ },
+ {
+  "id": "p3-25-02",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "Should cooking be a compulsory school subject?"
+ },
+ {
+  "id": "p3-25-03",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "Is home cooking healthier than eating out?"
+ },
+ {
+  "id": "p3-25-04",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "How has the rise of delivery apps changed food habits?"
+ },
+ {
+  "id": "p3-25-05",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Intermediate",
+  "text": "Do cooking programmes encourage people to cook?"
+ },
+ {
+  "id": "p3-25-06",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Intermediate",
+  "text": "Should families eat together more often?"
+ },
+ {
+  "id": "p3-25-07",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Intermediate",
+  "text": "How does food bring different generations together?"
+ },
+ {
+  "id": "p3-25-08",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Advanced",
+  "text": "Is it expensive to eat well at home?"
+ },
+ {
+  "id": "p3-25-09",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Advanced",
+  "text": "What skills do people gain from cooking?"
+ },
+ {
+  "id": "p3-25-10",
+  "part": 3,
+  "topic": "Cooking at Home",
+  "level": "Advanced",
+  "text": "Will people cook less in the future?"
+ },
+ {
+  "id": "p3-26-01",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "What makes a public place attractive to residents?"
+ },
+ {
+  "id": "p3-26-02",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "Should local governments spend more on public spaces?"
+ },
+ {
+  "id": "p3-26-03",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "How can public spaces be made safe for everyone?"
+ },
+ {
+  "id": "p3-26-04",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "Are shopping centres replacing traditional public squares?"
+ },
+ {
+  "id": "p3-26-05",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Intermediate",
+  "text": "Why do some public places become empty and neglected?"
+ },
+ {
+  "id": "p3-26-06",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Intermediate",
+  "text": "Should people be allowed to use their phones everywhere in public?"
+ },
+ {
+  "id": "p3-26-07",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Intermediate",
+  "text": "How do public places help reduce loneliness?"
+ },
+ {
+  "id": "p3-26-08",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Advanced",
+  "text": "Who should be responsible for keeping public places clean?"
+ },
+ {
+  "id": "p3-26-09",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Advanced",
+  "text": "How might public spaces adapt to hot weather?"
+ },
+ {
+  "id": "p3-26-10",
+  "part": 3,
+  "topic": "Public Places",
+  "level": "Advanced",
+  "text": "What facilities do older people need in public places?"
+ },
+ {
+  "id": "p3-27-01",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Why do people give gifts?"
+ },
+ {
+  "id": "p3-27-02",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Is it better to give an experience than an object?"
+ },
+ {
+  "id": "p3-27-03",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Do expensive gifts show more love?"
+ },
+ {
+  "id": "p3-27-04",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Why do some cultures have strict gift-giving customs?"
+ },
+ {
+  "id": "p3-27-05",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Intermediate",
+  "text": "Are gift cards thoughtful or lazy?"
+ },
+ {
+  "id": "p3-27-06",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Intermediate",
+  "text": "How does advertising influence what people buy as presents?"
+ },
+ {
+  "id": "p3-27-07",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Intermediate",
+  "text": "Should employers give gifts to staff?"
+ },
+ {
+  "id": "p3-27-08",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Advanced",
+  "text": "Is gift-giving becoming too commercial?"
+ },
+ {
+  "id": "p3-27-09",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Advanced",
+  "text": "What do gifts tell us about a relationship?"
+ },
+ {
+  "id": "p3-27-10",
+  "part": 3,
+  "topic": "Gifts",
+  "level": "Advanced",
+  "text": "Do people waste money on unwanted presents?"
+ },
+ {
+  "id": "p3-28-01",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "Why do people forget what they have learned?"
+ },
+ {
+  "id": "p3-28-02",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "Is learning by heart still useful?"
+ },
+ {
+  "id": "p3-28-03",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "How can teachers help students remember better?"
+ },
+ {
+  "id": "p3-28-04",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "Does the internet make our memories weaker?"
+ },
+ {
+  "id": "p3-28-05",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Intermediate",
+  "text": "Why do certain events stay in our memory for decades?"
+ },
+ {
+  "id": "p3-28-06",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Intermediate",
+  "text": "What is the best age to learn something new?"
+ },
+ {
+  "id": "p3-28-07",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Intermediate",
+  "text": "Is it possible to improve memory with training?"
+ },
+ {
+  "id": "p3-28-08",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Advanced",
+  "text": "How does stress affect learning?"
+ },
+ {
+  "id": "p3-28-09",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Advanced",
+  "text": "Why do some people learn faster than others?"
+ },
+ {
+  "id": "p3-28-10",
+  "part": 3,
+  "topic": "Memory and Learning",
+  "level": "Advanced",
+  "text": "Will artificial intelligence change the way we learn?"
+ },
+ {
+  "id": "p3-29-01",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "Why is noise pollution often ignored?"
+ },
+ {
+  "id": "p3-29-02",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "How does constant noise affect health?"
+ },
+ {
+  "id": "p3-29-03",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "Should cities have quiet zones?"
+ },
+ {
+  "id": "p3-29-04",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "Why do some people need silence to work?"
+ },
+ {
+  "id": "p3-29-05",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Intermediate",
+  "text": "Are people less tolerant of noise than before?"
+ },
+ {
+  "id": "p3-29-06",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Intermediate",
+  "text": "How can buildings be designed to reduce noise?"
+ },
+ {
+  "id": "p3-29-07",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Intermediate",
+  "text": "Is background music in shops a good idea?"
+ },
+ {
+  "id": "p3-29-08",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Advanced",
+  "text": "Do you think people talk too loudly on public transport?"
+ },
+ {
+  "id": "p3-29-09",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Advanced",
+  "text": "How do quiet places benefit mental health?"
+ },
+ {
+  "id": "p3-29-10",
+  "part": 3,
+  "topic": "Noise and Quiet",
+  "level": "Advanced",
+  "text": "Could silence become a luxury in the future?"
+ },
+ {
+  "id": "p3-30-01",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "Why do some people give time to help strangers?"
+ },
+ {
+  "id": "p3-30-02",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "Should volunteering be compulsory for students?"
+ },
+ {
+  "id": "p3-30-03",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "Can volunteers replace paid workers?"
+ },
+ {
+  "id": "p3-30-04",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "What benefits does volunteering bring to a career?"
+ },
+ {
+  "id": "p3-30-05",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Intermediate",
+  "text": "Why do many people only help when disasters happen?"
+ },
+ {
+  "id": "p3-30-06",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Intermediate",
+  "text": "Is giving time more valuable than giving money?"
+ },
+ {
+  "id": "p3-30-07",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Intermediate",
+  "text": "How can organisations attract more young volunteers?"
+ },
+ {
+  "id": "p3-30-08",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Advanced",
+  "text": "Does volunteering abroad really help local people?"
+ },
+ {
+  "id": "p3-30-09",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Advanced",
+  "text": "How might volunteering change a person's outlook?"
+ },
+ {
+  "id": "p3-30-10",
+  "part": 3,
+  "topic": "Volunteering",
+  "level": "Advanced",
+  "text": "Should employers allow paid time off for volunteering?"
+ },
+ {
+  "id": "p3-31-01",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "How does a city change after dark?"
+ },
+ {
+  "id": "p3-31-02",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "Should cities stay open late at night?"
+ },
+ {
+  "id": "p3-31-03",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "Is nightlife good or bad for local residents?"
+ },
+ {
+  "id": "p3-31-04",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "Why do some people prefer to be active at night?"
+ },
+ {
+  "id": "p3-31-05",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Intermediate",
+  "text": "How does night work affect health?"
+ },
+ {
+  "id": "p3-31-06",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Intermediate",
+  "text": "Should shops and restaurants close earlier?"
+ },
+ {
+  "id": "p3-31-07",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Intermediate",
+  "text": "How can cities make streets safer at night?"
+ },
+ {
+  "id": "p3-31-08",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Advanced",
+  "text": "Do young people spend their evenings differently from older people?"
+ },
+ {
+  "id": "p3-31-09",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Advanced",
+  "text": "Is light pollution an important issue?"
+ },
+ {
+  "id": "p3-31-10",
+  "part": 3,
+  "topic": "Evenings and Nightlife",
+  "level": "Advanced",
+  "text": "Could cities run twenty-four hours a day in the future?"
+ },
+ {
+  "id": "p3-32-01",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "How have messaging apps changed relationships?"
+ },
+ {
+  "id": "p3-32-02",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "Do phones make people less sociable?"
+ },
+ {
+  "id": "p3-32-03",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "Should phones be banned in classrooms?"
+ },
+ {
+  "id": "p3-32-04",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "Is it rude to check your phone during a meal?"
+ },
+ {
+  "id": "p3-32-05",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Intermediate",
+  "text": "Why do many people feel anxious without their phones?"
+ },
+ {
+  "id": "p3-32-06",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Intermediate",
+  "text": "How has instant communication changed business?"
+ },
+ {
+  "id": "p3-32-07",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Intermediate",
+  "text": "Are voice calls becoming old-fashioned?"
+ },
+ {
+  "id": "p3-32-08",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Advanced",
+  "text": "Should parents control how children use phones?"
+ },
+ {
+  "id": "p3-32-09",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Advanced",
+  "text": "How might communication change in the next twenty years?"
+ },
+ {
+  "id": "p3-32-10",
+  "part": 3,
+  "topic": "Phones and Messaging",
+  "level": "Advanced",
+  "text": "Do you think people should have phone-free days?"
+ },
+ {
+  "id": "p3-33-01",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Why are games popular among adults?"
+ },
+ {
+  "id": "p3-33-02",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Can computer games be educational?"
+ },
+ {
+  "id": "p3-33-03",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Should schools use games to teach?"
+ },
+ {
+  "id": "p3-33-04",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Do games encourage healthy competition?"
+ },
+ {
+  "id": "p3-33-05",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Intermediate",
+  "text": "Why do some people become addicted to games?"
+ },
+ {
+  "id": "p3-33-06",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Intermediate",
+  "text": "How have traditional games changed over time?"
+ },
+ {
+  "id": "p3-33-07",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Intermediate",
+  "text": "Should game companies be responsible for how long people play?"
+ },
+ {
+  "id": "p3-33-08",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Advanced",
+  "text": "Are puzzles good for the brain?"
+ },
+ {
+  "id": "p3-33-09",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Advanced",
+  "text": "Do games bring people together or isolate them?"
+ },
+ {
+  "id": "p3-33-10",
+  "part": 3,
+  "topic": "Games and Puzzles",
+  "level": "Advanced",
+  "text": "Will virtual reality change the way people play?"
+ },
+ {
+  "id": "p3-34-01",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "Why do employers value teamwork so much?"
+ },
+ {
+  "id": "p3-34-02",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "Can a team succeed without a strong leader?"
+ },
+ {
+  "id": "p3-34-03",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "Is it fair when everyone in a team gets the same mark?"
+ },
+ {
+  "id": "p3-34-04",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "How do cultural differences affect teamwork?"
+ },
+ {
+  "id": "p3-34-05",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Intermediate",
+  "text": "Do online teams work as well as face-to-face ones?"
+ },
+ {
+  "id": "p3-34-06",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Intermediate",
+  "text": "What causes conflict in groups?"
+ },
+ {
+  "id": "p3-34-07",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Intermediate",
+  "text": "Should schools give more group work?"
+ },
+ {
+  "id": "p3-34-08",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Advanced",
+  "text": "Are individual talents more important than teamwork?"
+ },
+ {
+  "id": "p3-34-09",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Advanced",
+  "text": "How can a leader motivate a team?"
+ },
+ {
+  "id": "p3-34-10",
+  "part": 3,
+  "topic": "Teamwork and Groups",
+  "level": "Advanced",
+  "text": "Does competition between teams improve results?"
+ },
+ {
+  "id": "p3-35-01",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Why do people value handmade products?"
+ },
+ {
+  "id": "p3-35-02",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Should the government fund the arts?"
+ },
+ {
+  "id": "p3-35-03",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Is art a necessary part of education?"
+ },
+ {
+  "id": "p3-35-04",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Can machines produce real art?"
+ },
+ {
+  "id": "p3-35-05",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Intermediate",
+  "text": "Do traditional crafts have a future?"
+ },
+ {
+  "id": "p3-35-06",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Intermediate",
+  "text": "Why are some paintings worth so much money?"
+ },
+ {
+  "id": "p3-35-07",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Intermediate",
+  "text": "Does art reflect the society that produces it?"
+ },
+ {
+  "id": "p3-35-08",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Advanced",
+  "text": "Should public art be chosen by residents?"
+ },
+ {
+  "id": "p3-35-09",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Advanced",
+  "text": "How does art affect the way we see the world?"
+ },
+ {
+  "id": "p3-35-10",
+  "part": 3,
+  "topic": "Art and Handmade Things",
+  "level": "Advanced",
+  "text": "Is it important for everyone to be creative?"
  }
 ]

@@ -145,3 +145,123 @@ a second career you might choose later in life|what it is;when you might start;w
 a journey you would take with your family|where you would go;how you would travel;what you would do together|~why it would matter to all of you
 a custom you would like to start|what people would do;how often;who would take part|~why it would be worth continuing
 a decision you expect to face in the future|what it is;when you might face it;what options there are|~how you intend to make it
+#Festivals and Holidays
+a holiday celebration you enjoyed|when and where it was;who you were with;what you did|~why you remember it
+a traditional costume or decoration used at a festival|what it looks like;when it is used;who makes it|~what it means to people
+a gift you gave during a celebration|who it was for;what you gave;why you chose it|~how the person reacted
+a public event in your city that you would recommend|what happens there;when it takes place;who goes|~why a visitor would enjoy it
+a time a holiday plan changed at the last minute|what you had planned;what changed;what you did instead|~how you felt about it
+#Neighbours and Community
+a neighbour who helped you|who they are;what they did;when it happened|~why you appreciated it
+a local place where people in your area meet|where it is;what people do there;how often you go|~why it matters to the community
+a community project you know about|what it aimed to do;who took part;what the result was|~whether you would join something similar
+a time you got to know someone new in your area|how you met;what you talked about;what you found out|~how the friendship developed
+a rule in your neighbourhood that people follow|what the rule is;who made it;how people behave|~whether you think it is fair
+#Sleep and Rest
+a place where you can relax completely|where it is;what it is like;when you go there|~why it helps you rest
+a day when you slept very late|why you were tired;what you did after waking;how you felt|~whether you would do it again
+a good habit that helps you sleep or rest|what you do;when you started;how it helps|~why you recommend it
+a time you could not sleep|what the reason was;what you did;how you felt next day|~what you learned
+a holiday that was really restful|where you went;what you did;who was with you|~why it was so relaxing
+#Money and Saving
+something you saved money to buy|what it was;how long it took;how you saved|~how you felt when you bought it
+a time you spent money wisely|what you bought;why you decided;what happened|~why it was a good choice
+a time you spent money badly|what you bought;why you chose it;what went wrong|~what you learned
+a person who is very good with money|who they are;how they manage money;what advice they give|~what you could learn from them
+a shop or market where you like to find good prices|where it is;what it sells;how often you go|~why you prefer it
+#Time Management
+a time you had to meet a tight deadline|what the task was;how you planned;what happened|~how you felt at the end
+a time you were late for something important|where you were going;why you were late;what you did|~what you would do differently
+a tool or method that helps you stay organised|what it is;how you use it;when you found it|~why it works for you
+a person who is always well organised|who they are;what they do;how you know them|~why you admire this quality
+a day when you managed your time very well|what you planned;what you finished;how you felt|~what made it successful
+#Coffee, Tea and Drinks
+a cafe or tea house you like|where it is;what it is like inside;what you order|~why you keep going back
+a drink you tried for the first time|what it was;where you tried it;who recommended it|~whether you liked it
+a drink that is part of your family traditions|what it is;when it is served;who prepares it|~why it matters to your family
+a time you had a drink with someone special|who you met;where you went;what you talked about|~why you remember it
+a healthy drink you enjoy|what it is made of;how you make or buy it;when you drink it|~how it makes you feel
+#Gardens and Plants
+a garden you have visited|where it is;what you saw there;who you went with|~why it impressed you
+a plant or flower you like|what it looks like;where you see it;what it is used for|~why you like it
+a time you planted or grew something|what you planted;how you looked after it;what happened|~how you felt about the result
+a tree that is important to people where you live|what kind of tree it is;where it stands;what it means|~why people care about it
+a green space in your city that you would improve|where it is;what it is like now;what you would add|~how it would help people
+#Languages and Accents
+a time you learned a new word that you liked|what the word was;where you heard it;how you use it|~why it stayed in your mind
+a person who speaks a language very well|who they are;which language;how they learned it|~what you admire about their ability
+a time you spoke a foreign language to a native speaker|where you were;what you said;how it went|~how you felt
+a language-learning method you tried|what it was;how long you used it;what happened|~whether you would recommend it
+a time you misunderstood something because of language|what was said;what you thought it meant;what it really meant|~how the situation ended
+#Museums and History
+a museum you enjoyed visiting|where it is;what you saw;who you went with|~why you liked it
+a historical figure you find interesting|who they were;what they did;how you learned about them|~why they interest you
+an old building in your area|where it is;how old it is;what it is used for|~why it should be protected
+a historical story told by an older relative|who told it;what it was about;when you heard it|~why you remember it
+a historical place you would like to visit|where it is;what happened there;what you would do|~why it attracts you
+#Cooking at Home
+a meal you cooked that turned out well|what you made;who ate it;how you prepared it|~why you were pleased
+a meal that went wrong in the kitchen|what you tried to cook;what went wrong;what you did|~what you learned
+a kitchen skill you would like to master|what it is;who is good at it;how you could learn|~why you want to learn it
+a family recipe|what it is;who created it;how it is cooked|~why it is special
+a time you cooked with someone else|who you cooked with;what you made;how you shared tasks|~how you enjoyed it
+#Public Places
+a busy public place you know|where it is;who goes there;what you can see|~how you feel when you are there
+a public place that you find peaceful|where it is;what it looks like;what you do there|~why you go there
+a place where you often wait|where it is;what you do while waiting;how long you wait|~how you could make waiting better
+a public building you admire|where it is;what it looks like;what it is for|~why you admire it
+a time something unusual happened in a public place|where you were;what happened;who was involved|~what you thought about it
+#Gifts
+a gift that you made yourself|what it was;who it was for;how you made it|~how the person responded
+a gift that surprised you|who gave it;what it was;when you received it|~why it surprised you
+a time you chose a gift for someone difficult to buy for|who they were;what you considered;what you chose|~whether they liked it
+a gift you would like to give someone in the future|who it is for;what it would be;when you would give it|~why you chose it
+a gift that you still use or keep|what it is;who gave it;how long you have had it|~why it is important to you
+#Memory and Learning
+something you learned by heart|what it was;why you had to learn it;how you did it|~whether you still remember it
+a person who has an excellent memory|who they are;what they remember;how you noticed|~how it helps them
+a lesson you enjoyed because it was so memorable|what the lesson was about;who taught it;what happened|~why it stayed with you
+a time you forgot something important|what you forgot;what happened;how you fixed it|~what you do now to avoid it
+a useful tip for remembering things|what the tip is;who told you;how you use it|~why it works
+#Noise and Quiet
+a very noisy place you have been to|where it was;what you heard;why you were there|~how it affected you
+a quiet place you like|where it is;what it is like;when you go|~why the quiet matters to you
+a sound that you find pleasant|what it is;where you hear it;when you notice it|~why you enjoy it
+a time noise caused a problem|where you were;what the noise was;what you did|~how it was solved
+a time you enjoyed complete silence|where you were;what you were doing;how long it lasted|~what you thought about
+#Volunteering
+a charity or organisation you respect|what it does;how you know about it;who it helps|~why you respect it
+a time you helped as a volunteer|where it was;what you did;who you worked with|~what you gained
+a person who gives a lot of time to others|who they are;what they do;why they do it|~what you think about them
+a fundraising event you know of|what it was;what it was for;what happened|~how successful it was
+a way you would like to help your community|what you would do;who would benefit;what you would need|~why it matters to you
+#Evenings and Nightlife
+an evening you spent with friends|where you went;what you did;how long you stayed|~why it was enjoyable
+a place that looks special at night|where it is;what it looks like;what you can do there|~why it is different after dark
+a quiet evening you enjoyed at home|what you did;who was there;how you felt|~why it was a good evening
+a night when you stayed up very late|why you stayed up;what you did;how you felt next day|~whether it was worth it
+a night event you attended|what it was;where it took place;who was there|~whether you would go again
+#Phones and Messaging
+an important phone call you made|who you called;why you called;what was said|~how you felt afterwards
+a message that made you smile|who sent it;what it said;when you received it|~why it meant something to you
+a time your phone stopped working|where you were;what happened;what you did|~how you felt
+a useful feature of your phone|what it is;how you found it;how you use it|~why you would find it hard to live without
+a time you wrote a long message to someone|who it was for;what it was about;how they replied|~why you chose to write instead of call
+#Games and Puzzles
+a board or card game your family likes|what it is;who plays it;how it works|~why you enjoy it
+a game or puzzle you found difficult|what it was;why it was hard;what you did|~whether you finished it
+a time you won something|what the game or contest was;how you prepared;how you felt|~why it was memorable
+a game you would like to teach someone|what it is;who you would teach;how you would explain|~why you chose it
+a family game night or gathering|who took part;what you played;what happened|~why you remember it
+#Teamwork and Groups
+a team you were part of|what the team did;who was in it;what your role was|~how well you worked together
+a time a group solved a problem together|what the problem was;who helped;how you solved it|~what you learned about teamwork
+a good leader you have worked with|who they are;what they did;how they treated people|~why they were effective
+a time a group disagreed|what the disagreement was;how people reacted;how it ended|~what could have been done better
+a group activity you would like to try|what it is;who you would join;where it would take place|~why it appeals to you
+#Art and Handmade Things
+a handmade object you like|what it is;who made it;how it is made|~why it appeals to you
+a piece of art you saw in a public place|where it was;what it looked like;who made it|~what you thought of it
+a time you made something creative|what you made;what materials you used;how long it took|~how you felt about it
+an artist or craftsperson you know about|who they are;what they make;how you learned about them|~why their work stands out
+an art class or workshop you would like to join|what it would teach;where it is;who would go with you|~what you hope to learn

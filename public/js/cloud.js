@@ -100,8 +100,8 @@
       } catch (e) { error = e.message; }
       const now = await Store.get('attempts', id);
       if (now) {
-        if (!now.transcript) now.transcript = now.autoTranscript = text;
-        now.tStatus = status; now.tError = error;
+        if (text && (!now.transcript || now.transcript === now.autoTranscript)) now.transcript = now.autoTranscript = text;
+        now.tStatus = status === 'failed' && now.transcript ? 'ok' : status; now.tError = error;
         await Store.put('attempts', now);
         window.dispatchEvent(new CustomEvent('script-ready', { detail: now }));
       }

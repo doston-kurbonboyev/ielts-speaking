@@ -78,3 +78,5 @@ svg.chart{width:100%;height:auto}svg.chart text{fill:var(--soft);font-size:11px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .script{text-align:left;background:var(--tint);border-radius:14px;padding:12px 16px;margin:14px 0}#live,#tw{min-height:3.2em;max-height:9em;overflow-y:auto}
 form.card label input{width:100%}
+
+#live.caption{font-size:1.15rem;line-height:1.5;min-height:4.5em;max-height:11em}

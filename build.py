@@ -36,11 +36,29 @@ for part, files in ((1, ['p1']), (2, ['p2a', 'p2b', 'p2c']), (3, ['p3'])):
     banks[part] = items
     json.dump(items, open(f'data/part{part}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
+# Seconds per answer for each mood. Short moods are about speed; long ones give time to build an answer.
+MOOD_TIME = {'Quick Fire': 10, 'Would You Rather': 15, 'Role Play': 20, 'What If': 25, 'Debate': 30, 'Story Time': 40, 'Deep Thinking': 45}
 free = [(t, *l.split('|', 1)) for t, l in read('src/free.txt')]
 assert len({x[2].lower() for x in free}) == len(free)
-banks[4] = [{'id': f'f-{i+1:03d}', 'part': 4, 'topic': t, 'time': int(s), 'text': q} for i, (t, s, q) in enumerate(free)]
-assert all(q['time'] in (10, 15, 20, 25) for q in banks[4])
+banks[4] = [{'id': f'f-{i+1:03d}', 'part': 4, 'topic': t, 'time': MOOD_TIME[t], 'text': q} for i, (t, s, q) in enumerate(free)]
+assert all(t in MOOD_TIME for t, _, _ in free)
 json.dump(banks[4], open('data/free.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('free speech', len(free))
 open('public/js/questions.js', 'w', encoding='utf-8').write('window.BANK=' + json.dumps(banks, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
+# vocabulary + grammar for the learning pages
+vocab=[];top=None;seen=set()
+for l in open('src/vocab.txt',encoding='utf-8'):
+    l=l.rstrip('\n')
+    if not l: continue
+    if l[0]=='#': top=l[1:]; continue
+    t,m,e=l.split('|'); k=(top,t.lower()); assert k not in seen,k; seen.add(k)
+    vocab.append({'topic':top,'term':t,'meaning':m,'example':e})
+assert len(vocab)>=500
+gram=[]
+for l in open('src/grammar.txt',encoding='utf-8'):
+    l=l.rstrip('\n')
+    if not l: continue
+    n,p,e,w=l.split('|'); gram.append({'name':n,'pattern':p,'example':e,'use':w})
+open('public/js/vocab.js','w',encoding='utf-8').write('window.VOCAB='+json.dumps(vocab,ensure_ascii=False,separators=(',',':'))+';window.GRAMMAR='+json.dumps(gram,ensure_ascii=False,separators=(',',':'))+';\n')
+print('vocab',len(vocab),'grammar',len(gram))

@@ -3638,5 +3638,1405 @@
   "topic": "Photography",
   "level": "Advanced",
   "text": "Is a photo a good way to remember an event?"
+ },
+ {
+  "id": "p1-27-01",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "Which public holiday do you enjoy the most?"
+ },
+ {
+  "id": "p1-27-02",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "How did your family celebrate holidays when you were small?"
+ },
+ {
+  "id": "p1-27-03",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "Is there a festival in your town that visitors should see?"
+ },
+ {
+  "id": "p1-27-04",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Easy",
+  "text": "Do you prefer quiet holidays at home or lively ones outdoors?"
+ },
+ {
+  "id": "p1-27-05",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Intermediate",
+  "text": "What special food do people prepare for celebrations in your country?"
+ },
+ {
+  "id": "p1-27-06",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Intermediate",
+  "text": "Have you ever celebrated a holiday in another country?"
+ },
+ {
+  "id": "p1-27-07",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Intermediate",
+  "text": "Do you give or receive presents on holidays?"
+ },
+ {
+  "id": "p1-27-08",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Advanced",
+  "text": "Which holiday do you think has become too commercial?"
+ },
+ {
+  "id": "p1-27-09",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Advanced",
+  "text": "Do you like decorating your home for celebrations?"
+ },
+ {
+  "id": "p1-27-10",
+  "part": 1,
+  "topic": "Festivals and Holidays",
+  "level": "Advanced",
+  "text": "What would you change about the way holidays are organised where you live?"
+ },
+ {
+  "id": "p1-28-01",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "Do you know the people who live next door?"
+ },
+ {
+  "id": "p1-28-02",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "What is the best thing about the area where you live?"
+ },
+ {
+  "id": "p1-28-03",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "Have you ever borrowed something from a neighbour?"
+ },
+ {
+  "id": "p1-28-04",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Easy",
+  "text": "Do people in your street help one another?"
+ },
+ {
+  "id": "p1-28-05",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Intermediate",
+  "text": "Would you like to live somewhere with a stronger community spirit?"
+ },
+ {
+  "id": "p1-28-06",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Intermediate",
+  "text": "Is there a local club or group you could join?"
+ },
+ {
+  "id": "p1-28-07",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Intermediate",
+  "text": "What makes a neighbour easy to live next to?"
+ },
+ {
+  "id": "p1-28-08",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Advanced",
+  "text": "Have you ever had a problem with noise from neighbours?"
+ },
+ {
+  "id": "p1-28-09",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Advanced",
+  "text": "Do you read or hear local news?"
+ },
+ {
+  "id": "p1-28-10",
+  "part": 1,
+  "topic": "Neighbours and Community",
+  "level": "Advanced",
+  "text": "How do you think neighbourhoods have changed in your lifetime?"
+ },
+ {
+  "id": "p1-29-01",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "How many hours do you sleep on a normal night?"
+ },
+ {
+  "id": "p1-29-02",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "Do you find it easy to fall asleep?"
+ },
+ {
+  "id": "p1-29-03",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "Do you ever take naps in the afternoon?"
+ },
+ {
+  "id": "p1-29-04",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Easy",
+  "text": "What do you do when you cannot sleep?"
+ },
+ {
+  "id": "p1-29-05",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Intermediate",
+  "text": "Do you sleep better at home or when you are away?"
+ },
+ {
+  "id": "p1-29-06",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Intermediate",
+  "text": "Are you more productive after a good night's sleep?"
+ },
+ {
+  "id": "p1-29-07",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Intermediate",
+  "text": "Do you use your phone in bed?"
+ },
+ {
+  "id": "p1-29-08",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Advanced",
+  "text": "What is your favourite way to rest on a day off?"
+ },
+ {
+  "id": "p1-29-09",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Advanced",
+  "text": "Did you sleep more or less as a child?"
+ },
+ {
+  "id": "p1-29-10",
+  "part": 1,
+  "topic": "Sleep and Rest",
+  "level": "Advanced",
+  "text": "Do you think people today get enough rest?"
+ },
+ {
+  "id": "p1-30-01",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "Do you find it easy to put money aside each month?"
+ },
+ {
+  "id": "p1-30-02",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "What do you usually spend your money on?"
+ },
+ {
+  "id": "p1-30-03",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "Did you receive pocket money as a child?"
+ },
+ {
+  "id": "p1-30-04",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Easy",
+  "text": "Do you keep track of what you spend?"
+ },
+ {
+  "id": "p1-30-05",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Intermediate",
+  "text": "Is it better to save for something big or enjoy money now?"
+ },
+ {
+  "id": "p1-30-06",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Intermediate",
+  "text": "Have you ever wasted money on something you regretted?"
+ },
+ {
+  "id": "p1-30-07",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Intermediate",
+  "text": "Do you prefer cash or paying by phone?"
+ },
+ {
+  "id": "p1-30-08",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Advanced",
+  "text": "Would you lend a large sum to a friend?"
+ },
+ {
+  "id": "p1-30-09",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Advanced",
+  "text": "Do your parents give you advice about money?"
+ },
+ {
+  "id": "p1-30-10",
+  "part": 1,
+  "topic": "Money and Saving",
+  "level": "Advanced",
+  "text": "What would you do if you suddenly received a lot of money?"
+ },
+ {
+  "id": "p1-31-01",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "Do you usually arrive early or exactly on time?"
+ },
+ {
+  "id": "p1-31-02",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "How do you organise your week?"
+ },
+ {
+  "id": "p1-31-03",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "Do you use a diary or a planner?"
+ },
+ {
+  "id": "p1-31-04",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Easy",
+  "text": "What do you do when you have too much to do?"
+ },
+ {
+  "id": "p1-31-05",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Intermediate",
+  "text": "Do you often feel you lack time?"
+ },
+ {
+  "id": "p1-31-06",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Intermediate",
+  "text": "Do you work better with deadlines?"
+ },
+ {
+  "id": "p1-31-07",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Intermediate",
+  "text": "What distracts you most when you are busy?"
+ },
+ {
+  "id": "p1-31-08",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Advanced",
+  "text": "Are you good at saying no to extra tasks?"
+ },
+ {
+  "id": "p1-31-09",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Advanced",
+  "text": "How do you make sure you rest as well as work?"
+ },
+ {
+  "id": "p1-31-10",
+  "part": 1,
+  "topic": "Time Management",
+  "level": "Advanced",
+  "text": "Has your use of time changed since you were younger?"
+ },
+ {
+  "id": "p1-32-01",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "Do you prefer tea or coffee?"
+ },
+ {
+  "id": "p1-32-02",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "How many cups of tea or coffee do you drink a day?"
+ },
+ {
+  "id": "p1-32-03",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "What do you usually drink with meals?"
+ },
+ {
+  "id": "p1-32-04",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Easy",
+  "text": "Do you enjoy trying unusual drinks?"
+ },
+ {
+  "id": "p1-32-05",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Intermediate",
+  "text": "Is there a traditional drink in your country?"
+ },
+ {
+  "id": "p1-32-06",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Intermediate",
+  "text": "Do you like going to cafes?"
+ },
+ {
+  "id": "p1-32-07",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Intermediate",
+  "text": "Do you drink enough water during the day?"
+ },
+ {
+  "id": "p1-32-08",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Advanced",
+  "text": "What drink reminds you of your childhood?"
+ },
+ {
+  "id": "p1-32-09",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Advanced",
+  "text": "Do you think energy drinks are a good idea?"
+ },
+ {
+  "id": "p1-32-10",
+  "part": 1,
+  "topic": "Coffee, Tea and Drinks",
+  "level": "Advanced",
+  "text": "Would you ever work in a cafe?"
+ },
+ {
+  "id": "p1-33-01",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Do you have a garden or any plants at home?"
+ },
+ {
+  "id": "p1-33-02",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Did anyone in your family grow plants when you were young?"
+ },
+ {
+  "id": "p1-33-03",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Are flowers popular as gifts in your country?"
+ },
+ {
+  "id": "p1-33-04",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Easy",
+  "text": "Do you enjoy visiting botanical gardens?"
+ },
+ {
+  "id": "p1-33-05",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Intermediate",
+  "text": "Have you ever tried to grow vegetables?"
+ },
+ {
+  "id": "p1-33-06",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Intermediate",
+  "text": "Which plant or tree do you like the most?"
+ },
+ {
+  "id": "p1-33-07",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Intermediate",
+  "text": "Do you think every home should have some greenery?"
+ },
+ {
+  "id": "p1-33-08",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Advanced",
+  "text": "Are you good at looking after plants?"
+ },
+ {
+  "id": "p1-33-09",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Advanced",
+  "text": "Do many people in your city have gardens?"
+ },
+ {
+  "id": "p1-33-10",
+  "part": 1,
+  "topic": "Gardens and Plants",
+  "level": "Advanced",
+  "text": "Would you like to learn more about gardening?"
+ },
+ {
+  "id": "p1-34-01",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "How many languages can you speak?"
+ },
+ {
+  "id": "p1-34-02",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "Which language did you find hardest to learn?"
+ },
+ {
+  "id": "p1-34-03",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "Do you enjoy listening to different accents?"
+ },
+ {
+  "id": "p1-34-04",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Easy",
+  "text": "Have you ever misunderstood someone because of their accent?"
+ },
+ {
+  "id": "p1-34-05",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Intermediate",
+  "text": "Do you think your own accent is important?"
+ },
+ {
+  "id": "p1-34-06",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Intermediate",
+  "text": "What helps you remember new words?"
+ },
+ {
+  "id": "p1-34-07",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Intermediate",
+  "text": "Do you ever think in English?"
+ },
+ {
+  "id": "p1-34-08",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Advanced",
+  "text": "Which language would you like to learn next?"
+ },
+ {
+  "id": "p1-34-09",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Advanced",
+  "text": "Do you read or watch things in another language?"
+ },
+ {
+  "id": "p1-34-10",
+  "part": 1,
+  "topic": "Languages and Accents",
+  "level": "Advanced",
+  "text": "How do people usually learn languages in your country?"
+ },
+ {
+  "id": "p1-35-01",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "Do you enjoy visiting museums?"
+ },
+ {
+  "id": "p1-35-02",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "What was the last museum you went to?"
+ },
+ {
+  "id": "p1-35-03",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "Did you study history at school?"
+ },
+ {
+  "id": "p1-35-04",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Easy",
+  "text": "Which period of history interests you most?"
+ },
+ {
+  "id": "p1-35-05",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Intermediate",
+  "text": "Do you prefer reading about the past or visiting historical sites?"
+ },
+ {
+  "id": "p1-35-06",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Intermediate",
+  "text": "Are there old buildings in your town?"
+ },
+ {
+  "id": "p1-35-07",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Intermediate",
+  "text": "Do you think children should visit museums often?"
+ },
+ {
+  "id": "p1-35-08",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Advanced",
+  "text": "Have you ever been on a guided tour?"
+ },
+ {
+  "id": "p1-35-09",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Advanced",
+  "text": "Do you prefer big famous museums or small local ones?"
+ },
+ {
+  "id": "p1-35-10",
+  "part": 1,
+  "topic": "Museums and History",
+  "level": "Advanced",
+  "text": "Would you like to work as a historian?"
+ },
+ {
+  "id": "p1-36-01",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "Do you cook at home often?"
+ },
+ {
+  "id": "p1-36-02",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "What is the first dish you learned to make?"
+ },
+ {
+  "id": "p1-36-03",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "Who cooks in your household?"
+ },
+ {
+  "id": "p1-36-04",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Easy",
+  "text": "Do you follow recipes or improvise?"
+ },
+ {
+  "id": "p1-36-05",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Intermediate",
+  "text": "Is cooking relaxing or stressful for you?"
+ },
+ {
+  "id": "p1-36-06",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Intermediate",
+  "text": "Do you prefer cooking alone or with others?"
+ },
+ {
+  "id": "p1-36-07",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Intermediate",
+  "text": "What kitchen tool could you not live without?"
+ },
+ {
+  "id": "p1-36-08",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Advanced",
+  "text": "Have you ever cooked for a large group?"
+ },
+ {
+  "id": "p1-36-09",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Advanced",
+  "text": "Do you think young people cook less than before?"
+ },
+ {
+  "id": "p1-36-10",
+  "part": 1,
+  "topic": "Cooking at Home",
+  "level": "Advanced",
+  "text": "What dish would you like to be able to cook well?"
+ },
+ {
+  "id": "p1-37-01",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "What public place do you visit most often?"
+ },
+ {
+  "id": "p1-37-02",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "Do you like spending time in crowded places?"
+ },
+ {
+  "id": "p1-37-03",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "Is there a public square or park in your area?"
+ },
+ {
+  "id": "p1-37-04",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Easy",
+  "text": "Do you sit in cafes or parks to relax?"
+ },
+ {
+  "id": "p1-37-05",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Intermediate",
+  "text": "Do you think public places are kept clean where you live?"
+ },
+ {
+  "id": "p1-37-06",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Intermediate",
+  "text": "Where do people in your town like to meet?"
+ },
+ {
+  "id": "p1-37-07",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Intermediate",
+  "text": "Do you feel safe in public places at night?"
+ },
+ {
+  "id": "p1-37-08",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Advanced",
+  "text": "Have you ever waited somewhere for a long time?"
+ },
+ {
+  "id": "p1-37-09",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Advanced",
+  "text": "Do you prefer quiet or lively public spaces?"
+ },
+ {
+  "id": "p1-37-10",
+  "part": 1,
+  "topic": "Public Places",
+  "level": "Advanced",
+  "text": "What facility is missing in public places near you?"
+ },
+ {
+  "id": "p1-38-01",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Do you enjoy choosing gifts for other people?"
+ },
+ {
+  "id": "p1-38-02",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "What was the best gift you ever received?"
+ },
+ {
+  "id": "p1-38-03",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Do you remember a gift that disappointed you?"
+ },
+ {
+  "id": "p1-38-04",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Easy",
+  "text": "Do you prefer giving practical gifts or surprising ones?"
+ },
+ {
+  "id": "p1-38-05",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Intermediate",
+  "text": "Do you wrap gifts yourself?"
+ },
+ {
+  "id": "p1-38-06",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Intermediate",
+  "text": "On what occasions do people give gifts in your country?"
+ },
+ {
+  "id": "p1-38-07",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Intermediate",
+  "text": "Is it better to give money or an object?"
+ },
+ {
+  "id": "p1-38-08",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Advanced",
+  "text": "Have you ever made a gift by hand?"
+ },
+ {
+  "id": "p1-38-09",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Advanced",
+  "text": "Do you keep gifts that you do not like?"
+ },
+ {
+  "id": "p1-38-10",
+  "part": 1,
+  "topic": "Gifts",
+  "level": "Advanced",
+  "text": "How much should people spend on gifts?"
+ },
+ {
+  "id": "p1-39-01",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "Do you have a good memory?"
+ },
+ {
+  "id": "p1-39-02",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "What kinds of things do you forget most easily?"
+ },
+ {
+  "id": "p1-39-03",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "Do you write things down so you do not forget them?"
+ },
+ {
+  "id": "p1-39-04",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Easy",
+  "text": "How do you memorise information for exams?"
+ },
+ {
+  "id": "p1-39-05",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Intermediate",
+  "text": "Do you remember your dreams?"
+ },
+ {
+  "id": "p1-39-06",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Intermediate",
+  "text": "Can you remember your first day at school?"
+ },
+ {
+  "id": "p1-39-07",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Intermediate",
+  "text": "Do you learn better by listening, reading or doing?"
+ },
+ {
+  "id": "p1-39-08",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Advanced",
+  "text": "Has technology made it easier or harder to remember things?"
+ },
+ {
+  "id": "p1-39-09",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Advanced",
+  "text": "Do you enjoy quiz games?"
+ },
+ {
+  "id": "p1-39-10",
+  "part": 1,
+  "topic": "Memory and Learning",
+  "level": "Advanced",
+  "text": "What is something you would like to learn but have not yet?"
+ },
+ {
+  "id": "p1-40-01",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "Is the place where you live noisy?"
+ },
+ {
+  "id": "p1-40-02",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "Do you like to have background sound when you work?"
+ },
+ {
+  "id": "p1-40-03",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "Where do you go when you need peace and quiet?"
+ },
+ {
+  "id": "p1-40-04",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Easy",
+  "text": "What noises annoy you most?"
+ },
+ {
+  "id": "p1-40-05",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Intermediate",
+  "text": "Do you sleep well with noise around you?"
+ },
+ {
+  "id": "p1-40-06",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Intermediate",
+  "text": "Do you enjoy silence or find it uncomfortable?"
+ },
+ {
+  "id": "p1-40-07",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Intermediate",
+  "text": "Is it quiet in your workplace or school?"
+ },
+ {
+  "id": "p1-40-08",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Advanced",
+  "text": "Do you ever wear headphones to block out noise?"
+ },
+ {
+  "id": "p1-40-09",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Advanced",
+  "text": "Did you live in a noisy area as a child?"
+ },
+ {
+  "id": "p1-40-10",
+  "part": 1,
+  "topic": "Noise and Quiet",
+  "level": "Advanced",
+  "text": "Should there be rules about noise in cities?"
+ },
+ {
+  "id": "p1-41-01",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "Have you ever done any volunteer work?"
+ },
+ {
+  "id": "p1-41-02",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "Would you like to volunteer in the future?"
+ },
+ {
+  "id": "p1-41-03",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "Do many young people volunteer in your country?"
+ },
+ {
+  "id": "p1-41-04",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Easy",
+  "text": "What kind of volunteer work interests you?"
+ },
+ {
+  "id": "p1-41-05",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Intermediate",
+  "text": "Do you think schools should encourage volunteering?"
+ },
+ {
+  "id": "p1-41-06",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Intermediate",
+  "text": "Have you ever given your time to help a stranger?"
+ },
+ {
+  "id": "p1-41-07",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Intermediate",
+  "text": "What do people gain from volunteering?"
+ },
+ {
+  "id": "p1-41-08",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Advanced",
+  "text": "Do you donate to charities?"
+ },
+ {
+  "id": "p1-41-09",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Advanced",
+  "text": "Would you volunteer abroad?"
+ },
+ {
+  "id": "p1-41-10",
+  "part": 1,
+  "topic": "Volunteering",
+  "level": "Advanced",
+  "text": "Who is the most generous person you know?"
+ },
+ {
+  "id": "p1-42-01",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "What do you usually do in the evening?"
+ },
+ {
+  "id": "p1-42-02",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "Do you like going out at night?"
+ },
+ {
+  "id": "p1-42-03",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "Is your city lively after dark?"
+ },
+ {
+  "id": "p1-42-04",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Easy",
+  "text": "Do you prefer evenings at home or with friends?"
+ },
+ {
+  "id": "p1-42-05",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Intermediate",
+  "text": "What time do you normally go home when you go out?"
+ },
+ {
+  "id": "p1-42-06",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Intermediate",
+  "text": "Have you ever watched the stars?"
+ },
+ {
+  "id": "p1-42-07",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Intermediate",
+  "text": "Do you like walking in the evening?"
+ },
+ {
+  "id": "p1-42-08",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Advanced",
+  "text": "Which part of the night do you enjoy most?"
+ },
+ {
+  "id": "p1-42-09",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Advanced",
+  "text": "Are you a person who stays up late?"
+ },
+ {
+  "id": "p1-42-10",
+  "part": 1,
+  "topic": "Evenings and Nightlife",
+  "level": "Advanced",
+  "text": "What changes in your city after dark?"
+ },
+ {
+  "id": "p1-43-01",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "How often do you check your phone?"
+ },
+ {
+  "id": "p1-43-02",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "Do you prefer sending messages or calling people?"
+ },
+ {
+  "id": "p1-43-03",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "Do you use voice messages?"
+ },
+ {
+  "id": "p1-43-04",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Easy",
+  "text": "Who do you message most often?"
+ },
+ {
+  "id": "p1-43-05",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Intermediate",
+  "text": "Have you ever sent a message to the wrong person?"
+ },
+ {
+  "id": "p1-43-06",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Intermediate",
+  "text": "Do you keep old messages?"
+ },
+ {
+  "id": "p1-43-07",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Intermediate",
+  "text": "How do you feel when you cannot find your phone?"
+ },
+ {
+  "id": "p1-43-08",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Advanced",
+  "text": "Do you write long messages or short ones?"
+ },
+ {
+  "id": "p1-43-09",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Advanced",
+  "text": "Do you turn your phone off sometimes?"
+ },
+ {
+  "id": "p1-43-10",
+  "part": 1,
+  "topic": "Phones and Messaging",
+  "level": "Advanced",
+  "text": "Do you think people send too many messages these days?"
+ },
+ {
+  "id": "p1-44-01",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Did you play board games as a child?"
+ },
+ {
+  "id": "p1-44-02",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Do you enjoy puzzles or quizzes?"
+ },
+ {
+  "id": "p1-44-03",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Do you play games on your phone?"
+ },
+ {
+  "id": "p1-44-04",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Easy",
+  "text": "Which game are you best at?"
+ },
+ {
+  "id": "p1-44-05",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Intermediate",
+  "text": "Do you like winning or just taking part?"
+ },
+ {
+  "id": "p1-44-06",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Intermediate",
+  "text": "Have you ever played chess?"
+ },
+ {
+  "id": "p1-44-07",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Intermediate",
+  "text": "Do families in your country play games together?"
+ },
+ {
+  "id": "p1-44-08",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Advanced",
+  "text": "Do you prefer games of skill or games of luck?"
+ },
+ {
+  "id": "p1-44-09",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Advanced",
+  "text": "Would you like to invent a game?"
+ },
+ {
+  "id": "p1-44-10",
+  "part": 1,
+  "topic": "Games and Puzzles",
+  "level": "Advanced",
+  "text": "Do you think games can teach useful skills?"
+ },
+ {
+  "id": "p1-45-01",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "Do you prefer working in a team or alone?"
+ },
+ {
+  "id": "p1-45-02",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "Have you ever been the leader of a group?"
+ },
+ {
+  "id": "p1-45-03",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "What role do you usually take in a group?"
+ },
+ {
+  "id": "p1-45-04",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Easy",
+  "text": "Have you ever had a disagreement in a team?"
+ },
+ {
+  "id": "p1-45-05",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Intermediate",
+  "text": "Do you enjoy group projects?"
+ },
+ {
+  "id": "p1-45-06",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Intermediate",
+  "text": "What makes a good team member?"
+ },
+ {
+  "id": "p1-45-07",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Intermediate",
+  "text": "Did you belong to any teams at school?"
+ },
+ {
+  "id": "p1-45-08",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Advanced",
+  "text": "Do you like making decisions with other people?"
+ },
+ {
+  "id": "p1-45-09",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Advanced",
+  "text": "Who do you ask for help when you are stuck?"
+ },
+ {
+  "id": "p1-45-10",
+  "part": 1,
+  "topic": "Teamwork and Groups",
+  "level": "Advanced",
+  "text": "Is it difficult to work with friends?"
+ },
+ {
+  "id": "p1-46-01",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Do you like looking at paintings?"
+ },
+ {
+  "id": "p1-46-02",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Have you ever drawn or painted something?"
+ },
+ {
+  "id": "p1-46-03",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Do you own anything handmade?"
+ },
+ {
+  "id": "p1-46-04",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Easy",
+  "text": "Are traditional crafts popular where you live?"
+ },
+ {
+  "id": "p1-46-05",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Intermediate",
+  "text": "Do you prefer old or modern art?"
+ },
+ {
+  "id": "p1-46-06",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Intermediate",
+  "text": "Have you ever been to an art gallery?"
+ },
+ {
+  "id": "p1-46-07",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Intermediate",
+  "text": "Would you like to learn a craft?"
+ },
+ {
+  "id": "p1-46-08",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Advanced",
+  "text": "Do you think art is important at school?"
+ },
+ {
+  "id": "p1-46-09",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Advanced",
+  "text": "Is there a famous artist from your country?"
+ },
+ {
+  "id": "p1-46-10",
+  "part": 1,
+  "topic": "Art and Handmade Things",
+  "level": "Advanced",
+  "text": "Would you buy a painting for your home?"
  }
 ]

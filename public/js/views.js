@@ -43,13 +43,12 @@
       ${Store.persistent ? '' : '<div class="card alert">This browser is blocking storage, so recordings will be lost when you close the page. Leave private browsing to keep them.</div>'}`;
   }
 
-  const FREE_INFO = { 'Quick Fire': 'Say the first thing you think.', 'Would You Rather': 'Pick a side and give a reason.', 'What If': 'Imagine and speculate.', 'Story Time': 'Tell it or invent it.', 'Role Play': 'Speak as someone in a situation.', 'Debate': 'Argue your position.', 'Deep Thinking': 'Slow down and think critically.' };
   function free() {
     const cats = [...new Set(BANK[4].map(q => q.topic))];
-    app.innerHTML = `<h1>Free speech</h1><p>Not an IELTS task. Just talk. Every question brings its own timer of 10 to 25 seconds.</p>
-      <div class="card surprise"><h2>Surprise me</h2><p>Random topics, random questions, random time limits.</p>
+    app.innerHTML = `<h1>Free speech</h1><p>Not an IELTS task. Just talk. Each mood has its own timer, from quick 10 second reactions to 45 second deep thinking.</p>
+      <div class="card surprise"><h2>Surprise me</h2><p>Random moods, random questions, and the right timer for each one.</p>
       <div class="row"><label>Questions<select id="count">${opts([[5, '5'], [10, '10'], [20, '20']], 10)}</select></label><button id="mix" class="sun">Start talking</button></div></div>
-      <h2>Or choose a mood</h2><div class="grid">${cats.map((c, i) => `<button class="card mood" data-i="${i}"><b>${c}</b><span>${FREE_INFO[c]}</span><small>${BANK[4].filter(q => q.topic === c).length} questions</small></button>`).join('')}</div>`;
+      <h2>Or choose a mood</h2><div class="grid">${cats.map((c, i) => `<button class="card mood" data-i="${i}">${moodArt(c)}<span class="mb"><b>${esc(c)}</b><span>${esc(MOODS[c].tip)}</span><span class="tm">${MOODS[c].time} seconds per answer</span><small>${BANK[4].filter(q => q.topic === c).length} questions</small></span></button>`).join('')}</div>`;
     const go = async (pool, title) => Session.start(await fresh(pool, Number($('count').value)), { mode: 'free', title });
     $('mix').onclick = () => go(BANK[4], 'Free speech: surprise mix');
     app.querySelectorAll('.mood').forEach(b => b.onclick = () => go(BANK[4].filter(q => q.topic === cats[b.dataset.i]), 'Free speech: ' + cats[b.dataset.i]));
@@ -338,7 +337,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, settings, summary, 'question-vault': Learning.questionPage, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);

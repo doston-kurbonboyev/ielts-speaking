@@ -544,3 +544,223 @@ Do you prefer photos of people or of scenery?
 Do you send photos to your relatives?
 Have you ever lost important photos?
 Is a photo a good way to remember an event?
+#Festivals and Holidays
+Which public holiday do you enjoy the most?
+How did your family celebrate holidays when you were small?
+Is there a festival in your town that visitors should see?
+Do you prefer quiet holidays at home or lively ones outdoors?
+What special food do people prepare for celebrations in your country?
+Have you ever celebrated a holiday in another country?
+Do you give or receive presents on holidays?
+Which holiday do you think has become too commercial?
+Do you like decorating your home for celebrations?
+What would you change about the way holidays are organised where you live?
+#Neighbours and Community
+Do you know the people who live next door?
+What is the best thing about the area where you live?
+Have you ever borrowed something from a neighbour?
+Do people in your street help one another?
+Would you like to live somewhere with a stronger community spirit?
+Is there a local club or group you could join?
+What makes a neighbour easy to live next to?
+Have you ever had a problem with noise from neighbours?
+Do you read or hear local news?
+How do you think neighbourhoods have changed in your lifetime?
+#Sleep and Rest
+How many hours do you sleep on a normal night?
+Do you find it easy to fall asleep?
+Do you ever take naps in the afternoon?
+What do you do when you cannot sleep?
+Do you sleep better at home or when you are away?
+Are you more productive after a good night's sleep?
+Do you use your phone in bed?
+What is your favourite way to rest on a day off?
+Did you sleep more or less as a child?
+Do you think people today get enough rest?
+#Money and Saving
+Do you find it easy to put money aside each month?
+What do you usually spend your money on?
+Did you receive pocket money as a child?
+Do you keep track of what you spend?
+Is it better to save for something big or enjoy money now?
+Have you ever wasted money on something you regretted?
+Do you prefer cash or paying by phone?
+Would you lend a large sum to a friend?
+Do your parents give you advice about money?
+What would you do if you suddenly received a lot of money?
+#Time Management
+Do you usually arrive early or exactly on time?
+How do you organise your week?
+Do you use a diary or a planner?
+What do you do when you have too much to do?
+Do you often feel you lack time?
+Do you work better with deadlines?
+What distracts you most when you are busy?
+Are you good at saying no to extra tasks?
+How do you make sure you rest as well as work?
+Has your use of time changed since you were younger?
+#Coffee, Tea and Drinks
+Do you prefer tea or coffee?
+How many cups of tea or coffee do you drink a day?
+What do you usually drink with meals?
+Do you enjoy trying unusual drinks?
+Is there a traditional drink in your country?
+Do you like going to cafes?
+Do you drink enough water during the day?
+What drink reminds you of your childhood?
+Do you think energy drinks are a good idea?
+Would you ever work in a cafe?
+#Gardens and Plants
+Do you have a garden or any plants at home?
+Did anyone in your family grow plants when you were young?
+Are flowers popular as gifts in your country?
+Do you enjoy visiting botanical gardens?
+Have you ever tried to grow vegetables?
+Which plant or tree do you like the most?
+Do you think every home should have some greenery?
+Are you good at looking after plants?
+Do many people in your city have gardens?
+Would you like to learn more about gardening?
+#Languages and Accents
+How many languages can you speak?
+Which language did you find hardest to learn?
+Do you enjoy listening to different accents?
+Have you ever misunderstood someone because of their accent?
+Do you think your own accent is important?
+What helps you remember new words?
+Do you ever think in English?
+Which language would you like to learn next?
+Do you read or watch things in another language?
+How do people usually learn languages in your country?
+#Museums and History
+Do you enjoy visiting museums?
+What was the last museum you went to?
+Did you study history at school?
+Which period of history interests you most?
+Do you prefer reading about the past or visiting historical sites?
+Are there old buildings in your town?
+Do you think children should visit museums often?
+Have you ever been on a guided tour?
+Do you prefer big famous museums or small local ones?
+Would you like to work as a historian?
+#Cooking at Home
+Do you cook at home often?
+What is the first dish you learned to make?
+Who cooks in your household?
+Do you follow recipes or improvise?
+Is cooking relaxing or stressful for you?
+Do you prefer cooking alone or with others?
+What kitchen tool could you not live without?
+Have you ever cooked for a large group?
+Do you think young people cook less than before?
+What dish would you like to be able to cook well?
+#Public Places
+What public place do you visit most often?
+Do you like spending time in crowded places?
+Is there a public square or park in your area?
+Do you sit in cafes or parks to relax?
+Do you think public places are kept clean where you live?
+Where do people in your town like to meet?
+Do you feel safe in public places at night?
+Have you ever waited somewhere for a long time?
+Do you prefer quiet or lively public spaces?
+What facility is missing in public places near you?
+#Gifts
+Do you enjoy choosing gifts for other people?
+What was the best gift you ever received?
+Do you remember a gift that disappointed you?
+Do you prefer giving practical gifts or surprising ones?
+Do you wrap gifts yourself?
+On what occasions do people give gifts in your country?
+Is it better to give money or an object?
+Have you ever made a gift by hand?
+Do you keep gifts that you do not like?
+How much should people spend on gifts?
+#Memory and Learning
+Do you have a good memory?
+What kinds of things do you forget most easily?
+Do you write things down so you do not forget them?
+How do you memorise information for exams?
+Do you remember your dreams?
+Can you remember your first day at school?
+Do you learn better by listening, reading or doing?
+Has technology made it easier or harder to remember things?
+Do you enjoy quiz games?
+What is something you would like to learn but have not yet?
+#Noise and Quiet
+Is the place where you live noisy?
+Do you like to have background sound when you work?
+Where do you go when you need peace and quiet?
+What noises annoy you most?
+Do you sleep well with noise around you?
+Do you enjoy silence or find it uncomfortable?
+Is it quiet in your workplace or school?
+Do you ever wear headphones to block out noise?
+Did you live in a noisy area as a child?
+Should there be rules about noise in cities?
+#Volunteering
+Have you ever done any volunteer work?
+Would you like to volunteer in the future?
+Do many young people volunteer in your country?
+What kind of volunteer work interests you?
+Do you think schools should encourage volunteering?
+Have you ever given your time to help a stranger?
+What do people gain from volunteering?
+Do you donate to charities?
+Would you volunteer abroad?
+Who is the most generous person you know?
+#Evenings and Nightlife
+What do you usually do in the evening?
+Do you like going out at night?
+Is your city lively after dark?
+Do you prefer evenings at home or with friends?
+What time do you normally go home when you go out?
+Have you ever watched the stars?
+Do you like walking in the evening?
+Which part of the night do you enjoy most?
+Are you a person who stays up late?
+What changes in your city after dark?
+#Phones and Messaging
+How often do you check your phone?
+Do you prefer sending messages or calling people?
+Do you use voice messages?
+Who do you message most often?
+Have you ever sent a message to the wrong person?
+Do you keep old messages?
+How do you feel when you cannot find your phone?
+Do you write long messages or short ones?
+Do you turn your phone off sometimes?
+Do you think people send too many messages these days?
+#Games and Puzzles
+Did you play board games as a child?
+Do you enjoy puzzles or quizzes?
+Do you play games on your phone?
+Which game are you best at?
+Do you like winning or just taking part?
+Have you ever played chess?
+Do families in your country play games together?
+Do you prefer games of skill or games of luck?
+Would you like to invent a game?
+Do you think games can teach useful skills?
+#Teamwork and Groups
+Do you prefer working in a team or alone?
+Have you ever been the leader of a group?
+What role do you usually take in a group?
+Have you ever had a disagreement in a team?
+Do you enjoy group projects?
+What makes a good team member?
+Did you belong to any teams at school?
+Do you like making decisions with other people?
+Who do you ask for help when you are stuck?
+Is it difficult to work with friends?
+#Art and Handmade Things
+Do you like looking at paintings?
+Have you ever drawn or painted something?
+Do you own anything handmade?
+Are traditional crafts popular where you live?
+Do you prefer old or modern art?
+Have you ever been to an art gallery?
+Would you like to learn a craft?
+Do you think art is important at school?
+Is there a famous artist from your country?
+Would you buy a painting for your home?
