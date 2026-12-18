@@ -183,6 +183,32 @@ async function assess(req, env, user) {
   }
 }
 
+async function assessExam(req, env, user) {
+  let input; try { input = await req.json(); } catch { return fail(400, 'Invalid exam assessment request.'); }
+  const answers = Array.isArray(input?.answers) ? input.answers : [];
+  if (answers.length < 3 || answers.length > 30) return fail(400, 'A complete exam with answers from all three parts is required.');
+  const valid = answers.filter(a => [1,2,3].includes(Number(a.part)) && String(a.transcript || '').trim().length >= 8);
+  if (![1,2,3].every(p => valid.some(a => Number(a.part) === p))) return fail(400, 'Your exam needs transcript answers from Parts 1, 2 and 3 before scoring.');
+  if (valid.reduce((n,a) => n + String(a.transcript || '').length, 0) > 24000) return fail(413, 'Exam transcript is too long to assess.');
+  if (!env.AI) return fail(503, 'AI assessment is not configured on this Worker.');
+  const day = new Date().toISOString().slice(0,10);
+  const current = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(user,day).first();
+  if ((current?.n || 0) >= DAILY_ASSESSMENTS) return fail(429, 'You have reached the daily AI assessment limit.');
+  const examText = valid.map((a,i) => 'PART '+a.part+' | QUESTION '+(i+1)+'\nQuestion: '+String(a.question||'').slice(0,1200)+'\nDuration: '+Math.max(0,Math.min(Number(a.duration)||0,600))+' seconds\nAnswer: '+String(a.transcript||'').trim()).join('\n\n');
+  const system = ASSESSMENT_SYSTEM + '\n\nAssess this COMPLETE IELTS Speaking mock exam across Parts 1, 2 and 3, not isolated answers. Estimate provisional half-bands for FC, LR and GR from the whole performance, citing evidence across parts. Pronunciation MUST remain null because only transcripts are supplied. overall_band MUST remain null because pronunciation cannot be assessed from text. Never invent a four-criterion overall band.';
+  try {
+    const result = await env.AI.run(ASSESSMENT_MODEL,{messages:[{role:'system',content:system},{role:'user',content:'Assess this complete mock exam.\n\n'+examText}],max_tokens:3000,temperature:0.2});
+    const texts=[]; if(typeof result?.response==='string')texts.push(result.response); if(typeof result?.output_text==='string')texts.push(result.output_text); if(typeof result?.choices?.[0]?.message?.content==='string')texts.push(result.choices[0].message.content);
+    if(Array.isArray(result?.output)) for(const item of result.output){if(typeof item?.text==='string')texts.push(item.text);if(Array.isArray(item?.content))for(const p of item.content)if(typeof p?.text==='string')texts.push(p.text);}
+    const raw=texts.find(x=>x.trim())?.trim()||''; const clean=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''); const start=clean.indexOf('{'),end=clean.lastIndexOf('}');
+    if(start<0||end<=start)throw new Error('The model did not return valid JSON.');
+    const assessment=JSON.parse(clean.slice(start,end+1)); if(!assessment.criteria||!assessment.improved_answer||!assessment.action_plan)throw new Error('Incomplete exam report.');
+    assessment.assessment_type='complete_exam_transcript_only'; assessment.overall_band=null; if(assessment.criteria.pr)assessment.criteria.pr.band=null;
+    assessment.overall_note='Provisional assessment across Parts 1–3. Pronunciation and the official four-criterion overall band require audio-based assessment.';
+    await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user,day).run();
+    return json({assessment,model:ASSESSMENT_MODEL});
+  } catch(e) { console.error('AI exam assessment failed',e); return fail(503,'The full exam report could not be generated. Please try again.'); }
+}
 async function api(req, env, path, ctx) {
   const db = env.DB, method = req.method;
   if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -202,6 +228,7 @@ async function api(req, env, path, ctx) {
     return json({});
   }
   if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
+  if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
   if (path === '/api/sync' && method === 'GET') {
     const { results } = await db.prepare('SELECT store, data FROM items WHERE user = ?').bind(user).all();
     const out = { sessions: [], attempts: [], learning: [] };
