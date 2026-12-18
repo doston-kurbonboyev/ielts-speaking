@@ -5,8 +5,10 @@
   let auth = read('ism-auth', null), queue = read('ism-queue', {}), timer = 0, busy = null;
   const raw = { put: Store.put, get: Store.get, del: Store.del, clear: Store.clear };
 
+  const API_BASE = String(window.ISM_API_BASE || '').replace(/\/$/, '');
+
   async function api(path, options = {}) {
-    const res = await fetch('/api/' + path, { ...options, headers: { ...(auth ? { authorization: 'Bearer ' + auth.token } : {}), ...options.headers } });
+    const res = await fetch(API_BASE + '/api/' + path, { ...options, headers: { ...(auth ? { authorization: 'Bearer ' + auth.token } : {}), ...options.headers } });
     if (res.status === 401 && auth && path !== 'login') { auth = null; write('ism-auth', null); label(); }
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
