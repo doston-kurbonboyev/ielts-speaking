@@ -4,9 +4,7 @@
   const list = items => Array.isArray(items) && items.length
     ? '<ul>' + items.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
     : '<p class="ai-muted">No clear examples identified.</p>';
-  const band = n => Number.isFinite(Number(n)) && n !== null ? Number(n).toFixed(1).replace(/\.0$/, '') : 'Not assessed';
-
-  const band = n => typeof n === 'number' && Number.isFinite(n) ? n.toFixed(1).replace(/\\.0$/, '') : '—';
+  const band = n => typeof n === 'number' && Number.isFinite(n) ? n.toFixed(1).replace(/\.0$/, '') : '—';
 
   function correctionCards(data) {
     return (data.mistakes || []).length
