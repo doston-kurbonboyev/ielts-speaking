@@ -8,7 +8,6 @@
  --shadow:0 24px 70px -38px #000;
  color-scheme:dark;
 }
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 body{font-family:var(--body);background:radial-gradient(ellipse at 8% 0%,#6943b52c,transparent 34rem),radial-gradient(ellipse at 100% 20%,#c7479220,transparent 32rem),linear-gradient(145deg,#0b081b,#100b24 55%,#0b1021);background-attachment:fixed;letter-spacing:-.012em}
 .top{padding:12px clamp(14px,3vw,48px);gap:12px;background:#0d0920eF;border-bottom:1px solid #ffffff14;box-shadow:0 12px 35px #05020e55}
 .brand{font-size:1.35rem;letter-spacing:-.055em;color:#fff}
