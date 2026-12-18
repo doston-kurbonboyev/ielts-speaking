@@ -34,7 +34,7 @@
 
   async function home() {
     const a = await Store.all('attempts');
-    const modes = [['free', 'Free speech', 'No exam rules. Surprising questions, quick timers.'], ['practice', 'Part by part', 'Choose a part, topic and difficulty, or one question.'], ['exam', 'Full speaking test', 'Parts 1, 2 and 3 in order, under exam conditions.'], ['random', 'Random practice', 'Mix parts and get questions you have not answered lately.'], ['topics', 'By topic', 'Work through every question on one topic.'], ['weak', 'Weak spots', 'Return to answers you marked difficult or did not finish.'], ['history', 'History and progress', 'Replay recordings and see what to fix.']];
+    const modes = [['free', 'Free speech', 'No exam rules. Surprising questions, quick timers.'], ['practice', 'Part by part', 'Choose a part, topic and difficulty, or one question.'], ['exam', 'Full speaking test', 'Parts 1, 2 and 3 in order, under exam conditions.'], ['random', 'Random practice', 'Mix parts and get questions you have not answered lately.'], ['topics', 'By topic', 'Work through every question on one topic.'], ['reading', 'Reading Room', 'Explore 120 original articles and build your reading notes.'], ['weak', 'Weak spots', 'Return to answers you marked difficult or did not finish.'], ['history', 'History and progress', 'Replay recordings and see what to fix.']];
     app.innerHTML = `<section class="hero"><h1>Find your <em>speaking voice</em></h1>
       <p>${BANK[1].length} Part 1 questions, ${BANK[2].length} cue cards, ${BANK[3].length} Part 3 questions and ${BANK[4].length} free speech prompts.</p>
       <p class="row"><a class="btn sun" href="#/free">Try free speech</a><a class="btn glass" href="#/exam">Take a full test</a></p></section>
@@ -389,7 +389,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, ai: aiExaminer, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, ai: aiExaminer, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
