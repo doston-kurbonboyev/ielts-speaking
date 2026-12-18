@@ -1,0 +1,14 @@
+.ai-tools{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 8%,var(--card)),var(--card) 70%)}
+.ai-tools>div:first-child{margin-bottom:10px}.ai-tools button{white-space:nowrap}.ai-muted,.ai-note{color:var(--soft);font-size:.9rem}
+.ai-report{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}.ai-report-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.ai-kicker{font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--accent)}.ai-report-head h3{margin:3px 0}
+.ai-provisional{font-size:.75rem;color:var(--soft);background:var(--tint);border-radius:99px;padding:5px 10px}
+.ai-summary{font-weight:600}.ai-score-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.ai-score{background:var(--tint);border-radius:12px;padding:12px;min-width:0}.ai-score span{display:block;font-size:.76rem;color:var(--soft)}.ai-score b{display:block;font:800 1.5rem var(--display);margin-top:4px}
+.ai-section{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}.ai-section>summary{display:flex;justify-content:space-between;gap:10px}
+.ai-section>summary span{color:var(--accent);font-weight:800}.ai-section h4{font-size:.88rem;margin:14px 0 4px}.ai-section ul{margin:4px 0;padding-left:20px}
+.ai-section li{margin:4px 0}.ai-correction{border-top:1px solid var(--line);padding:10px 0}.ai-correction:first-of-type{border:0}
+.ai-correction p{margin:4px 0}.ai-improved{white-space:pre-wrap;line-height:1.75;background:var(--tint);border-radius:12px;padding:14px}
+.ai-loading{display:flex;gap:10px;align-items:center;padding:18px 4px;color:var(--soft)}.ai-loading span{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:ai-spin .8s linear infinite}
+.ai-error{color:var(--rec);font-size:.88rem;margin:8px 0}@keyframes ai-spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){.ai-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-tools{padding:12px}.ai-report-head{align-items:flex-start}}
