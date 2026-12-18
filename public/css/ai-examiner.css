@@ -12,3 +12,10 @@
 .ai-loading{display:flex;gap:10px;align-items:center;padding:18px 4px;color:var(--soft)}.ai-loading span{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:ai-spin .8s linear infinite}
 .ai-error{color:var(--rec);font-size:.88rem;margin:8px 0}@keyframes ai-spin{to{transform:rotate(360deg)}}
 @media(max-width:560px){.ai-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-tools{padding:12px}.ai-report-head{align-items:flex-start}}
+
+.ai-practice-report .ai-section{background:color-mix(in srgb,var(--card) 88%,var(--accent) 12%)}
+.ai-coach-tip{margin-top:12px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:10px;background:var(--tint)}
+.ai-coach-tip p{margin:6px 0 0;line-height:1.6}
+.ai-exam-report .ai-score-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ai-exam-report .ai-score:last-child b{font-size:1rem;line-height:1.3}
+@media(max-width:650px){.ai-exam-report .ai-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
