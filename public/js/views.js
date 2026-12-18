@@ -100,11 +100,33 @@
   }
 
   function exam() {
-    app.innerHTML = `<h1>Full speaking test</h1><div class="card">
-      <p>About 11 to 14 minutes, in the order of the real test.</p>
-      <ul><li><b>Part 1:</b> 12 questions on three familiar topics, ${Session.EXAM.p1} seconds each.</li><li><b>Part 2:</b> one cue card, 1 minute to prepare and 2 minutes to speak.</li><li><b>Part 3:</b> 5 discussion questions linked to your cue card, ${Session.EXAM.p3} seconds each.</li></ul>
-      <p class="soft">The timer cannot be paused. Find a quiet room and use headphones if you can, so the examiner's voice is not recorded.</p>
-      <button id="go">Prepare the test</button></div>`;
+    app.innerHTML = `
+      <section class="exam-hero">
+        <div class="exam-hero-copy">
+          <span class="exam-eyebrow"><i></i> IELTS SIMULATION · REAL TEST FLOW</span>
+          <h1>Your speaking<br><em>moment starts here.</em></h1>
+          <p>Three parts. One complete performance. Step into a realistic IELTS Speaking simulation and see how you perform under exam conditions.</p>
+          <button id="go" class="exam-start"> <span>Start full mock test</span> <b>→</b></button>
+          <div class="exam-trust"><span>◷ 11–14 minutes</span><span>● 3 test parts</span><span>◉ Auto recording</span></div>
+        </div>
+        <div class="exam-visual" aria-hidden="true">
+          <div class="exam-orbit orbit-one"></div><div class="exam-orbit orbit-two"></div>
+          <div class="exam-sticker mic-sticker">🎙️<small>YOUR VOICE</small></div>
+          <div class="exam-sticker timer-sticker">⏱️<small>REAL TIMING</small></div>
+          <div class="exam-sticker star-sticker">✦</div>
+          <div class="exam-mic">🎤</div>
+          <div class="exam-visual-label"><b>THE IELTS</b><span>SPEAKING TEST</span></div>
+        </div>
+      </section>
+      <section class="exam-journey">
+        <div class="exam-section-heading"><div><span class="exam-eyebrow">THE TEST STRUCTURE</span><h2>Three parts. One complete test.</h2></div><span class="exam-duration">11–14 MIN</span></div>
+        <div class="exam-parts">
+          <article class="exam-part-card"><span class="exam-part-number">01</span><div class="exam-part-icon">💬</div><h3>Introduction & interview</h3><p>12 questions across familiar topics. Keep your answers natural and direct.</p><span class="exam-part-time">4–5 min · 20 sec each</span></article>
+          <article class="exam-part-card featured"><span class="exam-part-number">02</span><div class="exam-part-icon">🎯</div><h3>Individual long turn</h3><p>Prepare your ideas, then speak continuously on one cue card.</p><span class="exam-part-time">1 min prep · 2 min speaking</span></article>
+          <article class="exam-part-card"><span class="exam-part-number">03</span><div class="exam-part-icon">🧠</div><h3>Two-way discussion</h3><p>Explore broader questions, explain opinions and develop arguments.</p><span class="exam-part-time">4–5 min · 35 sec each</span></article>
+        </div>
+      </section>
+      <div class="exam-rules"><div class="exam-rules-icon">⚡</div><div><b>Before you begin</b><p>The timer cannot be paused or restarted. Find a quiet place, check your microphone and use headphones if possible. Your answers are recorded automatically.</p></div></div>`;
     $('go').onclick = async () => Session.start(await buildExam(), { mode: 'exam', title: 'Full speaking test' });
   }
 
