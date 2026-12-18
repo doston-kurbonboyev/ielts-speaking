@@ -80,10 +80,16 @@
     const topicRows = group(a => a.topic || 'Other').sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([t, l]) => row(t, l));
     const learnedBy = [...new Set(VOCAB.map(v => v.topic))].map(t => { const l = VOCAB.filter(v => v.topic === t); return { t, n: l.filter(v => p.learned.includes(key(v))).length, of: l.length }; });
     const weak = all.filter(a => a.flagged || a.incomplete).length;
-    const who = (window.Cloud && Cloud.user) || null;
+    const displayName = String(p.displayName || '').trim();
     const tile = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
-    app().innerHTML = `<h1>My profile${who ? ': ' + esc(who) : ''}</h1>
-      <section class="card avatar-studio"><div class="avatar-current">${esc(p.avatar)}</div><div><span class="eyebrow">YOUR LEARNING IDENTITY</span><h2>Choose your avatar</h2><p class="soft">Pick a character that represents your learning journey. Your choice is saved on this device.</p><div class="avatar-grid">${['🦊','🐺','🦁','🐯','🐼','🐸','🐵','🐨','🐻','🐧','🦉','🦅','🐉','🦄','🐙','🦈','🦋','🐢','🦖','🤖'].map((a,i)=>`<button type="button" class="avatar-pick ${p.avatar===a?'selected':''}" data-avatar="${a}" aria-label="Avatar ${i+1}" aria-pressed="${p.avatar===a}">${a}</button>`).join('')}</div></div></section>
+    const avatarOptions = ['🦊','🐺','🦁','🐯','🐼','🐸','🐵','🐨','🐻','🐧','🦉','🦅','🐉','🦄','🐙','🦈','🦋','🐢','🦖','🤖'];
+    app().innerHTML = `<h1>My profile</h1>
+      <section class="card profile-identity">
+        <div class="profile-heading"><div class="avatar-current">${esc(p.avatar)}</div><div><span class="eyebrow">YOUR LEARNING IDENTITY</span><h2>${displayName ? esc(displayName) : 'Your profile'}</h2><p class="soft">Set the name shown on your learning profile.</p></div></div>
+        <label class="profile-name-label">Profile name<input id="profile-name" type="text" maxlength="40" placeholder="Enter your name" value="${esc(displayName)}" autocomplete="name"></label>
+        <div class="avatar-editor"><div class="avatar-editor-head"><div><span class="eyebrow">AVATAR</span><p class="soft">Your selected character stays here.</p></div><button type="button" id="edit-avatar" class="ghost">Edit avatar</button></div>
+        <div class="avatar-grid" id="avatar-grid" hidden>${avatarOptions.map((a,i)=>`<button type="button" class="avatar-pick ${p.avatar===a?'selected':''}" data-avatar="${a}" aria-label="Avatar ${i+1}" aria-pressed="${p.avatar===a}">${a}</button>`).join('')}</div></div>
+      </section>
       ${all.length ? '' : '<div class="card"><p>No answers yet. Do a few questions and your progress will build up here.</p><a class="btn" href="#/free">Start talking</a></div>'}
       <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
       <div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
@@ -100,6 +106,10 @@
       '<p><a class="btn ghost" href="#/reading">Explore articles</a></p>';
     app().appendChild(notesBox);
     const g = document.getElementById('goal'); if (g) g.onchange = async () => { p.goal = Number(g.value); await saveP(p); profilePage(); };
+    const nameInput = document.getElementById('profile-name');
+    if (nameInput) nameInput.onchange = async () => { p.displayName = nameInput.value.trim().slice(0, 40); await saveP(p); profilePage(); };
+    const editAvatar = document.getElementById('edit-avatar'), avatarGrid = document.getElementById('avatar-grid');
+    if (editAvatar && avatarGrid) editAvatar.onclick = () => { avatarGrid.hidden = !avatarGrid.hidden; editAvatar.textContent = avatarGrid.hidden ? 'Edit avatar' : 'Done'; };
     app().querySelectorAll('[data-avatar]').forEach(b => b.onclick = async () => { p.avatar = b.dataset.avatar; await saveP(p); profilePage(); });
   }
 

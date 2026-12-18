@@ -38,5 +38,25 @@
 <script src="js/reading-room.js"></script>
 <script src="js/views.js"></script>
 <script src="js/ai-examiner.js"></script>
+<script>
+/* Remove accidental escaped newline markers left by malformed template output. */
+(function () {
+  const clean = root => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const remove = [];
+    while (walker.nextNode()) {
+      const value = walker.currentNode.nodeValue || '';
+      if (/^\\s*(?:\\\\n\\s*){1,}$/.test(value)) remove.push(walker.currentNode);
+    }
+    remove.forEach(node => node.remove());
+  };
+  clean(document.body);
+  new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (/^\\s*(?:\\\\n\\s*){1,}$/.test(node.nodeValue || '')) node.remove();
+    } else if (node.nodeType === Node.ELEMENT_NODE) clean(node);
+  }))).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
