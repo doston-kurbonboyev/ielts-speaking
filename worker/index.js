@@ -158,8 +158,42 @@ export default {
     ctx.waitUntil(dailyReport(env));
   },
   async fetch(req, env, ctx) {
-    const path = new URL(req.url).pathname;
+    const url = new URL(req.url);
+    const path = url.pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
-    try { return await api(req, env, path, ctx); } catch (e) { console.error(e); return fail(500, 'Server error.'); }
+
+    const origin = req.headers.get('Origin') || '';
+    const allowedOrigins = new Set([
+      url.origin,
+      'https://ielts-speaking.kurbonboyevdoston01.workers.dev',
+      'capacitor://localhost',
+      'https://localhost',
+      'http://localhost'
+    ]);
+    const allowed = allowedOrigins.has(origin);
+
+    if (req.method === 'OPTIONS') {
+      if (!allowed) return new Response(null, { status: 403 });
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': origin,
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+          'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+          'Access-Control-Max-Age': '86400',
+          'Vary': 'Origin'
+        }
+      });
+    }
+
+    let response;
+    try { response = await api(req, env, path, ctx); }
+    catch (e) { console.error(e); response = fail(500, 'Server error.'); }
+
+    if (!allowed || !origin) return response;
+    const headers = new Headers(response.headers);
+    headers.set('Access-Control-Allow-Origin', origin);
+    headers.set('Vary', 'Origin');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   }
 };
