@@ -4,7 +4,7 @@
   const app = () => document.getElementById('app');
   const getP = async () => {
     const p = (await Store.get('learning', 'profile')) || { id: 'profile' };
-    p.learned = p.learned || []; p.saved = p.saved || []; p.goal = p.goal || 5;
+    p.learned = p.learned || []; p.saved = p.saved || []; p.goal = p.goal || 5; p.notes = p.notes || []; p.reading = p.reading || []; p.highlights = p.highlights || {};
     return p;
   };
   const saveP = p => Store.put('learning', { ...p, id: 'profile', updated: Date.now() });
@@ -93,6 +93,12 @@
       ${table('By topic (most practised)', topicRows)}
       <div class="card"><h3>Vocabulary learned</h3>${learnedBy.map(x => `<div class="skill"><span>${esc(x.t)}</span><div class="meter"><i style="width:${x.n / x.of * 100}%"></i></div><b>${x.n}/${x.of}</b></div>`).join('')}<a href="#/vocabulary">Open vocabulary</a></div>
       <div class="card"><h3>To revisit</h3><p>${weak} answers are flagged or were cut short. <a href="#/weak">Practise them again</a>.</p></div>`;
+    const notesBox = document.createElement('section');
+    notesBox.className = 'card rr-profile-notes';
+    notesBox.innerHTML = '<h3>Reading Room notes</h3><p class="soft">' + p.notes.length + ' saved notes · ' + p.reading.length + ' articles opened</p>' +
+      (p.notes.length ? p.notes.map(n => '<article><b>' + esc(n.title) + '</b><p>' + esc(n.text) + '</p><a href="#/reading/' + esc(n.articleId) + '">Open article →</a></article>').join('') : '<p class="soft">Your saved article notes will appear here.</p>') +
+      '<p><a class="btn ghost" href="#/reading">Explore articles</a></p>';
+    app().appendChild(notesBox);
     const g = document.getElementById('goal'); if (g) g.onchange = async () => { p.goal = Number(g.value); await saveP(p); profilePage(); };
     app().querySelectorAll('[data-avatar]').forEach(b => b.onclick = async () => { p.avatar = b.dataset.avatar; await saveP(p); profilePage(); });
   }
