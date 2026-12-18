@@ -120,7 +120,7 @@ async function assess(req, env, user) {
   const part = Number(input?.part), transcript = String(input?.transcript || '').trim();
   const question = String(input?.question || '').trim();
   const duration = Number(input?.duration || 0);
-  if (![1, 2, 3].includes(part)) return fail(400, 'Choose IELTS Speaking Part 1, 2 or 3.');
+  if (![1, 2, 3, 4].includes(part)) return fail(400, 'Choose IELTS Speaking Part 1, 2, 3 or Free Speech.');
   if (!question || question.length > 1200) return fail(400, 'A valid speaking question is required.');
   if (transcript.length < 15) return fail(400, 'The transcript is too short. Add or correct your answer before analysis.');
   if (transcript.length > 12000) return fail(413, 'Answer is too long to analyze in one request.');
@@ -129,7 +129,7 @@ async function assess(req, env, user) {
   const current = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(user, day).first();
   if ((current?.n || 0) >= DAILY_ASSESSMENTS) return fail(429, 'You have reached the daily AI assessment limit. Try again tomorrow.');
   const userPrompt = [
-    `IELTS Speaking Part: ${part}`,
+    `Practice type: ${part === 4 ? 'Free Speech (general English speaking practice; do not assign IELTS band scores)' : 'IELTS Speaking Part ' + part}`,
     `Question: ${question}`,
     `Recorded speaking duration in seconds: ${Number.isFinite(duration) ? Math.max(0, Math.min(duration, 600)) : 0}`,
     'Transcript (automatic transcription may contain errors):',
@@ -151,6 +151,7 @@ async function assess(req, env, user) {
     parsed.assessment_type = 'transcript_only';
     parsed.overall_band = null;
     if (parsed.criteria.pr) parsed.criteria.pr.band = null;
+    if (part === 4) { for (const key of ['fc', 'lr', 'gr']) if (parsed.criteria[key]) parsed.criteria[key].band = null; parsed.overall_note = 'General speaking practice feedback only; this is not an IELTS test score.'; }
     await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user, day).run();
     return json({ assessment: parsed, model: ASSESSMENT_MODEL });
   } catch (e) {
