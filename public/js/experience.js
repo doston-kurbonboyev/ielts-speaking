@@ -17,7 +17,7 @@
  let n=1;
  for(const [name,meta] of Object.entries(additions)){
   if(window.MOODS && !MOODS[name]) MOODS[name]=meta;
-  const exists=BANK[4].some(q=>q.topic===name);
-  if(!exists) prompts[name].forEach(text=>BANK[4].push({id:'fx-'+(n++),part:4,topic:name,level:'Advanced',time:meta.time,text}));
+  const exists=BANK['4'].some(q=>q.topic===name);
+  if(!exists) prompts[name].forEach(text=>BANK['4'].push({id:'fx-'+(n++),part:4,topic:name,level:'Advanced',time:meta.time,text}));
  }
 })();
