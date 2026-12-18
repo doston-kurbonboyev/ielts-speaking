@@ -89,7 +89,7 @@
         <label class="profile-name-label">Profile name<input id="profile-name" type="text" maxlength="40" placeholder="Enter your name" value="${esc(displayName)}" autocomplete="name"></label>
         <div class="avatar-editor"><div class="avatar-editor-head"><div><span class="eyebrow">AVATAR</span><p class="soft">Your selected character stays here.</p></div><button type="button" id="edit-avatar" class="ghost">Edit avatar</button></div>
         <div class="avatar-grid" id="avatar-grid" hidden>${avatarOptions.map((a,i)=>`<button type="button" class="avatar-pick ${p.avatar===a?'selected':''}" data-avatar="${a}" aria-label="Avatar ${i+1}" aria-pressed="${p.avatar===a}">${a}</button>`).join('')}</div></div>
-      </section>`;
+      </section>
       ${all.length ? '' : '<div class="card"><p>No answers yet. Do a few questions and your progress will build up here.</p><a class="btn" href="#/free">Start talking</a></div>'}
       <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
       <div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
