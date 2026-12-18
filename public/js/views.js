@@ -243,6 +243,19 @@
       <text x="34" y="147">${new Date(pts[0].at).toLocaleDateString()}</text><text x="384" y="147" text-anchor="end">${new Date(pts[pts.length - 1].at).toLocaleDateString()}</text></svg></div>`;
   }
 
+  async function aiExaminer() {
+    const attempts = (await Store.all('attempts')).sort((a, b) => b.at - a.at);
+    const assessed = attempts.filter(a => a.aiAssessment).length;
+    app.innerHTML = `<section class="hero"><h1>AI Speaking Examiner</h1>
+      <p>Get structured feedback on your saved answers: fluency, vocabulary, grammar, corrections, a stronger version, and a personal practice plan.</p>
+      <p class="soft">For IELTS Parts 1–3, bands are provisional estimates. For Free Speech, the AI gives practice feedback without an IELTS band. Pronunciation requires audio analysis and is not scored yet.</p>
+      <div class="row"><div><b>${attempts.length}</b><br><span class="soft">saved answers</span></div><div><b>${assessed}</b><br><span class="soft">AI reviews</span></div><div><b>${attempts.length - assessed}</b><br><span class="soft">ready to review</span></div></div></section>
+      ${Cloud.user ? '' : '<div class="card alert">Sign in first to request AI feedback and save your reports to your account. <a href="#/account">Sign in</a>.</div>'}
+      <h2>Your speaking answers</h2><div id="ai-cards"></div>
+      ${attempts.length ? '' : '<div class="card">No saved answers yet. <a href="#/practice">Start speaking practice</a>, then return here for feedback.</div>'}`;
+    for (const a of attempts) await attemptCard($('ai-cards'), a.id);
+  }
+
   async function history() {
     const attempts = await Store.all('attempts');
     const sessions = (await Store.all('sessions')).sort((a, b) => b.at - a.at)
@@ -338,7 +351,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, ai: aiExaminer, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
