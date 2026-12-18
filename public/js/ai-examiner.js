@@ -43,7 +43,7 @@
 
   async function addControls(host, id) {
     const attempt = await Store.get('attempts', id);
-    if (!attempt || !host) return;
+    if (!attempt || !host || attempt.mode === 'exam') return;
     const card = host;
     if (!card || card.querySelector('.ai-launch')) return;
     const tools = document.createElement('div');
@@ -90,5 +90,5 @@
     };
   }
 
-  window.AIExaminer = { attach: addControls };
+  window.AIExaminer = { attach: addControls, render };
 })();
