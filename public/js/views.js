@@ -223,13 +223,29 @@
     const secs = timed.reduce((s, a) => s + a.duration, 0);
     app.innerHTML = `<h1>Session summary</h1><p class="soft">${esc(session?.title || '')}</p>
       <div class="card stats"><div><b>${list.length}</b>answers</div><div><b>${Math.round(list.reduce((s, a) => s + a.duration, 0))} s</b>speaking</div><div><b>${words}</b>words</div><div><b>${secs >= 3 ? Math.round(words / secs * 60) : '–'}</b>words per minute</div></div>
-      <p>Listen to each answer, correct the transcript, then tick what went wrong.</p><p><button id="dl" class="ghost">Download the full script</button></p><div id="cards"></div>`;
+      <p>Listen to each answer and correct transcript errors. ${session?.mode === 'exam' ? 'When all three parts are ready, generate your complete mock-exam assessment below.' : 'Use AI coaching on individual answers to improve your speaking.'}</p><p class="row"><button id="dl" class="ghost">Download the full script</button>${session?.mode === 'exam' ? '<button id="exam-ai">Assess my complete exam</button>' : ''}</p><div id="exam-report"></div><div id="cards"></div>`;
     $('dl').onclick = async () => {
       const now = (await Store.all('attempts')).filter(a => a.sessionId === sid).sort((a, b) => a.at - b.at);
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([now.map((a, i) => `${i + 1}. ${a.question}\n${a.transcript || '(no script)'}\n`).join('\n')], { type: 'text/plain' }));
       link.download = 'speaking-script.txt'; link.click();
     };
+    if (session?.mode === 'exam') {
+      const b = $('exam-ai'), report = $('exam-report');
+      if (session.aiExamAssessment) { report.innerHTML = window.AIExaminer.render(session.aiExamAssessment); b.textContent = 'Reassess complete exam'; }
+      b.onclick = async () => {
+        const current = (await Store.all('attempts')).filter(a => a.sessionId === sid).sort((a,b) => a.at-b.at);
+        const answers = current.filter(a => [1,2,3].includes(Number(a.part)) && String(a.transcript||'').trim().length >= 8).map(a => ({part:a.part,question:a.question,transcript:a.transcript,duration:a.duration}));
+        if (![1,2,3].every(p => answers.some(a => Number(a.part)===p))) { report.textContent = 'Please make sure transcripts from Parts 1, 2 and 3 are available and corrected first.'; return; }
+        b.disabled=true; b.textContent='Assessing complete exam…'; report.textContent='Reviewing your performance across all three parts…';
+        try {
+          const res=await Cloud.api('assess-exam',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({answers})});
+          const data=await res.json(); if(!res.ok||!data.assessment)throw new Error(data.error||'Assessment failed.');
+          session.aiExamAssessment=data.assessment; await Store.put('sessions',session); report.innerHTML=window.AIExaminer.render(data.assessment); b.textContent='Reassess complete exam';
+        } catch(e) { report.textContent=e.message||'Could not assess this exam.'; b.textContent='Try exam assessment again'; }
+        finally { b.disabled=false; }
+      };
+    }
     for (const a of list) await attemptCard($('cards'), a.id);
   }
 
