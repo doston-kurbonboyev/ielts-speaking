@@ -144,9 +144,32 @@ async function assess(req, env, user) {
       max_tokens: 2600,
       temperature: 0.2
     });
-    const raw = String(result?.response || result?.output_text || '').trim();
+    // Workers AI models may return Chat Completions or Responses API payloads.
+    // GPT-OSS can return its generated text inside output[].content[] rather than response.
+    const textParts = [];
+    if (typeof result?.response === 'string') textParts.push(result.response);
+    if (typeof result?.output_text === 'string') textParts.push(result.output_text);
+    if (typeof result?.choices?.[0]?.message?.content === 'string') textParts.push(result.choices[0].message.content);
+    if (Array.isArray(result?.output)) {
+      for (const item of result.output) {
+        if (typeof item?.text === 'string') textParts.push(item.text);
+        if (Array.isArray(item?.content)) {
+          for (const part of item.content) {
+            if (typeof part?.text === 'string') textParts.push(part.text);
+          }
+        }
+      }
+    }
+    const raw = textParts.find(value => value.trim())?.trim() || '';
+    if (!raw) {
+      console.error('AI assessment returned an unrecognized payload shape', Object.keys(result || {}));
+      throw new Error('The AI model returned no readable assessment text.');
+    }
     const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, '').replace(/\s*\`\`\`$/, '');
-    const parsed = JSON.parse(cleaned);
+    const jsonStart = cleaned.indexOf('{');
+    const jsonEnd = cleaned.lastIndexOf('}');
+    if (jsonStart < 0 || jsonEnd <= jsonStart) throw new Error('The AI model did not return a valid JSON assessment.');
+    const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
     if (!parsed.criteria || !parsed.improved_answer || !parsed.action_plan) throw new Error('Incomplete assessment response');
     parsed.assessment_type = 'transcript_only';
     parsed.overall_band = null;
