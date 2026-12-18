@@ -3,7 +3,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  const EXAM = { p1: 20, prep: 60, p2: 120, p3: 35 };
+  const EXAM = Object.freeze({ p1: 30, prep: 60, p2: 120, p3: 60 });
   const PART_NAMES = { 1: 'Part 1: Introduction and interview', 2: 'Part 2: Individual long turn', 3: 'Part 3: Discussion', 4: 'Free speech' };
   const cueHTML = q => q.part === 2
     ? `<div class="cue"><p class="question">${esc(q.text)}.</p><p>You should say:</p><ul>${q.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><p>${esc(q.closing)}.</p></div>`
@@ -18,7 +18,7 @@
   function start(questions, { mode, title }) {
     if (!questions.length) return;
     const s = Store.settings(), strict = mode === 'exam';
-    run = { id: uid(), mode, title, strict, questions, i: 0, s, t: strict ? EXAM : s, token: 0, phase: 'ready' };
+    run = { id: uid(), mode, title, strict, questions, i: 0, s, t: mode === 'free' ? s : EXAM, token: 0, phase: 'ready' };
     location.hash = '#/session';
     ready();
   }
