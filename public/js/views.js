@@ -212,6 +212,7 @@
       await Store.del('audio', a.id); a.hasAudio = false; await save();
       URL.revokeObjectURL(url); card.querySelector('.au').innerHTML = '<p class="soft">Recording deleted.</p>';
     };
+    if (window.AIExaminer?.attach) await window.AIExaminer.attach(card, a.id);
   }
 
   async function summary(sid) {
