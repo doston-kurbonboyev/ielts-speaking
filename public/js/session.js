@@ -11,7 +11,7 @@
 
   let run = null;
   const phone = () => /Android|iPhone|iPad/i.test(navigator.userAgent);
-  const scriptFrom = s => !s.transcribe ? 'off' : location.protocol.startsWith('http') && s.record ? 'server' : Mic.canTranscribe && !phone() ? 'browser' : 'none';
+  const scriptFrom = s => !s.transcribe ? 'off' : s.record && (window.ISM_API_BASE || location.protocol.startsWith('http')) ? 'server' : Mic.canTranscribe && !phone() ? 'browser' : 'none';
   const scriptNote = s => ({ server: 'Your script appears a few seconds after each answer.', browser: 'Your script is written while you speak.', none: 'Sign in to get an automatic script on this device.', off: 'Automatic script is turned off in Settings.' })[scriptFrom(s)];
 
   function start(questions, { mode, title }) {
