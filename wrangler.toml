@@ -16,3 +16,13 @@ database_id = "b9746fad-a01d-45d8-a434-39875fa2a888"
 
 [ai]
 binding = "AI"
+
+# Isolated resources for Cloudflare branch previews.
+# The preview database is separate from the production student database.
+[previews]
+[[previews.d1_databases]]
+binding = "DB"
+database_id = "55b3276b-6cd3-40e1-a98c-71f41350f7b5"
+
+[previews.ai]
+binding = "AI"

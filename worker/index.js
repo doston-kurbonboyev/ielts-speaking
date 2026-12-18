@@ -1,15 +1,18 @@
-/* Backend: accounts, saved progress, recordings and speech-to-text. Cloudflare Workers + D1 + Workers AI. */
-const MAX_AUDIO = 1_900_000;          // D1 row limit is 2 MB
-const USER_AUDIO_CAP = 25_000_000;    // oldest recordings are removed beyond this
-const DAILY_SCRIPTS = 200;            // per user, protects the free allowance
-const GUEST_SCRIPTS = 60;             // per network address for visitors without an account
+/* Backend: accounts, saved progress, recordings, transcription and AI speaking assessment. */
+const MAX_AUDIO = 1_900_000;
+const USER_AUDIO_CAP = 25_000_000;
+const DAILY_SCRIPTS = 200;
+const GUEST_SCRIPTS = 60;
+const DAILY_ASSESSMENTS = 15;
+const ASSESSMENT_MODEL = '@cf/openai/gpt-oss-20b';
 const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT UNIQUE, salt TEXT, hash TEXT, fails INTEGER DEFAULT 0, locked INTEGER DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS tokens (hash TEXT PRIMARY KEY, user INTEGER, expires INTEGER)',
   'CREATE TABLE IF NOT EXISTS items (user INTEGER, store TEXT, id TEXT, data TEXT, PRIMARY KEY (user, store, id))',
   'CREATE TABLE IF NOT EXISTS audio (user INTEGER, id TEXT, mime TEXT, size INTEGER, at INTEGER, data BLOB, PRIMARY KEY (user, id))',
   'CREATE TABLE IF NOT EXISTS joined (user INTEGER PRIMARY KEY, at INTEGER)',
-  'CREATE TABLE IF NOT EXISTS usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))'
+  'CREATE TABLE IF NOT EXISTS usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))',
+  'CREATE TABLE IF NOT EXISTS ai_usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))'
 ];
 let ready = false;
 
@@ -26,8 +29,6 @@ async function newToken(db, user, name) {
   return json({ token, name });
 }
 
-// The browser sends a slow PBKDF2 key, never the password itself; it is hashed again with a random salt here.
-// Email through Resend. Does nothing until the two secrets are set in Cloudflare.
 async function sendMail(env, subject, text) {
   if (!env.RESEND_API_KEY || !env.REPORT_EMAIL) return;
   const res = await fetch('https://api.resend.com/emails', {
@@ -38,7 +39,6 @@ async function sendMail(env, subject, text) {
   if (!res.ok) console.error('Email failed', res.status, await res.text());
 }
 
-// Daily summary: new accounts and each student's practice in the last 24 hours.
 async function dailyReport(env) {
   const db = env.DB, since = Date.now() - 864e5;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
@@ -48,13 +48,13 @@ async function dailyReport(env) {
       SUM(json_extract(i.data, '$.flagged')) AS difficult
     FROM items i JOIN users u ON u.id = i.user
     WHERE i.store = 'attempts' AND json_extract(i.data, '$.at') > ? GROUP BY u.id ORDER BY answers DESC`).bind(since).all()).results;
-  const text = [
+  const report = [
     `Accounts in total: ${total.n}`, '',
     `New in the last 24 hours: ${fresh.length}`, ...fresh.map(u => '  ' + u.name), '',
     `Practised in the last 24 hours: ${active.length}`,
     ...active.map(a => `  ${a.name}: ${a.answers} answers, ${a.minutes} minutes spoken, ${a.difficult || 0} marked difficult`)
   ].join('\n');
-  await sendMail(env, `IELTS daily report: ${active.length} practised, ${fresh.length} new`, text);
+  await sendMail(env, `IELTS daily report: ${active.length} practised, ${fresh.length} new`, report);
 }
 
 async function account(req, env, path, ctx) {
@@ -90,11 +90,125 @@ async function transcribe(req, env, who, limit) {
     const result = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: base64(data), language: 'en', vad_filter: true });
     return json({ text: String(result.text || '').trim() });
   } catch (e) {
-    console.error(e);
+    console.error('Transcription failed', e);
     return fail(503, 'The script service is unavailable right now.');
   }
 }
 
+const ASSESSMENT_SYSTEM = `You are a rigorous IELTS Speaking assessment tutor. Assess only the supplied answer and question. Use the IELTS Speaking public band-descriptor concepts, but do not claim to be an official examiner or provide an official result. Be specific, fair and educational. Never invent mistakes, quotes, hesitations or audio observations. The input is a speech-to-text transcript, not audio: pronunciation cannot be scored, and pauses, intonation, stress, accent or individual sounds cannot be heard. Set pronunciation.band to null and explain that audio-level pronunciation assessment is unavailable. Do not calculate an overall IELTS Speaking band because one criterion is unavailable. Estimate provisional bands only for Fluency and Coherence, Lexical Resource, and Grammatical Range and Accuracy from transcript evidence; use half bands where justified. Distinguish transcript limitations from genuine student errors. For Part 1 assess concise, relevant, naturally developed answers; for Part 2 assess sustained organization and development; for Part 3 assess abstract reasoning, support, comparisons and examples. Correct only real errors. Preserve the student's meaning in the improved answer. Return ONLY valid JSON matching this schema:
+{
+ "assessment_type":"transcript_only",
+ "overall_band":null,
+ "overall_note":"string",
+ "criteria":{
+  "fc":{"name":"Fluency and Coherence","band":number,"strengths":["..."],"improvements":["..."],"evidence":["short exact transcript quotes"],"actions":["..."]},
+  "lr":{"name":"Lexical Resource","band":number,"strengths":["..."],"improvements":["..."],"evidence":["short exact transcript quotes"],"actions":["..."]},
+  "gr":{"name":"Grammatical Range and Accuracy","band":number,"strengths":["..."],"improvements":["..."],"evidence":["short exact transcript quotes"],"actions":["..."]},
+  "pr":{"name":"Pronunciation","band":null,"strengths":[],"improvements":["Explain why transcript alone cannot assess pronunciation."],"evidence":[],"actions":["Record and review the audio; listen for word stress, sentence stress, sounds and intelligibility."]}
+ },
+ "mistakes":[{"original":"exact phrase or sentence","correction":"corrected version","explanation":"brief explanation"}],
+ "vocabulary":[{"original":"word or phrase from answer","alternative":"natural alternative","meaning":"short meaning","example":"example sentence","collocation":"useful collocation"}],
+ "improved_answer":"A natural improved version preserving the student's original ideas.",
+ "action_plan":{"top_3_weaknesses":["..."],"exercises":["..."],"vocabulary":["..."],"grammar_focus":"...","next_speaking_task":"..."},
+ "examiner_summary":"Short, honest summary."
+}
+Keep feedback proportionate to answer length. Use empty arrays when there are no clear examples. Do not fabricate evidence. Bands must be justified by the transcript and remain provisional.`;
+
+async function assess(req, env, user) {
+  let input;
+  try { input = await req.json(); } catch { return fail(400, 'Invalid assessment request.'); }
+  const part = Number(input?.part), transcript = String(input?.transcript || '').trim();
+  const question = String(input?.question || '').trim();
+  const duration = Number(input?.duration || 0);
+  if (![1, 2, 3, 4].includes(part)) return fail(400, 'Choose IELTS Speaking Part 1, 2, 3 or Free Speech.');
+  if (!question || question.length > 1200) return fail(400, 'A valid speaking question is required.');
+  if (transcript.length < 15) return fail(400, 'The transcript is too short. Add or correct your answer before analysis.');
+  if (transcript.length > 12000) return fail(413, 'Answer is too long to analyze in one request.');
+  if (!env.AI) return fail(503, 'AI assessment is not configured on this Worker.');
+  const day = new Date().toISOString().slice(0, 10);
+  const current = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(user, day).first();
+  if ((current?.n || 0) >= DAILY_ASSESSMENTS) return fail(429, 'You have reached the daily AI assessment limit. Try again tomorrow.');
+  const userPrompt = [
+    `Practice type: ${part === 4 ? 'Free Speech (general English speaking practice; do not assign IELTS band scores)' : 'IELTS Speaking Part ' + part}`,
+    `Question: ${question}`,
+    `Recorded speaking duration in seconds: ${Number.isFinite(duration) ? Math.max(0, Math.min(duration, 600)) : 0}`,
+    'Transcript (automatic transcription may contain errors):',
+    transcript
+  ].join('\n\n');
+  try {
+    const result = await env.AI.run(ASSESSMENT_MODEL, {
+      messages: [
+        { role: 'system', content: ASSESSMENT_SYSTEM },
+        { role: 'user', content: userPrompt }
+      ],
+      max_tokens: 2600,
+      temperature: 0.2
+    });
+    // Workers AI models may return Chat Completions or Responses API payloads.
+    // GPT-OSS can return its generated text inside output[].content[] rather than response.
+    const textParts = [];
+    if (typeof result?.response === 'string') textParts.push(result.response);
+    if (typeof result?.output_text === 'string') textParts.push(result.output_text);
+    if (typeof result?.choices?.[0]?.message?.content === 'string') textParts.push(result.choices[0].message.content);
+    if (Array.isArray(result?.output)) {
+      for (const item of result.output) {
+        if (typeof item?.text === 'string') textParts.push(item.text);
+        if (Array.isArray(item?.content)) {
+          for (const part of item.content) {
+            if (typeof part?.text === 'string') textParts.push(part.text);
+          }
+        }
+      }
+    }
+    const raw = textParts.find(value => value.trim())?.trim() || '';
+    if (!raw) {
+      console.error('AI assessment returned an unrecognized payload shape', Object.keys(result || {}));
+      throw new Error('The AI model returned no readable assessment text.');
+    }
+    const cleaned = raw.replace(/^\`\`\`(?:json)?\s*/i, '').replace(/\s*\`\`\`$/, '');
+    const jsonStart = cleaned.indexOf('{');
+    const jsonEnd = cleaned.lastIndexOf('}');
+    if (jsonStart < 0 || jsonEnd <= jsonStart) throw new Error('The AI model did not return a valid JSON assessment.');
+    const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
+    if (!parsed.criteria || !parsed.improved_answer || !parsed.action_plan) throw new Error('Incomplete assessment response');
+    parsed.assessment_type = 'practice_coaching';
+    parsed.overall_band = null;
+    for (const key of ['fc', 'lr', 'gr', 'pr']) if (parsed.criteria[key]) parsed.criteria[key].band = null;
+    parsed.overall_note = 'Practice coaching only. Band scores are reserved for a completed full mock exam.';
+    await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user, day).run();
+    return json({ assessment: parsed, model: ASSESSMENT_MODEL });
+  } catch (e) {
+    console.error('AI assessment failed', e);
+    return fail(503, 'AI feedback could not be generated. Please try again in a moment.');
+  }
+}
+
+async function assessExam(req, env, user) {
+  let input; try { input = await req.json(); } catch { return fail(400, 'Invalid exam assessment request.'); }
+  const answers = Array.isArray(input?.answers) ? input.answers : [];
+  if (answers.length < 3 || answers.length > 30) return fail(400, 'A complete exam with answers from all three parts is required.');
+  const valid = answers.filter(a => [1,2,3].includes(Number(a.part)) && String(a.transcript || '').trim().length >= 8);
+  if (![1,2,3].every(p => valid.some(a => Number(a.part) === p))) return fail(400, 'Your exam needs transcript answers from Parts 1, 2 and 3 before scoring.');
+  if (valid.reduce((n,a) => n + String(a.transcript || '').length, 0) > 24000) return fail(413, 'Exam transcript is too long to assess.');
+  if (!env.AI) return fail(503, 'AI assessment is not configured on this Worker.');
+  const day = new Date().toISOString().slice(0,10);
+  const current = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(user,day).first();
+  if ((current?.n || 0) >= DAILY_ASSESSMENTS) return fail(429, 'You have reached the daily AI assessment limit.');
+  const examText = valid.map((a,i) => 'PART '+a.part+' | QUESTION '+(i+1)+'\nQuestion: '+String(a.question||'').slice(0,1200)+'\nDuration: '+Math.max(0,Math.min(Number(a.duration)||0,600))+' seconds\nAnswer: '+String(a.transcript||'').trim()).join('\n\n');
+  const system = ASSESSMENT_SYSTEM + '\n\nAssess this COMPLETE IELTS Speaking mock exam across Parts 1, 2 and 3, not isolated answers. Estimate provisional half-bands for FC, LR and GR from the whole performance, citing evidence across parts. Pronunciation MUST remain null because only transcripts are supplied. overall_band MUST remain null because pronunciation cannot be assessed from text. Never invent a four-criterion overall band.';
+  try {
+    const result = await env.AI.run(ASSESSMENT_MODEL,{messages:[{role:'system',content:system},{role:'user',content:'Assess this complete mock exam.\n\n'+examText}],max_tokens:3000,temperature:0.2});
+    const texts=[]; if(typeof result?.response==='string')texts.push(result.response); if(typeof result?.output_text==='string')texts.push(result.output_text); if(typeof result?.choices?.[0]?.message?.content==='string')texts.push(result.choices[0].message.content);
+    if(Array.isArray(result?.output)) for(const item of result.output){if(typeof item?.text==='string')texts.push(item.text);if(Array.isArray(item?.content))for(const p of item.content)if(typeof p?.text==='string')texts.push(p.text);}
+    const raw=texts.find(x=>x.trim())?.trim()||''; const clean=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''); const start=clean.indexOf('{'),end=clean.lastIndexOf('}');
+    if(start<0||end<=start)throw new Error('The model did not return valid JSON.');
+    const assessment=JSON.parse(clean.slice(start,end+1)); if(!assessment.criteria||!assessment.improved_answer||!assessment.action_plan)throw new Error('Incomplete exam report.');
+    assessment.assessment_type='complete_exam_transcript_only'; assessment.overall_band=null; if(assessment.criteria.pr)assessment.criteria.pr.band=null;
+    assessment.overall_note='Provisional assessment across Parts 1–3. Pronunciation and the official four-criterion overall band require audio-based assessment.';
+    await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user,day).run();
+    return json({assessment,model:ASSESSMENT_MODEL});
+  } catch(e) { console.error('AI exam assessment failed',e); return fail(503,'The full exam report could not be generated. Please try again.'); }
+}
 async function api(req, env, path, ctx) {
   const db = env.DB, method = req.method;
   if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
@@ -113,6 +227,8 @@ async function api(req, env, path, ctx) {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();
     return json({});
   }
+  if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
+  if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
   if (path === '/api/sync' && method === 'GET') {
     const { results } = await db.prepare('SELECT store, data FROM items WHERE user = ?').bind(user).all();
     const out = { sessions: [], attempts: [], learning: [] };
@@ -124,7 +240,7 @@ async function api(req, env, path, ctx) {
     if (method === 'PUT') {
       const text = await req.text();
       if (text.length > 100_000) return fail(413, 'Too large.');
-      let data; try { data = JSON.parse(text); } catch (e) { return fail(400, 'Bad data.'); }
+      let data; try { data = JSON.parse(text); } catch { return fail(400, 'Bad data.'); }
       if (!data || data.id !== m[2]) return fail(400, 'Bad data.');
       await db.prepare('INSERT OR REPLACE INTO items VALUES (?, ?, ?, ?)').bind(user, m[1], m[2], text).run();
       return json({});
@@ -154,12 +270,21 @@ async function api(req, env, path, ctx) {
 }
 
 export default {
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(dailyReport(env));
-  },
+  async scheduled(event, env, ctx) { ctx.waitUntil(dailyReport(env)); },
   async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
-    try { return await api(req, env, path, ctx); } catch (e) { console.error(e); return fail(500, 'Server error.'); }
+    try { return await api(req, env, path, ctx); }
+    catch (e) {
+      const incident = crypto.randomUUID();
+      console.error('Unhandled Worker error', incident, e?.stack || e);
+      // Preview deployments expose a short diagnostic to help isolate integration failures.
+      // Production responses remain generic and never disclose internal error details.
+      const host = new URL(req.url).hostname;
+      const isPreview = host !== 'ielts-speaking.kurbonboyevdoston01.workers.dev';
+      return isPreview
+        ? json({ error: 'Server error.', incident, diagnostic: String(e?.message || e).slice(0, 240) }, 500)
+        : json({ error: 'Server error.', incident }, 500);
+    }
   }
 };

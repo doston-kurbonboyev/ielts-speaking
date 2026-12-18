@@ -34,7 +34,7 @@
 
   async function home() {
     const a = await Store.all('attempts');
-    const modes = [['free', 'Free speech', 'No exam rules. Surprising questions, quick timers.'], ['practice', 'Part by part', 'Choose a part, topic and difficulty, or one question.'], ['exam', 'Full speaking test', 'Parts 1, 2 and 3 in order, under exam conditions.'], ['random', 'Random practice', 'Mix parts and get questions you have not answered lately.'], ['topics', 'By topic', 'Work through every question on one topic.'], ['weak', 'Weak spots', 'Return to answers you marked difficult or did not finish.'], ['history', 'History and progress', 'Replay recordings and see what to fix.']];
+    const modes = [['free', 'Free speech', 'No exam rules. Surprising questions, quick timers.'], ['practice', 'Part by part', 'Choose a part, topic and difficulty, or one question.'], ['exam', 'Full speaking test', 'Parts 1, 2 and 3 in order, under exam conditions.'], ['random', 'Random practice', 'Mix parts and get questions you have not answered lately.'], ['topics', 'By topic', 'Work through every question on one topic.'], ['reading', 'Reading Room', 'Explore 120 original articles and build your reading notes.'], ['weak', 'Weak spots', 'Return to answers you marked difficult or did not finish.'], ['history', 'History and progress', 'Replay recordings and see what to fix.']];
     app.innerHTML = `<section class="hero"><h1>Find your <em>speaking voice</em></h1>
       <p>${BANK[1].length} Part 1 questions, ${BANK[2].length} cue cards, ${BANK[3].length} Part 3 questions and ${BANK[4].length} free speech prompts.</p>
       <p class="row"><a class="btn sun" href="#/free">Try free speech</a><a class="btn glass" href="#/exam">Take a full test</a></p></section>
@@ -100,11 +100,33 @@
   }
 
   function exam() {
-    app.innerHTML = `<h1>Full speaking test</h1><div class="card">
-      <p>About 11 to 14 minutes, in the order of the real test.</p>
-      <ul><li><b>Part 1:</b> 12 questions on three familiar topics, ${Session.EXAM.p1} seconds each.</li><li><b>Part 2:</b> one cue card, 1 minute to prepare and 2 minutes to speak.</li><li><b>Part 3:</b> 5 discussion questions linked to your cue card, ${Session.EXAM.p3} seconds each.</li></ul>
-      <p class="soft">The timer cannot be paused. Find a quiet room and use headphones if you can, so the examiner's voice is not recorded.</p>
-      <button id="go">Prepare the test</button></div>`;
+    app.innerHTML = `
+      <section class="exam-hero">
+        <div class="exam-hero-copy">
+          <span class="exam-eyebrow"><i></i> IELTS SIMULATION · REAL TEST FLOW</span>
+          <h1>Your speaking<br><em>moment starts here.</em></h1>
+          <p>Three parts. One complete performance. Step into a realistic IELTS Speaking simulation and see how you perform under exam conditions.</p>
+          <button id="go" class="exam-start"> <span>Start full mock test</span> <b>→</b></button>
+          <div class="exam-trust"><span>◷ 11–14 minutes</span><span>● 3 test parts</span><span>◉ Auto recording</span></div>
+        </div>
+        <div class="exam-visual" aria-hidden="true">
+          <div class="exam-orbit orbit-one"></div><div class="exam-orbit orbit-two"></div>
+          <div class="exam-sticker mic-sticker">🎙️<small>YOUR VOICE</small></div>
+          <div class="exam-sticker timer-sticker">⏱️<small>REAL TIMING</small></div>
+          <div class="exam-sticker star-sticker">✦</div>
+          <div class="exam-mic">🎤</div>
+          <div class="exam-visual-label"><b>THE IELTS</b><span>SPEAKING TEST</span></div>
+        </div>
+      </section>
+      <section class="exam-journey">
+        <div class="exam-section-heading"><div><span class="exam-eyebrow">THE TEST STRUCTURE</span><h2>Three parts. One complete test.</h2></div><span class="exam-duration">11–14 MIN</span></div>
+        <div class="exam-parts">
+          <article class="exam-part-card"><span class="exam-part-number">01</span><div class="exam-part-icon">💬</div><h3>Introduction & interview</h3><p>12 questions across familiar topics. Keep your answers natural and direct.</p><span class="exam-part-time">4–5 min · 20 sec each</span></article>
+          <article class="exam-part-card featured"><span class="exam-part-number">02</span><div class="exam-part-icon">🎯</div><h3>Individual long turn</h3><p>Prepare your ideas, then speak continuously on one cue card.</p><span class="exam-part-time">1 min prep · 2 min speaking</span></article>
+          <article class="exam-part-card"><span class="exam-part-number">03</span><div class="exam-part-icon">🧠</div><h3>Two-way discussion</h3><p>Explore broader questions, explain opinions and develop arguments.</p><span class="exam-part-time">4–5 min · 35 sec each</span></article>
+        </div>
+      </section>
+      <div class="exam-rules"><div class="exam-rules-icon">⚡</div><div><b>Before you begin</b><p>The timer cannot be paused or restarted. Find a quiet place, check your microphone and use headphones if possible. Your answers are recorded automatically.</p></div></div>`;
     $('go').onclick = async () => Session.start(await buildExam(), { mode: 'exam', title: 'Full speaking test' });
   }
 
@@ -212,6 +234,7 @@
       await Store.del('audio', a.id); a.hasAudio = false; await save();
       URL.revokeObjectURL(url); card.querySelector('.au').innerHTML = '<p class="soft">Recording deleted.</p>';
     };
+    if (window.AIExaminer?.attach) await window.AIExaminer.attach(card, a.id);
   }
 
   async function summary(sid) {
@@ -222,13 +245,29 @@
     const secs = timed.reduce((s, a) => s + a.duration, 0);
     app.innerHTML = `<h1>Session summary</h1><p class="soft">${esc(session?.title || '')}</p>
       <div class="card stats"><div><b>${list.length}</b>answers</div><div><b>${Math.round(list.reduce((s, a) => s + a.duration, 0))} s</b>speaking</div><div><b>${words}</b>words</div><div><b>${secs >= 3 ? Math.round(words / secs * 60) : '–'}</b>words per minute</div></div>
-      <p>Listen to each answer, correct the transcript, then tick what went wrong.</p><p><button id="dl" class="ghost">Download the full script</button></p><div id="cards"></div>`;
+      <p>Listen to each answer and correct transcript errors. ${session?.mode === 'exam' ? 'When all three parts are ready, generate your complete mock-exam assessment below.' : 'Use AI coaching on individual answers to improve your speaking.'}</p><p class="row"><button id="dl" class="ghost">Download the full script</button>${session?.mode === 'exam' ? '<button id="exam-ai">Assess my complete exam</button>' : ''}</p><div id="exam-report"></div><div id="cards"></div>`;
     $('dl').onclick = async () => {
       const now = (await Store.all('attempts')).filter(a => a.sessionId === sid).sort((a, b) => a.at - b.at);
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([now.map((a, i) => `${i + 1}. ${a.question}\n${a.transcript || '(no script)'}\n`).join('\n')], { type: 'text/plain' }));
       link.download = 'speaking-script.txt'; link.click();
     };
+    if (session?.mode === 'exam') {
+      const b = $('exam-ai'), report = $('exam-report');
+      if (session.aiExamAssessment) { report.innerHTML = window.AIExaminer.render(session.aiExamAssessment); b.textContent = 'Reassess complete exam'; }
+      b.onclick = async () => {
+        const current = (await Store.all('attempts')).filter(a => a.sessionId === sid).sort((a,b) => a.at-b.at);
+        const answers = current.filter(a => [1,2,3].includes(Number(a.part)) && String(a.transcript||'').trim().length >= 8).map(a => ({part:a.part,question:a.question,transcript:a.transcript,duration:a.duration}));
+        if (![1,2,3].every(p => answers.some(a => Number(a.part)===p))) { report.textContent = 'Please make sure transcripts from Parts 1, 2 and 3 are available and corrected first.'; return; }
+        b.disabled=true; b.textContent='Assessing complete exam…'; report.textContent='Reviewing your performance across all three parts…';
+        try {
+          const res=await Cloud.api('assess-exam',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({answers})});
+          const data=await res.json(); if(!res.ok||!data.assessment)throw new Error(data.error||'Assessment failed.');
+          session.aiExamAssessment=data.assessment; await Store.put('sessions',session); report.innerHTML=window.AIExaminer.render(data.assessment); b.textContent='Reassess complete exam';
+        } catch(e) { report.textContent=e.message||'Could not assess this exam.'; b.textContent='Try exam assessment again'; }
+        finally { b.disabled=false; }
+      };
+    }
     for (const a of list) await attemptCard($('cards'), a.id);
   }
 
@@ -240,6 +279,19 @@
       <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map((p, i) => x(i) + ',' + y(p.v)).join(' ')}"/>
       ${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="3.5" fill="var(--accent)"><title>${new Date(p.at).toLocaleDateString()}: ${p.v}</title></circle>`).join('')}
       <text x="34" y="147">${new Date(pts[0].at).toLocaleDateString()}</text><text x="384" y="147" text-anchor="end">${new Date(pts[pts.length - 1].at).toLocaleDateString()}</text></svg></div>`;
+  }
+
+  async function aiExaminer() {
+    const attempts = (await Store.all('attempts')).sort((a, b) => b.at - a.at);
+    const assessed = attempts.filter(a => a.aiAssessment).length;
+    app.innerHTML = `<section class="hero"><h1>AI Speaking Examiner</h1>
+      <p>Get structured feedback on your saved answers: fluency, vocabulary, grammar, corrections, a stronger version, and a personal practice plan.</p>
+      <p class="soft">For IELTS Parts 1–3, bands are provisional estimates. For Free Speech, the AI gives practice feedback without an IELTS band. Pronunciation requires audio analysis and is not scored yet.</p>
+      <div class="row"><div><b>${attempts.length}</b><br><span class="soft">saved answers</span></div><div><b>${assessed}</b><br><span class="soft">AI reviews</span></div><div><b>${attempts.length - assessed}</b><br><span class="soft">ready to review</span></div></div></section>
+      ${Cloud.user ? '' : '<div class="card alert">Sign in first to request AI feedback and save your reports to your account. <a href="#/account">Sign in</a>.</div>'}
+      <h2>Your speaking answers</h2><div id="ai-cards"></div>
+      ${attempts.length ? '' : '<div class="card">No saved answers yet. <a href="#/practice">Start speaking practice</a>, then return here for feedback.</div>'}`;
+    for (const a of attempts) await attemptCard($('ai-cards'), a.id);
   }
 
   async function history() {
@@ -337,7 +389,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, ai: aiExaminer, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);

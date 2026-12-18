@@ -4,7 +4,7 @@
   const app = () => document.getElementById('app');
   const getP = async () => {
     const p = (await Store.get('learning', 'profile')) || { id: 'profile' };
-    p.learned = p.learned || []; p.saved = p.saved || []; p.goal = p.goal || 5;
+    p.learned = p.learned || []; p.saved = p.saved || []; p.goal = p.goal || 5; p.notes = p.notes || []; p.reading = p.reading || []; p.highlights = p.highlights || {};
     return p;
   };
   const saveP = p => Store.put('learning', { ...p, id: 'profile', updated: Date.now() });
@@ -59,6 +59,7 @@
 
   async function profilePage() {
     const p = await getP();
+    p.avatar = p.avatar || '🦊';
     const all = (await Store.all('attempts')).filter(a => a.duration > 0).sort((a, b) => a.at - b.at);
     const words = a => Analysis.words(a.transcript).length;
     const secs = all.reduce((s, a) => s + a.duration, 0);
@@ -82,6 +83,7 @@
     const who = (window.Cloud && Cloud.user) || null;
     const tile = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
     app().innerHTML = `<h1>My profile${who ? ': ' + esc(who) : ''}</h1>
+      <section class="card avatar-studio"><div class="avatar-current">${esc(p.avatar)}</div><div><span class="eyebrow">YOUR LEARNING IDENTITY</span><h2>Choose your avatar</h2><p class="soft">Pick a character that represents your learning journey. Your choice is saved on this device.</p><div class="avatar-grid">${['🦊','🐺','🦁','🐯','🐼','🐸','🐵','🐨','🐻','🐧','🦉','🦅','🐉','🦄','🐙','🦈','🦋','🐢','🦖','🤖'].map((a,i)=>`<button type="button" class="avatar-pick ${p.avatar===a?'selected':''}" data-avatar="${a}" aria-label="Avatar ${i+1}" aria-pressed="${p.avatar===a}">${a}</button>`).join('')}</div></div></section>
       ${all.length ? '' : '<div class="card"><p>No answers yet. Do a few questions and your progress will build up here.</p><a class="btn" href="#/free">Start talking</a></div>'}
       <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
       <div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
@@ -91,7 +93,14 @@
       ${table('By topic (most practised)', topicRows)}
       <div class="card"><h3>Vocabulary learned</h3>${learnedBy.map(x => `<div class="skill"><span>${esc(x.t)}</span><div class="meter"><i style="width:${x.n / x.of * 100}%"></i></div><b>${x.n}/${x.of}</b></div>`).join('')}<a href="#/vocabulary">Open vocabulary</a></div>
       <div class="card"><h3>To revisit</h3><p>${weak} answers are flagged or were cut short. <a href="#/weak">Practise them again</a>.</p></div>`;
+    const notesBox = document.createElement('section');
+    notesBox.className = 'card rr-profile-notes';
+    notesBox.innerHTML = '<h3>Reading Room notes</h3><p class="soft">' + p.notes.length + ' saved notes · ' + p.reading.length + ' articles opened</p>' +
+      (p.notes.length ? p.notes.map(n => '<article><b>' + esc(n.title) + '</b><p>' + esc(n.text) + '</p><a href="#/reading/' + esc(n.articleId) + '">Open article →</a></article>').join('') : '<p class="soft">Your saved article notes will appear here.</p>') +
+      '<p><a class="btn ghost" href="#/reading">Explore articles</a></p>';
+    app().appendChild(notesBox);
     const g = document.getElementById('goal'); if (g) g.onchange = async () => { p.goal = Number(g.value); await saveP(p); profilePage(); };
+    app().querySelectorAll('[data-avatar]').forEach(b => b.onclick = async () => { p.avatar = b.dataset.avatar; await saveP(p); profilePage(); });
   }
 
   window.Learning = { vocabPage, profilePage };
