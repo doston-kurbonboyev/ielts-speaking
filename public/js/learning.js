@@ -71,10 +71,9 @@
     const today = all.filter(a => day(a.at) === day(Date.now())).length;
     // groups
     const group = (fn) => { const m = {}; all.forEach(a => (m[fn(a)] = m[fn(a)] || []).push(a)); return Object.entries(m); };
-    const row = (name, list) => { const w = list.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean), b = list.map(bandOf).filter(Boolean);
-      return `<tr><th scope="row">${esc(name)}</th><td>${list.length}</td><td>${Math.round(list.reduce((s, a) => s + a.duration, 0) / 60)} min</td><td>${f1(avg(w))}</td><td>${f1(avg(b))}</td></tr>`; };
-    const table = (title, rows) => rows.length ? `<div class="card"><h3>${title}</h3><div class="scroll"><table class="ptable"><thead><tr><th></th><th>Answers</th><th>Spoken</th><th>Words/min</th><th>Self band</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>` : '';
-    const skills = Analysis.CRITERIA.map(c => { const v = all.map(a => Number(a.bands && a.bands[c.key])).filter(n => n >= 1); return { name: c.name, v: avg(v), n: v.length }; });
+    const row = (name, list) => { const w = list.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean);
+      return `<tr><th scope="row">${esc(name)}</th><td>${list.length}</td><td>${Math.round(list.reduce((s, a) => s + a.duration, 0) / 60)} min</td><td>${f1(avg(w))}</td></tr>`; };
+    const table = (title, rows) => rows.length ? `<div class="card"><h3>${title}</h3><div class="scroll"><table class="ptable"><thead><tr><th></th><th>Answers</th><th>Spoken</th><th>Words/min</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>` : '';
     const last14 = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (13 - i)); return { d, n: all.filter(a => day(a.at) === day(d)).length }; });
     const mx = Math.max(1, ...last14.map(x => x.n));
     const topicRows = group(a => a.topic || 'Other').sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([t, l]) => row(t, l));
@@ -91,11 +90,10 @@
         <div class="avatar-grid" id="avatar-grid" hidden>${avatarOptions.map((a,i)=>`<button type="button" class="avatar-pick ${p.avatar===a?'selected':''}" data-avatar="${a}" aria-label="Avatar ${i+1}" aria-pressed="${p.avatar===a}">${a}</button>`).join('')}</div></div>
       </section>
       ${all.length ? '' : '<div class="card"><p>No answers yet. Do a few questions and your progress will build up here.</p><a class="btn" href="#/free">Start talking</a></div>'}
-      <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
+      <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}</div>
       <div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
       <div class="card"><h3>Last 14 days</h3><div class="bars" role="img" aria-label="Answers per day for the last 14 days">${last14.map(x => `<span title="${x.d.toDateString()}: ${x.n}"><i style="height:${Math.max(3, x.n / mx * 100)}%"></i></span>`).join('')}</div></div>
       ${table('By part', group(a => a.part).sort((a, b) => a[0] - b[0]).map(([k, l]) => row(PART_NAMES[k] || 'Part ' + k, l)))}
-      <div class="card"><h3>Skills (from your self-evaluation)</h3>${skills.map(s => `<div class="skill"><span>${s.name}</span><div class="meter"><i style="width:${(s.v || 0) / 9 * 100}%"></i></div><b>${f1(s.v)}</b></div>`).join('')}<p class="soft">Rate yourself after an answer in the review step to fill these in.</p></div>
       ${table('By topic (most practised)', topicRows)}
       <div class="card"><h3>Vocabulary learned</h3>${learnedBy.map(x => `<div class="skill"><span>${esc(x.t)}</span><div class="meter"><i style="width:${x.n / x.of * 100}%"></i></div><b>${x.n}/${x.of}</b></div>`).join('')}<a href="#/vocabulary">Open vocabulary</a></div>
       <div class="card"><h3>To revisit</h3><p>${weak} answers are flagged or were cut short. <a href="#/weak">Practise them again</a>.</p></div>`;
