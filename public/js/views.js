@@ -309,29 +309,6 @@
       <h2>Sessions</h2>${sessions.length ? `<ul class="list card">${sessions.map(s => `<li><span>${esc(s.title)}<br><span class="soft">${new Date(s.at).toLocaleString()}, ${s.list.length} answers</span></span><a class="btn small ghost" href="#/summary/${s.id}">Review</a></li>`).join('')}</ul>` : '<div class="card">No sessions yet. <a href="#/exam">Take a speaking test</a> or <a href="#/practice">practise one part</a>.</div>'}`;
   }
 
-  async function settings() {
-    const s = Store.settings();
-    const box = (k, t) => `<p><label class="inline"><input type="checkbox" id="${k}" ${s[k] ? 'checked' : ''}>${t}</label></p>`;
-    app.innerHTML = `<h1>Settings</h1>
-      <section class="card"><h3>Examiner voice</h3>${box('voice', 'Read questions aloud')}
-        <div class="row"><label>Voice<select id="voiceName"></select></label><label>Speed<select id="rate">${opts([[0.85, 'Slow'], [0.95, 'Natural'], [1.05, 'Brisk']], s.rate)}</select></label><button id="hear" class="ghost">Hear it</button></div>
-        <p class="soft">Choose how the examiner reads questions. Available voices depend on your device and browser.</p></section>
-      <section class="card"><h3>Recording and transcripts</h3>${box('record', 'Save audio recordings')}${box('transcribe', 'Write a script of my answers')}
-        <p class="soft">Some Android phones cannot record and transcribe simultaneously. If the script stays empty, run the <a href="#/mic">mic test</a>.</p>
-        ${box('pauseReview', 'In practice, stop after each answer so I can review it')}
-        <label>Transcript accent<select id="lang">${opts([['en-GB', 'British English'], ['en-US', 'American English'], ['en-AU', 'Australian English'], ['en-IN', 'Indian English']], s.lang)}</select></label></section>
-      <section class="card"><h3>Standard IELTS timing</h3><p class="soft">Fixed for every user:</p><ul><li>Part 1: 30 seconds per answer</li><li>Part 2: 1 minute preparation, then 2 minutes speaking</li><li>Part 3: 1 minute per answer</li></ul></section>
-      <p class="row"><button id="reset" class="ghost">Restore personal settings</button><button id="export" class="ghost">Export history (no audio)</button><button id="wipe" class="danger">Delete all my data</button></p>
-      <p class="soft">${Cloud.user ? 'Your progress is saved in your account.' : 'Without an account, everything stays in this browser only.'}</p>`;
-    const fillVoices = () => { const list = Voice.list(); if ($('voiceName')) $('voiceName').innerHTML = opts([['', 'Best available' + (list[0] ? ' (' + list[0].name + ')' : '')], ...list.map(v => [v.name, v.name + ' · ' + v.lang])], Store.settings().voiceName); };
-    fillVoices(); Voice.onChange(fillVoices);
-    $('hear').onclick = () => { Voice.unlock(); Voice.speak([PHRASES.hello]); };
-    app.onchange = e => { const k = e.target.id; if (!(k in Store.DEFAULTS) || ['p1','prep','p2','p3'].includes(k)) return; const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value; Store.saveSettings({ ...Store.settings(), [k]: k === 'rate' ? Number(v) : v }); };
-    $('reset').onclick = () => { Store.saveSettings(Store.DEFAULTS); settings(); };
-    $('export').onclick = async () => { const data = JSON.stringify({ sessions: await Store.all('sessions'), attempts: await Store.all('attempts') }, null, 1); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = 'ielts-history.json'; a.click(); };
-    $('wipe').onclick = async () => { if (confirm('Delete every recording and all history? This cannot be undone.')) { await Store.clear(); location.hash = '#/'; } };
-  }
-
   function micTest() {
     app.innerHTML = `<h1>Mic test</h1><div class="card"><p>Press the button, say a sentence in English, and wait six seconds.</p><button id="t">Test my microphone</button>
       <div class="script"><b>Script</b><div id="tw"></div></div><div id="out"></div></div>
@@ -380,7 +357,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, ai: aiExaminer, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page() };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, ai: aiExaminer, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
