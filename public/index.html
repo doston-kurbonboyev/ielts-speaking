@@ -1142,11 +1142,9 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
       <div class="card"><h3>AI assessment skills</h3>${skills.map(s => `<div class="skill"><span>${s.name}</span><div class="meter"><i style="width:${(s.v || 0) / 9 * 100}%"></i></div><b>${f1(s.v)}</b></div>`).join('')}<p class="soft">Based on AI assessment results only; no assessment means no score is shown.</p></div>
       ${table('By topic (most practised)', topicRows)}
       <div class="card"><h3>Vocabulary learned</h3><p class="soft">${p.learned.length} phrases marked as learned</p><div class="chips">${VOCAB.filter(v => p.learned.includes(key(v))).slice(0,24).map(v => `<span class="chip">${esc(v.term)}</span>`).join('') || 'Your learned phrases will appear here.'}</div></div>
-      ;
+      <div class="card"><h3>To revisit</h3><p>${all.filter(a => a.flagged || a.incomplete).length} answers are flagged or were cut short. <a href="#/weak">Practise them again</a>.</p></div>`;
     $('goal').onchange = async e => { p.goal = Number(e.target.value); await saveP(p); profilePage(); };
     app().onclick = async e => { const b = e.target.closest('[data-av]'); if (b) { p.avatar = Number(b.dataset.av); await saveP(p); profilePage(); } };
-    $('export').onclick = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ sessions, attempts: await Store.all('attempts') }, null, 1)], { type: 'application/json' })); a.download = 'ielts-history.json'; a.click(); };
-    $('wipe').onclick = async () => { if (confirm('Delete every recording and all history? This cannot be undone.')) { await Store.clear(); location.hash = '#/'; } };
   }
 
   window.Learning = { vocabPage, readingPage, profilePage };
