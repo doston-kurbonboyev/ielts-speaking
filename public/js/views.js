@@ -196,19 +196,14 @@
       <p class="soft st">${STATUS[a.tStatus] || ''}${a.tError ? ' (' + esc(a.tError) + ')' : ''}</p>
       <p class="m"></p><button class="small ghost mk" hidden>Write the script from my recording</button>
       ${a.plan ? `<p class="soft"><b>Your notes:</b> ${esc(a.plan)}</p>` : ''}
-      <details ${open ? 'open' : ''}><summary>Self-evaluation</summary>
-        <div class="checks" style="margin-top:10px">${Analysis.CRITERIA.map(c => `<fieldset><legend>${c.name}</legend>${c.checks.map((t, i) => `<label class="inline"><input type="checkbox" data-c="${c.key}${i}" ${a.checks[c.key + i] ? 'checked' : ''}>${t}</label>`).join('')}<label>My band<select data-b="${c.key}">${opts([['', 'Not rated'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n])], a.bands[c.key])}</select></label></fieldset>`).join('')}</div>
-        <p class="b"></p>
-        <label>Mistakes to fix and better phrases<textarea class="nt">${esc(a.notes)}</textarea></label>
-      </details>
+      <label>Notes for review<textarea class="nt">${esc(a.notes || '')}</textarea></label>
       <p class="row" style="margin-top:10px"><label class="inline"><input type="checkbox" class="fl" ${a.flagged ? 'checked' : ''}>Difficult, revisit</label><label class="inline"><input type="checkbox" class="inc" ${a.incomplete ? 'checked' : ''}>Incomplete</label></p>`;
     const measure = () => {
       const m = Analysis.measures(a.transcript, a.duration);
       card.querySelector('.m').innerHTML = `<b>${m.words}</b> words, <b>${a.duration}</b> s speaking time, <b>${m.wpm ?? '–'}</b> words per minute` +
         (m.fillers ? `, ${m.fillers} fillers` : '') + (m.repeated.length ? `<br><span class="soft">Repeated: ${m.repeated.map(r => esc(r[0]) + ' ×' + r[1]).join(', ')}</span>` : '');
     };
-    const band = () => { const b = Analysis.selfBand(a.bands); card.querySelector('.b').textContent = b ? `Self-rated band: ${b} (your own estimate, not an official score)` : 'Rate all four to see your estimated band.'; };
-    measure(); band();
+    measure();
     const mk = card.querySelector('.mk');
     mk.hidden = !(location.protocol.startsWith('http') && a.hasAudio && !a.transcript && a.tStatus !== 'pending');
     mk.onclick = () => { mk.hidden = true; card.querySelector('.st').textContent = STATUS.pending; Cloud.transcribe(a.id); };
@@ -226,8 +221,6 @@
     card.querySelector('.nt').oninput = e => { a.notes = e.target.value; save(); };
     card.querySelector('.fl').onchange = e => { a.flagged = e.target.checked; save(); };
     card.querySelector('.inc').onchange = e => { a.incomplete = e.target.checked; save(); };
-    card.querySelectorAll('[data-c]').forEach(x => x.onchange = () => { a.checks[x.dataset.c] = x.checked; save(); });
-    card.querySelectorAll('[data-b]').forEach(x => x.onchange = () => { a.bands[x.dataset.b] = x.value; band(); save(); });
     const del = card.querySelector('.delA');
     if (del) del.onclick = async () => {
       if (!confirm('Delete this recording? The transcript and review stay.')) return;
@@ -300,12 +293,8 @@
       .map(s => ({ ...s, list: attempts.filter(a => a.sessionId === s.id) })).filter(s => s.list.length);
     const avg = v => v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null;
     const series = f => [...sessions].reverse().map(s => ({ at: s.at, v: avg(s.list.map(f).filter(n => n != null)) })).filter(p => p.v != null).slice(-20);
-    const count = {};
-    attempts.forEach(a => Analysis.CRITERIA.forEach(c => c.checks.forEach((t, i) => { if (a.checks[c.key + i]) count[t] = (count[t] || 0) + 1; })));
-    const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5);
     app.innerHTML = `<h1>History and progress</h1>${stats(attempts)}
-      <div class="grid">${chart('Self-rated band', series(a => Analysis.selfBand(a.bands)), 1, 9)}${chart('Words per minute', series(a => Analysis.measures(a.transcript, a.duration).wpm), 0, 220)}</div>
-      <h2>Your most frequent problems</h2><div class="card">${top.length ? `<ul>${top.map(t => `<li>${t[0]} (${t[1]})</li>`).join('')}</ul>` : '<span class="soft">Tick problems in your self-evaluations to see patterns here.</span>'}</div>
+      <div class="grid">${chart('Words per minute', series(a => Analysis.measures(a.transcript, a.duration).wpm), 0, 220)}</div>
       <h2>Sessions</h2>${sessions.length ? `<ul class="list card">${sessions.map(s => `<li><span>${esc(s.title)}<br><span class="soft">${new Date(s.at).toLocaleString()}, ${s.list.length} answers</span></span><a class="btn small ghost" href="#/summary/${s.id}">Review</a></li>`).join('')}</ul>` : '<div class="card">No sessions yet. <a href="#/exam">Take a speaking test</a> or <a href="#/practice">practise one part</a>.</div>'}`;
   }
 
