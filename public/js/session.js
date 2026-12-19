@@ -29,7 +29,7 @@
     const r = run;
     el().innerHTML = `<h1>${esc(r.title)}</h1><div class="card">
       <p>${r.questions.length} question${r.questions.length > 1 ? 's' : ''}. ${r.strict ? 'Exam conditions: no pausing, no restarting, standard timing.' : 'You can pause, restart or finish an answer early.'}</p>
-      <p class="soft">`Part 1: 1 minute per answer. Part 2: 1 minute preparation, then 2 minutes speaking. Part 3: 1 minute per answer.` Recording starts and stops with the answer timer.</p>
+      <p class="soft">Part 1: 1 minute per answer. Part 2: 1 minute preparation, then 2 minutes speaking. Part 3: 1 minute per answer. Recording starts and stops with the answer timer.</p>
       <p>Microphone: <b id="micStatus">${esc(Mic.status)}</b></p>
       <p class="soft">${scriptNote(r.s)} ${Cloud.user ? '' : '<a href="#/account">Sign in to save your progress online.</a>'}</p>
       <div class="row"><button id="go">Allow microphone and start</button><button id="noMic" class="ghost" hidden>Practise without recording</button></div></div>`;
