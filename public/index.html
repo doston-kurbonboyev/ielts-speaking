@@ -426,10 +426,12 @@ window.clipName = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length;
     return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  async function signIn(mode, name, password, code) {
+  async function signIn(mode, name, password, code, displayName = '') {
     name = name.trim().toLowerCase();
+    displayName = String(displayName || '').trim();
     if (password.length < 6) throw new Error('Use a password of at least 6 characters.');
-    const res = await api(mode, { method: 'POST', body: JSON.stringify({ name, key: await derive(name, password), code }), headers: { 'content-type': 'application/json' } });
+    if (mode === 'register' && displayName.length < 2) throw new Error('Please enter your name (at least 2 characters).');
+    const res = await api(mode, { method: 'POST', body: JSON.stringify({ name, key: await derive(name, password), code, displayName }), headers: { 'content-type': 'application/json' } });
     auth = await res.json(); write('ism-auth', auth);
     // Anything practised before signing in is uploaded to this account.
     for (const s of ['sessions', 'attempts', 'audio', 'learning']) for (const v of await Store.all(s)) queue[s + ':' + v.id] = { op: 'put', n: Math.random() };
@@ -471,10 +473,10 @@ window.clipName = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length;
 
   function label() {
     const n = document.getElementById('who');
-    if (n) (n.querySelector('span') || n).textContent = auth ? auth.name.split('@')[0] : 'Sign in';
+    if (n) (n.querySelector('span') || n).textContent = auth ? (auth.displayName || auth.name.split('@')[0]) : 'Sign in';
   }
 
-  window.Cloud = { get user() { return auth?.name || null; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe };
+  window.Cloud = { get user() { return auth?.name || null; }, get displayName() { return auth?.displayName || auth?.name?.split('@')[0] || null; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe };
   window.addEventListener('online', flush);
   setInterval(flush, 30000);
   label();
@@ -1139,10 +1141,10 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     const mx = Math.max(1, ...last14.map(x => x.n));
     const topicRows = group(a => a.topic || 'Other').sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([t, l]) => row(t, l));
     const learnedBy = [...new Set(VOCAB.map(v => v.topic))].map(t => { const l = VOCAB.filter(v => v.topic === t); return { t, n: l.filter(v => p.learned.includes(key(v))).length, of: l.length }; });
-    const who = (window.Cloud && Cloud.user) || null, av = AVATARS[p.avatar || 0];
+    const who = (window.Cloud && Cloud.user) || null, displayName = (window.Cloud && Cloud.displayName) || (who ? who.split('@')[0] : 'Your profile'), av = AVATARS[p.avatar || 0];
     const BADGES = [['First answer', all.length >= 1, 'Record one answer'], ['Ten answers', all.length >= 10, 'Record 10 answers'], ['Fifty answers', all.length >= 50, 'Record 50 answers'], ['3 day streak', streak >= 3, 'Practise 3 days in a row'], ['7 day streak', streak >= 7, 'Practise 7 days in a row'], ['One hour', secs >= 3600, 'Speak for one hour'], ['Mock exam', sessions.some(s => s.mode === 'exam'), 'Finish a full mock exam'], ['50 phrases', p.learned.length >= 50, 'Learn 50 phrases'], ['Bookworm', Object.keys(p.read).length >= 3, 'Open 3 articles']];
     const tile = (n, l) => `<div><b>${n}</b>${l}</div>`;
-    app().innerHTML = `<section class="ph c3"><div style="display:flex;gap:18px;align-items:center"><div style="width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8b72ff,#426de8 58%,#17265d);padding:0;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 28px #080b244d,inset 0 2px 8px #ffffff55"><span class="profile-3d-avatar">${av[1]()}</span></div><div><h1>${who ? esc(who.split('@')[0]) : 'Your profile'}</h1><p>${who ? 'Progress is saved in your account.' : 'Not signed in. <a href="#/account" style="color:#fff">Sign in</a> to keep progress on every device.'}</p></div></div></section>
+    app().innerHTML = `<section class="ph c3"><div style="display:flex;gap:18px;align-items:center"><div style="width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8b72ff,#426de8 58%,#17265d);padding:0;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 28px #080b244d,inset 0 2px 8px #ffffff55"><span class="profile-3d-avatar">${av[1]()}</span></div><div><h1>${who ? esc(displayName) : 'Your profile'}</h1><p>${who ? 'Progress is saved in your account.' : 'Not signed in. <a href="#/account" style="color:#fff">Sign in</a> to keep progress on every device.'}</p></div></div></section>
       ${all.length ? '' : `<div class="card">${Art.empty('No answers yet. Do a few questions and your progress builds up here.')}<p style="text-align:center"><a class="btn" href="#/practice">Start practising</a></p></div>`}
       <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
       <div class="grid" style="margin:16px 0"><div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
@@ -1546,22 +1548,26 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
 
   function account() {
     if (Cloud.user) {
-      app.innerHTML = `<h1>Your account</h1><div class="card"><p>Signed in as <b>${esc(Cloud.user)}</b>.</p>
+      app.innerHTML = `<h1>Your account</h1><div class="card"><p>Signed in as <b>${esc(Cloud.displayName || Cloud.user)}</b> <span class="soft">(${esc(Cloud.user)})</span>.</p>
         <p class="soft">${Cloud.waiting ? Cloud.waiting + ' changes are waiting to upload.' : 'All progress is saved online.'}</p><button id="out" class="ghost">Sign out</button></div>`;
       $('out').onclick = async () => { if (await Cloud.signOut()) account(); };
       return;
     }
+    let mode = 'login';
     app.innerHTML = `<h1>Save your progress</h1><form class="card" id="f" style="max-width:420px">
+      <p><label>Your name <span class="soft">(shown beside your profile picture)</span><input id="displayName" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Doston" disabled></label></p>
       <p><label>Email or username<input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label></p>
       <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label></p>
       <p><label>Class code (only if your teacher gave you one)<input id="code"></label></p>
-      <div class="row"><button name="login">Sign in</button><button name="register" class="ghost">Create account</button></div>
+      <div class="row"><button id="loginBtn" type="submit">Sign in</button><button id="registerBtn" type="submit" class="ghost">Create account</button></div>
       <p id="msg" class="soft" role="status"></p><p class="soft">There is no password reset, so write yours down. The site owner can see your username and how much you practise.</p></form>`;
+    const nameField = $('displayName');
+    $('loginBtn').onclick = () => { mode = 'login'; nameField.disabled = true; nameField.required = false; };
+    $('registerBtn').onclick = () => { mode = 'register'; nameField.disabled = false; nameField.required = true; };
     $('f').onsubmit = async e => {
       e.preventDefault();
-      const mode = e.submitter?.name || 'login';
       $('msg').textContent = 'Please wait…';
-      try { await Cloud.signIn(mode, $('u').value, $('pw').value, $('code').value); account(); }
+      try { await Cloud.signIn(mode, $('u').value, $('pw').value, $('code').value, nameField.value); account(); }
       catch (err) { if ($('msg')) $('msg').textContent = err.message; }
     };
   }
