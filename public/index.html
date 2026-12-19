@@ -1250,7 +1250,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
           <p class="soft" style="margin:.7em 0 0">Track your practice target as you build consistency.</p></div>
         <div class="card s4"><h3>This week</h3><div class="bars" role="img" aria-label="Answers per day this week">${week.map(x => `<span title="${x.n} answers"><i style="height:${Math.max(4, x.n / mx * 100)}%"></i>${x.l}</span>`).join('')}</div></div>
         <div class="stats s12" style="grid-column:span 12"><div><b data-count="${a.length}">0</b>answers recorded</div><div><b data-count="${mins}">0</b>minutes spoken</div><div><b data-count="${streak(a)}">0</b>day streak</div><div><b data-count="${weakN}">0</b>to revisit</div></div>
-        <div class="card s5"><h3>Daily goals</h3>${goals.map((g,i) => `<a class="goal ${g[1] ? 'done' : ''}" href="${['#/practice','#/free','#/daily'][i]}" style="display:flex;text-decoration:none;color:inherit;cursor:pointer"><span class="ck">${g[1] ? ck : ''}</span>${g[0]} <span style="margin-left:auto;opacity:.6">↗</span></a>`).join('')}}<p style="margin:12px 0 0"><a class="btn small" href="#/daily">Daily challenge</a></p></div>
+        <div class="card s5"><h3>Daily goals</h3>${goals.map((g,i) => `<a class="goal ${g[1] ? 'done' : ''}" href="${['#/practice','#/free','#/daily'][i]}" style="display:flex;text-decoration:none;color:inherit;cursor:pointer"><span class="ck">${g[1] ? ck : ''}</span>${g[0]} <span style="margin-left:auto;opacity:.6">↗</span></a>`).join('')}<p style="margin:12px 0 0"><a class="btn small" href="#/daily">Start daily challenge</a></p></div>
         <div class="card s7"><h3>Topic progress</h3>${tp.length ? tp.map(x => `<div class="skill"><span>${esc(x.t)}</span><div class="meter"><i style="width:${Math.min(100, x.n / x.tot * 100)}%"></i></div><b>${x.n}/${x.tot}</b></div>`).join('') : Art.empty('Answer a few questions and your topics appear here.')}</div>
         <div class="card s6"><h3>Recent activity</h3>${a.length ? a.slice(-5).reverse().map(x => `<div class="act"><span class="dot"></span><div><span>${esc(x.question)}</span><small class="soft">${partName(x.part)}, ${esc(x.topic)}, ${timeAgo(x.at)}</small></div></div>`).join('') : Art.empty('Nothing yet. Your first answer starts the story.')}</div>
         <div class="card s6"><h3>Weak spots</h3>${weakN ? `<p>${weakN} answers are flagged or were cut short.</p><a class="btn small" href="#/weak">Open the improvement centre</a>` : '<p class="soft">Nothing flagged. Mark difficult answers while you review and they will be collected here.</p>'}
@@ -1489,6 +1489,35 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     for (const a of list) await attemptCard($('cards'), a.id);
   }
 
+  async function aiExaminer() {
+    const attempts = (await Store.all('attempts')).sort((x, y) => y.at - x.at);
+    const assessed = attempts.filter(a => a.aiAssessment);
+    const recent = assessed.slice(0, 8);
+    const criteria = [['fc', 'Fluency & Coherence'], ['lr', 'Lexical Resource'], ['gr', 'Grammatical Range & Accuracy'], ['pr', 'Pronunciation']];
+    const scored = assessed.flatMap(a => criteria.slice(0, 3).map(([key]) => a.aiAssessment?.criteria?.[key]?.band).filter(n => typeof n === 'number' && Number.isFinite(n)));
+    const avg = scored.length ? (scored.reduce((s, n) => s + n, 0) / scored.length).toFixed(1) : '—';
+    app.innerHTML = `
+      <section class="hero ai-hub-hero"><div><span class="ai-kicker">YOUR PERSONAL SPEAKING COACH</span><h1>AI Examiner<br><em>train with purpose.</em></h1>
+        <p>Review your assessed answers, identify recurring weaknesses and launch focused speaking practice.</p>
+        <div class="row"><a class="btn" href="#/practice">Start new practice</a><a class="btn glass" href="#/exam">Full mock exam</a></div>
+      </div><div class="hero-art">${Art.trophy()}</div></section>
+      <div class="stats ai-hub-stats"><div><b>${assessed.length}</b>answers analysed</div><div><b>${avg}</b>average transcript criteria band</div><div><b>${attempts.length}</b>answers recorded</div></div>
+      <h2>Choose your next session</h2>
+      <div class="grid ai-launch-grid">
+        <a class="card ai-launch-card" href="#/practice/1"><span class="ai-kicker">01 · EVERYDAY TOPICS</span><h3>Part 1 practice</h3><p>Build natural, concise answers with relevant details.</p><b>Practise Part 1 ↗</b></a>
+        <a class="card ai-launch-card" href="#/practice/2"><span class="ai-kicker">02 · LONG TURN</span><h3>Part 2 practice</h3><p>Develop ideas, structure a two-minute response and maintain fluency.</p><b>Practise Part 2 ↗</b></a>
+        <a class="card ai-launch-card" href="#/practice/3"><span class="ai-kicker">03 · DISCUSSION</span><h3>Part 3 practice</h3><p>Explain opinions, compare ideas and support arguments.</p><b>Practise Part 3 ↗</b></a>
+        <a class="card ai-launch-card" href="#/free"><span class="ai-kicker">04 · BUILD CONFIDENCE</span><h3>Free speaking</h3><p>Practise spontaneous speaking without exam pressure.</p><b>Start free speech ↗</b></a>
+      </div>
+      <div class="ai-hub-history"><div><h2>Recent AI assessments</h2><p class="soft">Your feedback reports are saved with your practice answers.</p></div>
+      ${recent.length ? recent.map(a => {
+        const c = a.aiAssessment.criteria || {};
+        const scores = criteria.slice(0,3).map(([key,label]) => typeof c[key]?.band === 'number' ? `${label}: ${c[key].band.toFixed(1)}` : '').filter(Boolean);
+        return `<article class="card ai-history-item"><div><span class="tag">${partName(a.part)}</span><h3>${esc(a.question)}</h3><p class="soft">${new Date(a.aiAssessedAt || a.at).toLocaleString()} · ${scores.join(' · ') || 'Practice feedback available'}</p></div><a class="btn small ghost" href="#/summary/${encodeURIComponent(a.sessionId || '')}">Review report</a></article>`;
+      }).join('') : '<div class="card"><h3>Your first assessment starts here.</h3><p class="soft">Record an answer, check its transcript, then choose “Analyse my answer” to receive targeted feedback.</p><a class="btn small" href="#/practice">Start practising</a></div>'}
+      </div>`;
+  }
+
   function chart(title, pts, min, max) {
     if (pts.length < 2) return `<div class="card"><h3>${title}</h3><p class="soft">Appears after two sessions with data.</p></div>`;
     const x = i => 34 + i * (350 / (pts.length - 1)), y = v => 130 - (Math.min(max, Math.max(min, v)) - min) / (max - min) * 115;
@@ -1567,7 +1596,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, summary, daily, vocabulary: Learning.vocabPage, reading: Learning.readingPage, profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, summary, daily, ai: aiExaminer, vocabulary: Learning.vocabPage, reading: Learning.readingPage, profile: Learning.profilePage };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
