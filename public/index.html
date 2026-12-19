@@ -1145,7 +1145,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     const sessions = await Store.all('sessions');
     const words = a => Analysis.words(a.transcript).length;
     const secs = all.reduce((s, a) => s + a.duration, 0);
-    const wpms = all.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean), bands = all.map(bandOf).filter(Boolean);
+    const wpms = all.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean);
     const days = new Set(all.map(a => day(a.at)));
     let streak = 0; for (let d = new Date(); ; d.setDate(d.getDate() - 1)) { if (days.has(day(d))) streak++; else if (streak || day(d) !== day(new Date())) break; }
     const today = all.filter(a => day(a.at) === day(Date.now())).length;
@@ -1163,7 +1163,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     const tile = (n, l) => `<div><b>${n}</b>${l}</div>`;
     app().innerHTML = `<section class="ph c3"><div style="display:flex;gap:18px;align-items:center"><div style="width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8b72ff,#426de8 58%,#17265d);padding:0;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 12px 28px #080b244d,inset 0 2px 8px #ffffff55"><span class="profile-3d-avatar">${av[1]()}</span></div><div><h1>${who ? esc(displayName) : 'Your profile'}</h1><p>${who ? 'Progress is saved in your account.' : 'Not signed in. <a href="#/account" style="color:#fff">Sign in</a> to keep progress on every device.'}</p></div></div></section>
       ${all.length ? '' : `<div class="card">${Art.empty('No answers yet. Do a few questions and your progress builds up here.')}<p style="text-align:center"><a class="btn" href="#/practice">Start practising</a></p></div>`}
-      <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
+      <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}</div>
       <div class="grid" style="margin:16px 0"><div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
         <div class="card"><h3>Profile picture</h3><div class="row">${AVATARS.map((a, i) => `<button class="small ${(p.avatar || 0) === i ? '' : 'ghost'}" data-av="${i}">${a[0]}</button>`).join('')}</div></div></div>
       <div class="card"><h3>Achievements</h3><div class="badges">${BADGES.map(b => `<div class="badge ${b[1] ? '' : 'off'}">${Art.trophy()}<b>${b[0]}</b><small>${b[2]}</small></div>`).join('')}</div></div>
@@ -1247,7 +1247,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
         <div class="card s4"><h3>Overall progress</h3><div class="ring2" style="--p:${pct / 100}"><b><span data-count="${pct}">0</span>%</b></div><p class="soft" style="text-align:center;margin:0">${answered.size} of ${ALL.length} questions answered</p></div>
         <div class="card s4"><h3>Target band</h3><p style="font:700 3rem/1 var(--display);margin:.1em 0" class="counting">${target.toFixed(1)}</p>
           <label>Your target<select id="target">${[5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9].map(v => `<option ${v === target ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-          <p class="soft" style="margin:.7em 0 0">${band ? `Your own ratings average <b>${band}</b>. These are self-ratings, not an official score.` : 'Rate your answers after a session and your own average appears here.'}</p></div>
+          <p class="soft" style="margin:.7em 0 0">Track your practice target as you build consistency.</p></div>
         <div class="card s4"><h3>This week</h3><div class="bars" role="img" aria-label="Answers per day this week">${week.map(x => `<span title="${x.n} answers"><i style="height:${Math.max(4, x.n / mx * 100)}%"></i>${x.l}</span>`).join('')}</div></div>
         <div class="stats s12" style="grid-column:span 12"><div><b data-count="${a.length}">0</b>answers recorded</div><div><b data-count="${mins}">0</b>minutes spoken</div><div><b data-count="${streak(a)}">0</b>day streak</div><div><b data-count="${weakN}">0</b>to revisit</div></div>
         <div class="card s5"><h3>Daily goals</h3>${goals.map((g,i) => `<a class="goal ${g[1] ? 'done' : ''}" href="${['#/practice','#/free','#/daily'][i]}" style="display:flex;text-decoration:none;color:inherit;cursor:pointer"><span class="ck">${g[1] ? ck : ''}</span>${g[0]} <span style="margin-left:auto;opacity:.6">↗</span></a>`).join('')}}<p style="margin:12px 0 0"><a class="btn small" href="#/daily">Daily challenge</a></p></div>
@@ -1449,19 +1449,14 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
       <p class="soft st">${STATUS[a.tStatus] || ''}${a.tError ? ' (' + esc(a.tError) + ')' : ''}</p>
       <p class="m"></p><button class="small ghost mk" hidden>Write the script from my recording</button>
       ${a.plan ? `<p class="soft"><b>Your notes:</b> ${esc(a.plan)}</p>` : ''}
-      <details ${open ? 'open' : ''}><summary>Self-evaluation</summary>
-        <div class="checks" style="margin-top:10px">${Analysis.CRITERIA.map(c => `<fieldset><legend>${c.name}</legend>${c.checks.map((t, i) => `<label class="inline"><input type="checkbox" data-c="${c.key}${i}" ${a.checks[c.key + i] ? 'checked' : ''}>${t}</label>`).join('')}<label>My band<select data-b="${c.key}">${opts([['', 'Not rated'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n])], a.bands[c.key])}</select></label></fieldset>`).join('')}</div>
-        <p class="b"></p>
-        <label>Mistakes to fix and better phrases<textarea class="nt">${esc(a.notes)}</textarea></label>
-      </details>
+      <label style="display:block;margin-top:12px">Notes for review<textarea class="nt">${esc(a.notes || '')}" placeholder="Optional notes..."></textarea></label>
       <p class="row" style="margin-top:10px"><label class="inline"><input type="checkbox" class="fl" ${a.flagged ? 'checked' : ''}>Difficult, revisit</label><label class="inline"><input type="checkbox" class="inc" ${a.incomplete ? 'checked' : ''}>Incomplete</label></p>`;
     const measure = () => {
       const m = Analysis.measures(a.transcript, a.duration);
       card.querySelector('.m').innerHTML = `<b>${m.words}</b> words, <b>${a.duration}</b> s speaking time, <b>${m.wpm ?? '–'}</b> words per minute` +
         (m.fillers ? `, ${m.fillers} fillers` : '') + (m.repeated.length ? `<br><span class="soft">Repeated: ${m.repeated.map(r => esc(r[0]) + ' ×' + r[1]).join(', ')}</span>` : '');
     };
-    const band = () => { const b = Analysis.selfBand(a.bands); card.querySelector('.b').textContent = b ? `Self-rated band: ${b} (your own estimate, not an official score)` : 'Rate all four to see your estimated band.'; };
-    measure(); band();
+    measure();
     const mk = card.querySelector('.mk');
     mk.hidden = !(location.protocol.startsWith('http') && a.hasAudio && !a.transcript && a.tStatus !== 'pending');
     mk.onclick = () => { mk.hidden = true; card.querySelector('.st').textContent = STATUS.pending; Cloud.transcribe(a.id); };
@@ -1479,8 +1474,6 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     card.querySelector('.nt').oninput = e => { a.notes = e.target.value; save(); };
     card.querySelector('.fl').onchange = e => { a.flagged = e.target.checked; save(); };
     card.querySelector('.inc').onchange = e => { a.incomplete = e.target.checked; save(); };
-    card.querySelectorAll('[data-c]').forEach(x => x.onchange = () => { a.checks[x.dataset.c] = x.checked; save(); });
-    card.querySelectorAll('[data-b]').forEach(x => x.onchange = () => { a.bands[x.dataset.b] = x.value; band(); save(); });
     const del = card.querySelector('.delA');
     if (del) del.onclick = async () => {
       if (!confirm('Delete this recording? The transcript and review stay.')) return;
@@ -1499,7 +1492,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     const secs = timed.reduce((s, a) => s + a.duration, 0);
     app.innerHTML = `${ph('c5', 'Session summary', esc(session?.title || ''), Art.trophy())}
       <div class="card stats"><div><b>${list.length}</b>answers</div><div><b>${Math.round(list.reduce((s, a) => s + a.duration, 0))} s</b>speaking</div><div><b>${words}</b>words</div><div><b>${secs >= 3 ? Math.round(words / secs * 60) : '–'}</b>words per minute</div></div>
-      <p>Listen to each answer, correct the transcript, then tick what went wrong.</p><p><button id="dl" class="ghost">Download the full script</button></p><div id="cards"></div>`;
+      <p>Listen to each answer, correct the transcript, and use the AI Examiner for detailed feedback.</p><p><button id="dl" class="ghost">Download the full script</button></p><div id="cards"></div>`;
     $('dl').onclick = async () => {
       const now = (await Store.all('attempts')).filter(a => a.sessionId === sid).sort((a, b) => a.at - b.at);
       const link = document.createElement('a');
@@ -1525,15 +1518,11 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
       .map(s => ({ ...s, list: attempts.filter(a => a.sessionId === s.id) })).filter(s => s.list.length);
     const avg = v => v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null;
     const series = f => [...sessions].reverse().map(s => ({ at: s.at, v: avg(s.list.map(f).filter(n => n != null)) })).filter(p => p.v != null).slice(-20);
-    const count = {};
-    attempts.forEach(a => Analysis.CRITERIA.forEach(c => c.checks.forEach((t, i) => { if (a.checks[c.key + i]) count[t] = (count[t] || 0) + 1; })));
-    const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5);
     app.innerHTML = `${ph('c5', 'Practice history', 'Every session, with dates, length, parts and your own ratings.', Art.icon('clock', 56))}${stats(attempts)}
-      <div class="grid">${chart('Self-rated band', series(a => Analysis.selfBand(a.bands)), 1, 9)}${chart('Words per minute', series(a => Analysis.measures(a.transcript, a.duration).wpm), 0, 220)}</div>
-      <h2>Your most frequent problems</h2><div class="card">${top.length ? `<ul>${top.map(t => `<li>${t[0]} (${t[1]})</li>`).join('')}</ul>` : '<span class="soft">Tick problems in your self-evaluations to see patterns here.</span>'}</div>
-      <h2>Timeline</h2>${sessions.length ? `<ol class="tl">${sessions.map(s => { const secs = Math.round(s.list.reduce((x, y) => x + y.duration, 0)), parts = [...new Set(s.list.map(x => x.part))].sort().map(partName).join(', '), bd = bandAvg(s.list), rec = s.list.filter(x => x.hasAudio).length;
+      <div class="grid">${chart('Words per minute', series(a => Analysis.measures(a.transcript, a.duration).wpm), 0, 220)}</div>
+      <h2>Timeline</h2>${sessions.length ? `<ol class="tl">${sessions.map(s => { const secs = Math.round(s.list.reduce((x, y) => x + y.duration, 0)), parts = [...new Set(s.list.map(x => x.part))].sort().map(partName).join(', '), rec = s.list.filter(x => x.hasAudio).length;
         return `<li><div class="card" style="margin:0"><p style="margin:0 0 4px"><span class="tag">${s.mode === 'exam' ? 'Mock exam' : s.mode === 'free' ? 'Free speech' : 'Practice'}</span><span class="soft">${new Date(s.at).toLocaleString()}</span></p><h3 style="margin:0">${esc(s.title)}</h3>
-        <p class="soft" style="margin:.3em 0 .6em">${parts}, ${s.list.length} answers, ${Math.floor(secs / 60)} min ${secs % 60} s, ${bd ? 'self band ' + bd : 'not rated'}, ${rec ? rec + ' recordings' : 'no recordings'}</p><a class="btn small ghost" href="#/summary/${s.id}">Review</a></div></li>`; }).join('')}</ol>` : `<div class="card">${Art.empty('No sessions yet.')}<p style="text-align:center"><a href="#/exam">Take a mock exam</a> or <a href="#/practice">practise one part</a>.</p></div>`}`;
+        <p class="soft" style="margin:.3em 0 .6em">${parts}, ${s.list.length} answers, ${Math.floor(secs / 60)} min ${secs % 60} s, ${rec ? rec + ' recordings' : 'no recordings'}</p><a class="btn small ghost" href="#/summary/${s.id}">Review</a></div></li>`; }).join('')}</ol>` : `<div class="card">${Art.empty('No sessions yet.')}<p style="text-align:center"><a href="#/exam">Take a mock exam</a> or <a href="#/practice">practise one part</a>.</p></div>`}`;
   }
 
   function micTest() {
