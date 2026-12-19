@@ -320,7 +320,6 @@
         <p class="soft">Some Android phones cannot record and transcribe simultaneously. If the script stays empty, run the <a href="#/mic">mic test</a>.</p>
         ${box('pauseReview', 'In practice, stop after each answer so I can review it')}
         <label>Transcript accent<select id="lang">${opts([['en-GB', 'British English'], ['en-US', 'American English'], ['en-AU', 'Australian English'], ['en-IN', 'Indian English']], s.lang)}</select></label></section>
-      <section class="card"><h3>Standard IELTS timing</h3><p class="soft">Fixed for every user:</p><ul><li>Part 1: 30 seconds per answer</li><li>Part 2: 1 minute preparation, then 2 minutes speaking</li><li>Part 3: 1 minute per answer</li></ul></section>
       <p class="row"><button id="reset" class="ghost">Restore personal settings</button><button id="export" class="ghost">Export history (no audio)</button><button id="wipe" class="danger">Delete all my data</button></p>
       <p class="soft">${Cloud.user ? 'Your progress is saved in your account.' : 'Without an account, everything stays in this browser only.'}</p>`;
     const fillVoices = () => { const list = Voice.list(); if ($('voiceName')) $('voiceName').innerHTML = opts([['', 'Best available' + (list[0] ? ' (' + list[0].name + ')' : '')], ...list.map(v => [v.name, v.name + ' · ' + v.lang])], Store.settings().voiceName); };
