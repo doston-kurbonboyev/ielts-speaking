@@ -4,41 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IELTS Speaking Master</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261219-1">
-<link rel="stylesheet" href="css/learning.css?v=20261219-1">
-<link rel="stylesheet" href="css/ai-examiner.css?v=20261219-1">
-<link rel="stylesheet" href="css/account.css?v=20261219-1">
-<link rel="stylesheet" href="css/visual-refresh.css?v=20261219-1">
-<link rel="stylesheet" href="css/studio-v2.css?v=20261219-1">
-<link rel="stylesheet" href="css/reading-room.css?v=20261219-1">
-<link rel="stylesheet" href="css/mobile-first.css?v=20261219-1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=20261219-2">
+<link rel="stylesheet" href="css/learning.css?v=20261219-2">
+<link rel="stylesheet" href="css/ai-examiner.css?v=20261219-2">
+<link rel="stylesheet" href="css/account.css?v=20261219-2">
+<link rel="stylesheet" href="css/visual-refresh.css?v=20261219-2">
+<link rel="stylesheet" href="css/studio-v2.css?v=20261219-2">
+<link rel="stylesheet" href="css/reading-room.css?v=20261219-2">
+<link rel="stylesheet" href="css/mobile-first.css?v=20261219-2">
+<link rel="stylesheet" href="css/midnight-redesign.css?v=20261219-2">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">IELTS Speaking <b>Master</b></a>
-  <nav>
-    <a href="#/free" class="hot">Free speech</a><a href="#/practice">Parts</a><a href="#/exam">Exam</a><a href="#/random">Random</a><a href="#/topics">Topics</a><a href="#/vocabulary">Vocabulary</a><a href="#/reading" class="hot">Reading Room</a><a href="#/profile">My profile</a><a href="#/weak">Weak spots</a><a href="#/history">History</a><a href="#/ai" class="hot">AI Examiner</a><a href="#/mic">Mic test</a><a href="#/account" id="who" class="hot">Sign in</a>
-  </nav>
-</header>
-<main id="app"></main>
-<footer class="site-credit">IELTS Speaking Master <span>·</span> Created by <a href="https://instagram.com/its.dos7on" target="_blank" rel="noopener noreferrer">@its.dos7on</a></footer>
-<script src="js/questions.js?v=20261219-1"></script>
-<script src="js/advanced-topics.js?v=20261219-1"></script>
-<script src="js/phrases.js?v=20261219-1"></script>
-<script src="js/store.js?v=20261219-1"></script>
-<script src="js/cloud.js?v=20261219-1"></script>
-<script src="js/audio.js?v=20261219-1"></script>
-<script src="js/analysis.js?v=20261219-1"></script>
-<script src="js/session.js?v=20261219-1"></script>
-<script src="js/moods.js?v=20261219-1"></script>
-<script src="js/studio-modes.js?v=20261219-1"></script>
-<script src="js/vocab.js?v=20261219-1"></script>
-<script src="js/learning.js?v=20261219-1"></script>
-<script src="js/reading-articles.js?v=20261219-1"></script>
-<script src="js/reading-room.js?v=20261219-1"></script>
-<script src="js/views.js?v=20261219-1"></script>
-<script src="js/ai-examiner.js?v=20261219-1"></script>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#/"><span class="brand-mark">M</span><span>IELTS Speaking <b>Master</b></span></a>
+    <nav aria-label="Main navigation">
+      <small>Practice</small>
+      <a href="#/free">✦ <span>Free speech</span></a><a href="#/practice">◉ <span>Practice centre</span></a><a href="#/exam">▣ <span>Full mock exam</span></a><a href="#/random">⤨ <span>Random practice</span></a>
+      <small>Learn</small>
+      <a href="#/topics">◇ <span>Topic library</span></a><a href="#/vocabulary">▤ <span>Vocabulary lab</span></a><a href="#/reading">▥ <span>Reading room</span></a>
+      <small>Your progress</small>
+      <a href="#/weak">◎ <span>Improvement centre</span></a><a href="#/history">◷ <span>Practice history</span></a><a href="#/profile">◉ <span>Profile</span></a>
+      <small>Tools</small>
+      <a href="#/ai">✧ <span>AI Examiner</span></a><a href="#/mic">♬ <span>Mic test</span></a>
+      <span class="me"><a href="#/account" id="who">⇥ <span>Sign in</span></a></span>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main-shell">
+    <div class="topbar"><a class="brand" href="#/"><span class="brand-mark">M</span><span>IELTS <b>Master</b></span></a><button id="menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+    <main id="app"></main>
+    <footer class="site-credit">IELTS Speaking Master <span>·</span> Created by <a href="https://instagram.com/its.dos7on" target="_blank" rel="noopener noreferrer">@its.dos7on</a></footer>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Quick navigation">
+  <a href="#/">⌂<span>Home</span></a><a href="#/practice">◉<span>Practice</span></a><a href="#/free">✦<span>Free</span></a><a href="#/vocabulary">▤<span>Words</span></a><a href="#/profile">◎<span>Profile</span></a>
+</nav>
+<script src="js/questions.js?v=20261219-2"></script>
+<script src="js/advanced-topics.js?v=20261219-2"></script>
+<script src="js/phrases.js?v=20261219-2"></script>
+<script src="js/store.js?v=20261219-2"></script>
+<script src="js/cloud.js?v=20261219-2"></script>
+<script src="js/audio.js?v=20261219-2"></script>
+<script src="js/analysis.js?v=20261219-2"></script>
+<script src="js/session.js?v=20261219-2"></script>
+<script src="js/moods.js?v=20261219-2"></script>
+<script src="js/studio-modes.js?v=20261219-2"></script>
+<script src="js/vocab.js?v=20261219-2"></script>
+<script src="js/learning.js?v=20261219-2"></script>
+<script src="js/reading-articles.js?v=20261219-2"></script>
+<script src="js/reading-room.js?v=20261219-2"></script>
+<script src="js/views.js?v=20261219-2"></script>
+<script src="js/ai-examiner.js?v=20261219-2"></script>
+<script>
+(function(){
+ const side=document.getElementById('side'),scrim=document.getElementById('scrim'),menu=document.getElementById('menu');
+ const set=on=>{side.classList.toggle('open',on);scrim.classList.toggle('on',on);menu.setAttribute('aria-expanded',String(on));};
+ menu.addEventListener('click',()=>set(!side.classList.contains('open')));
+ scrim.addEventListener('click',()=>set(false));
+ window.addEventListener('hashchange',()=>set(false));
+ const mark=()=>document.querySelectorAll('.side nav a,.tabbar a').forEach(a=>{const href=a.getAttribute('href');const active=href===location.hash||(href==='#/'&&(location.hash===''||location.hash==='#/'));if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ window.addEventListener('hashchange',mark);mark();
+})();
+</script>
 <script>
 /* Remove accidental escaped newline markers left by malformed template output. */
 (function () {
