@@ -71,10 +71,9 @@
     const today = all.filter(a => day(a.at) === day(Date.now())).length;
     // groups
     const group = (fn) => { const m = {}; all.forEach(a => (m[fn(a)] = m[fn(a)] || []).push(a)); return Object.entries(m); };
-    const row = (name, list) => { const w = list.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean), b = list.map(bandOf).filter(Boolean);
-      return `<tr><th scope="row">${esc(name)}</th><td>${list.length}</td><td>${Math.round(list.reduce((s, a) => s + a.duration, 0) / 60)} min</td><td>${f1(avg(w))}</td><td>${f1(avg(b))}</td></tr>`; };
-    const table = (title, rows) => rows.length ? `<div class="card"><h3>${title}</h3><div class="scroll"><table class="ptable"><thead><tr><th></th><th>Answers</th><th>Spoken</th><th>Words/min</th><th>Self band</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>` : '';
-    const skills = Analysis.CRITERIA.map(c => { const v = all.map(a => Number(a.bands && a.bands[c.key])).filter(n => n >= 1); return { name: c.name, v: avg(v), n: v.length }; });
+    const row = (name, list) => { const w = list.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean);
+      return `<tr><th scope="row">${esc(name)}</th><td>${list.length}</td><td>${Math.round(list.reduce((s, a) => s + a.duration, 0) / 60)} min</td><td>${f1(avg(w))}</td></tr>`; };
+    const table = (title, rows) => rows.length ? `<div class="card"><h3>${title}</h3><div class="scroll"><table class="ptable"><thead><tr><th></th><th>Answers</th><th>Spoken</th><th>Words/min</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>` : '';
     const last14 = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (13 - i)); return { d, n: all.filter(a => day(a.at) === day(d)).length }; });
     const mx = Math.max(1, ...last14.map(x => x.n));
     const topicRows = group(a => a.topic || 'Other').sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([t, l]) => row(t, l));
