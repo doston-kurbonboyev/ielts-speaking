@@ -196,7 +196,6 @@
       <p class="soft st">${STATUS[a.tStatus] || ''}${a.tError ? ' (' + esc(a.tError) + ')' : ''}</p>
       <p class="m"></p><button class="small ghost mk" hidden>Write the script from my recording</button>
       ${a.plan ? `<p class="soft"><b>Your notes:</b> ${esc(a.plan)}</p>` : ''}
-      <p class="row" style="margin-top:10px"><label class="inline"><input type="checkbox" class="fl" ${a.flagged ? 'checked' : ''}>Difficult, revisit</label><label class="inline"><input type="checkbox" class="inc" ${a.incomplete ? 'checked' : ''}>Incomplete</label></p>`;
     const measure = () => {
       const m = Analysis.measures(a.transcript, a.duration);
       card.querySelector('.m').innerHTML = `<b>${m.words}</b> words, <b>${a.duration}</b> s speaking time, <b>${m.wpm ?? '–'}</b> words per minute` +
@@ -217,8 +216,6 @@
     };
     window.addEventListener('script-ready', onScript);
     card.querySelector('.tr').oninput = e => { a.transcript = e.target.value; measure(); save(); };
-    card.querySelector('.fl').onchange = e => { a.flagged = e.target.checked; save(); };
-    card.querySelector('.inc').onchange = e => { a.incomplete = e.target.checked; save(); };
     const del = card.querySelector('.delA');
     if (del) del.onclick = async () => {
       if (!confirm('Delete this recording? The transcript and review stay.')) return;
