@@ -997,9 +997,24 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
   const app = () => document.getElementById('app');
   const $ = id => document.getElementById(id);
   const getP = async () => {
-    const p = (await Store.get('learning', 'profile')) || { id: 'profile' };
-    p.learned = p.learned || []; p.saved = p.saved || []; p.goal = p.goal || 5; p.read = p.read || {}; p.favs = p.favs || []; p.notes = p.notes || {}; p.myWords = p.myWords || [];
-    return p;
+    let saved = {};
+    try { saved = (await Store.get('learning', 'profile')) || {}; } catch (e) { console.warn('Could not load saved profile; using defaults.', e); }
+    const list = v => Array.isArray(v) ? v : [];
+    const object = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    const avatar = Number.isInteger(Number(saved.avatar)) && Number(saved.avatar) >= 0 && Number(saved.avatar) < 12 ? Number(saved.avatar) : 0;
+    return {
+      id: 'profile', goal: 5, target: 7, avatar, learned: [], saved: [], read: {}, favs: [], notes: {}, myWords: {},
+      ...saved,
+      avatar,
+      goal: Number(saved.goal) > 0 ? Number(saved.goal) : 5,
+      target: Number(saved.target) > 0 ? Number(saved.target) : 7,
+      learned: list(saved.learned),
+      saved: list(saved.saved),
+      read: object(saved.read),
+      favs: list(saved.favs),
+      notes: object(saved.notes),
+      myWords: object(saved.myWords)
+    };
   };
   const saveP = p => Store.put('learning', { ...p, id: 'profile', updated: Date.now() });
   const key = v => v.topic + '|' + v.term;
