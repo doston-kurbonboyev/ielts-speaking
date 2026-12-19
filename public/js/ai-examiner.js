@@ -68,7 +68,7 @@
 
   async function addControls(host, id) {
     const attempt = await Store.get('attempts', id);
-    if (!attempt || !host || attempt.mode === 'exam') return;
+    if (!attempt || !host) return;
     const card = host;
     if (!card || card.querySelector('.ai-launch')) return;
     const tools = document.createElement('div');
