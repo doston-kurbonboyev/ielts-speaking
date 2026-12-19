@@ -713,7 +713,7 @@ window.clipName = text => { let h = 0x811c9dc5; for (let i = 0; i < text.length;
       repeated: Object.entries(freq).filter(e => e[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 5)
     };
   }
-  // Average of the self-ratings, rounded to the nearest half band. Needs all four.
+  // Legacy helper retained for stored historical data; no self-rating UI is exposed.
   function selfBand(bands) {
     const v = CRITERIA.map(c => Number(bands && bands[c.key]));
     return v.every(n => n >= 1) ? Math.round(v.reduce((a, b) => a + b, 0) / 4 * 2) / 2 : null;
@@ -1405,7 +1405,7 @@ window.READING = [{"id":"rr001","cat":"Urban life","title":"Why Cities Need More
     all.forEach(a => latest.set(a.qid, a));
     const bad = [...latest.values()].filter(a => (a.flagged || a.incomplete) && BYID.has(a.qid)).reverse();
     app.innerHTML = `${ph('c4', 'Improvement centre', 'Review answers you marked as difficult or incomplete, then use AI Examiner feedback to improve.', Art.trophy())}
-      <h2>Flagged answers</h2>`+${bad.length ? `<p><button id="all">Practise all ${bad.length}</button></p><ul class="list card">${bad.map(a => `<li><span>${esc(a.question)}<br><span class="soft">${partName(a.part)}, ${esc(a.topic)}${a.incomplete ? ', incomplete' : ''}</span></span><button class="small ghost" data-q="${a.qid}">Practise</button></li>`).join('')}</ul>` : `<div class="card">${Art.empty('Nothing flagged. Tick "Difficult, revisit" when reviewing an answer and it will wait here.')}</div>`}`;
+      <h2>Flagged answers</h2>${bad.length ? `<p><button id="all">Practise all ${bad.length}</button></p><ul class="list card">${bad.map(a => `<li><span>${esc(a.question)}<br><span class="soft">${partName(a.part)}, ${esc(a.topic)}${a.incomplete ? ', incomplete' : ''}</span></span><button class="small ghost" data-q="${a.qid}">Practise</button></li>`).join('')}</ul>` : `<div class="card">${Art.empty('Nothing flagged. Tick "Difficult, revisit" when reviewing an answer and it will wait here.')}</div>`}`;
     const go = ids => Session.start(ids.map(i => BYID.get(i)), { mode: 'weakness', title: 'Weak spot practice' });
     if (bad.length) $('all').onclick = () => go(bad.map(a => a.qid));
     app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => go([b.dataset.q]));
