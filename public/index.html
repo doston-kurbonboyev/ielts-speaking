@@ -3,21 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d20">
 <title>IELTS Speaking Master</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/learning.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">IELTS Speaking <b>Master</b></a>
-  <nav>
-    <a href="#/free" class="hot">Free speech</a><a href="#/practice">Parts</a><a href="#/exam">Exam</a><a href="#/random">Random</a><a href="#/topics">Topics</a><a href="#/vocabulary">Vocabulary</a><a href="#/profile">My profile</a><a href="#/weak">Weak spots</a><a href="#/history">History</a><a href="#/mic">Mic test</a><a href="#/settings">Settings</a><a href="#/account" id="who" class="hot">Sign in</a>
-  </nav>
-</header>
-<main id="app"></main>
+<div id="boot" aria-hidden="true"><i></i></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#/"><i id="logo"></i><span>IELTS Speaking <b>Master</b></span></a>
+    <nav aria-label="Main">
+      <a href="#/" data-i="home">Home</a>
+      <small>Practise</small>
+      <a href="#/practice" data-i="mic">Practice centre</a><a href="#/free" data-i="spark">Free speech</a><a href="#/exam" data-i="exam">Full mock exam</a><a href="#/topics" data-i="grid">Topic library</a>
+      <small>Learn</small>
+      <a href="#/vocabulary" data-i="cards">Vocabulary lab</a><a href="#/reading" data-i="book">Reading room</a><a href="#/weak" data-i="target">Improvement centre</a>
+      <small>You</small>
+      <a href="#/history" data-i="clock">Practice history</a><a href="#/profile" data-i="user">Profile</a><a href="#/mic" data-i="mic">Mic test</a>
+      <span class="me"><a href="#/account" id="who" data-i="user"><span>Sign in</span></a></span>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div>
+    <div class="topbar"><a class="brand" href="#/"><i id="logo2"></i><span>IELTS <b>Master</b></span></a><button id="menu" class="ghost" aria-label="Open menu" aria-expanded="false"></button></div>
+    <main id="app"></main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Quick">
+  <a href="#/" data-i="home">Home</a><a href="#/practice" data-i="mic">Practice</a><a href="#/free" data-i="spark">Free</a><a href="#/vocabulary" data-i="cards">Words</a><a href="#/profile" data-i="user">Profile</a>
+</nav>
 <script src="js/questions.js"></script>
 <script src="js/phrases.js"></script>
+<script src="js/art.js"></script>
 <script src="js/store.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/audio.js"></script>
@@ -25,7 +44,9 @@
 <script src="js/session.js"></script>
 <script src="js/moods.js"></script>
 <script src="js/vocab.js"></script>
+<script src="js/reading.js"></script>
 <script src="js/learning.js"></script>
 <script src="js/views.js"></script>
+<script src="js/shell.js"></script>
 </body>
 </html>

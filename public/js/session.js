@@ -3,7 +3,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  const EXAM = { p1: 20, prep: 60, p2: 120, p3: 35 };
+  const EXAM = { p1: 60, prep: 60, p2: 120, p3: 30 };
   const PART_NAMES = { 1: 'Part 1: Introduction and interview', 2: 'Part 2: Individual long turn', 3: 'Part 3: Discussion', 4: 'Free speech' };
   const cueHTML = q => q.part === 2
     ? `<div class="cue"><p class="question">${esc(q.text)}.</p><p>You should say:</p><ul>${q.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul><p>${esc(q.closing)}.</p></div>`
@@ -17,8 +17,8 @@
 
   function start(questions, { mode, title }) {
     if (!questions.length) return;
-    const s = Store.settings(), strict = mode === 'exam';
-    run = { id: uid(), mode, title, strict, questions, i: 0, s, t: strict ? EXAM : s, token: 0, phase: 'ready' };
+    const s = Store.settings(), strict = mode !== 'free';
+    run = { id: uid(), mode, title, strict, questions, i: 0, s, t: EXAM, token: 0, phase: 'ready' };
     location.hash = '#/session';
     ready();
   }
@@ -28,8 +28,8 @@
   function ready() {
     const r = run;
     el().innerHTML = `<h1>${esc(r.title)}</h1><div class="card">
-      <p>${r.questions.length} question${r.questions.length > 1 ? 's' : ''}. ${r.strict ? 'Exam conditions: no pausing, no restarting, standard timing.' : 'You can pause, restart or finish an answer early.'}</p>
-      <p class="soft">${r.mode === 'free' ? 'Each question has its own time limit of 10, 15, 20 or 25 seconds.' : `Part 1: ${r.t.p1} s per answer. Part 2: ${r.t.prep} s preparation, ${r.t.p2} s speaking. Part 3: ${r.t.p3} s per answer.`} Recording starts and stops with the answer timer.</p>
+      <p>${r.questions.length} question${r.questions.length > 1 ? 's' : ''}. ${r.strict ? 'Exam rules: standard timing, no pausing and no restarting.' : 'You can pause, restart or finish an answer early.'}</p>
+      <p class="soft">${r.mode === 'free' ? 'Each question has its own time limit, from 10 to 45 seconds depending on the mood.' : `Part 1: ${r.t.p1} s per answer. Part 2: ${r.t.prep} s preparation, ${r.t.p2} s speaking. Part 3: ${r.t.p3} s per answer.`} Recording starts and stops with the answer timer.</p>
       <p>Microphone: <b id="micStatus">${esc(Mic.status)}</b></p>
       <p class="soft">${scriptNote(r.s)} ${Cloud.user ? '' : '<a href="#/account">Sign in to save your progress online.</a>'}</p>
       <div class="row"><button id="go">Allow microphone and start</button><button id="noMic" class="ghost" hidden>Practise without recording</button></div></div>`;
@@ -56,7 +56,7 @@
     const prev = r.questions[r.i - 1], newPart = r.strict && (!prev || prev.part !== q.part);
     r.phase = 'asking';
     el().innerHTML = `
-      <div class="examiner"><div class="avatar talking" id="face"><i></i><i></i><i></i><i></i></div><div style="min-width:0"><b>Examiner</b><div class="soft" id="say"></div></div></div>
+      <div class="examiner"><div class="avatar talking" id="face">${window.Art ? Art.examiner() : '<i></i><i></i><i></i><i></i>'}</div><div style="min-width:0"><b>Examiner</b><div class="soft" id="say"></div></div></div>
       <p><span class="tag">${PART_NAMES[q.part]}</span><span class="tag">${esc(q.topic)}</span>${q.part === 4 ? `<span class="tag time">${q.time} seconds</span>` : ''}<span class="soft">Question ${r.i + 1} of ${r.questions.length}</span></p>
       <div class="card">${cueHTML(q)}</div>
       <div class="card stage">

@@ -32,20 +32,60 @@
     <div><b>${a.length}</b>answers</div><div><b>${Math.round(a.reduce((s, x) => s + x.duration, 0) / 60)}</b>minutes spoken</div>
     <div><b>${streak(a)}</b>day streak</div><div><b>${a.filter(x => x.flagged || x.incomplete).length}</b>to revisit</div></div>`;
 
+  const ph = (cls, title, text, art) => `<section class="ph ${cls}"><div><h1>${title}</h1><p>${text}</p></div>${art || ''}</section>`;
+  const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const getP = async () => (await Store.get('learning', 'profile')) || { id: 'profile' };
+  const timeAgo = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const bandAvg = list => { const v = list.map(x => Analysis.selfBand(x.bands)).filter(Boolean); return v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length * 10) / 10 : null; };
+
   async function home() {
-    const a = await Store.all('attempts');
-    const modes = [['free', 'Free speech', 'No exam rules. Surprising questions, quick timers.'], ['practice', 'Part by part', 'Choose a part, topic and difficulty, or one question.'], ['exam', 'Full speaking test', 'Parts 1, 2 and 3 in order, under exam conditions.'], ['random', 'Random practice', 'Mix parts and get questions you have not answered lately.'], ['topics', 'By topic', 'Work through every question on one topic.'], ['weak', 'Weak spots', 'Return to answers you marked difficult or did not finish.'], ['history', 'History and progress', 'Replay recordings and see what to fix.']];
-    app.innerHTML = `<section class="hero"><h1>Find your <em>speaking voice</em></h1>
-      <p>${BANK[1].length} Part 1 questions, ${BANK[2].length} cue cards, ${BANK[3].length} Part 3 questions and ${BANK[4].length} free speech prompts.</p>
-      <p class="row"><a class="btn sun" href="#/free">Try free speech</a><a class="btn glass" href="#/exam">Take a full test</a></p></section>
-      ${a.length ? stats(a) : ''}
-      <div class="grid">${modes.map(m => `<a class="card" href="#/${m[0]}"><h3>${m[1]}</h3><p class="soft">${m[2]}</p></a>`).join('')}</div>
+    const a = (await Store.all('attempts')).sort((x, y) => x.at - y.at), p = await getP();
+    const h = new Date().getHours(), name = Cloud.user ? ', ' + esc(Cloud.user.split('@')[0]) : '';
+    const greet = h < 5 ? 'Still up' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    const today = a.filter(x => dayKey(x.at) === dayKey(Date.now())).length, goalN = p.goal || 5;
+    const week = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return { l: d.toLocaleDateString(undefined, { weekday: 'narrow' }), n: a.filter(x => dayKey(x.at) === dayKey(d)).length }; });
+    const mx = Math.max(1, ...week.map(x => x.n));
+    const answered = new Set(a.map(x => x.qid)), pct = Math.round(answered.size / ALL.length * 100);
+    const band = bandAvg(a), target = p.target || 7;
+    const mins = Math.round(a.reduce((s, x) => s + x.duration, 0) / 60);
+    const byTopic = {}; a.forEach(x => { (byTopic[x.topic] = byTopic[x.topic] || new Set()).add(x.qid); });
+    const tp = Object.entries(byTopic).sort((x, y) => y[1].size - x[1].size).slice(0, 4).map(([t, set]) => { const tot = ALL.filter(q => q.topic === t).length; return { t, n: set.size, tot }; });
+    const latest = new Map(); a.forEach(x => latest.set(x.qid, x)); const weakN = [...latest.values()].filter(x => x.flagged || x.incomplete).length;
+    const sessions = (await Store.all('sessions')).sort((x, y) => y.at - x.at), last = sessions[0];
+    const daily = a.some(x => x.mode === 'daily' && dayKey(x.at) === dayKey(Date.now()));
+    const goals = [[`Answer ${goalN} questions today`, today >= goalN], ['Speak for 5 minutes today', a.filter(x => dayKey(x.at) === dayKey(Date.now())).reduce((s, x) => s + x.duration, 0) >= 300], ['Finish the daily challenge', daily]];
+    const ck = Art.icon('check', 14);
+    app.innerHTML = `<section class="hero"><div><h1>${greet}${name}.<br>Let us find your <em>speaking voice</em></h1>
+      <p>${BANK[1].length + BANK[2].length + BANK[3].length + BANK[4].length} real questions, a patient examiner and a place to see yourself improve.</p>
+      <p class="row"><a class="btn" href="#/practice">Start practising</a>${last ? `<a class="btn glass" href="#/summary/${last.id}">Review last session</a>` : ''}<a class="btn glass" href="#/exam">Full mock exam</a></p></div>
+      <div class="hero-art">${Art.hero()}</div></section>
+      <div class="dash">
+        <div class="card s4"><h3>Overall progress</h3><div class="ring2" style="--p:${pct / 100}"><b><span data-count="${pct}">0</span>%</b></div><p class="soft" style="text-align:center;margin:0">${answered.size} of ${ALL.length} questions answered</p></div>
+        <div class="card s4"><h3>Target band</h3><p style="font:700 3rem/1 var(--display);margin:.1em 0" class="counting">${target.toFixed(1)}</p>
+          <label>Your target<select id="target">${[5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9].map(v => `<option ${v === target ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+          <p class="soft" style="margin:.7em 0 0">${band ? `Your own ratings average <b>${band}</b>. These are self-ratings, not an official score.` : 'Rate your answers after a session and your own average appears here.'}</p></div>
+        <div class="card s4"><h3>This week</h3><div class="bars" role="img" aria-label="Answers per day this week">${week.map(x => `<span title="${x.n} answers"><i style="height:${Math.max(4, x.n / mx * 100)}%"></i>${x.l}</span>`).join('')}</div></div>
+        <div class="stats s12" style="grid-column:span 12"><div><b data-count="${a.length}">0</b>answers recorded</div><div><b data-count="${mins}">0</b>minutes spoken</div><div><b data-count="${streak(a)}">0</b>day streak</div><div><b data-count="${weakN}">0</b>to revisit</div></div>
+        <div class="card s5"><h3>Daily goals</h3>${goals.map(g => `<div class="goal ${g[1] ? 'done' : ''}"><span class="ck">${g[1] ? ck : ''}</span>${g[0]}</div>`).join('')}<p style="margin:12px 0 0"><a class="btn small" href="#/daily">Daily challenge</a></p></div>
+        <div class="card s7"><h3>Topic progress</h3>${tp.length ? tp.map(x => `<div class="skill"><span>${esc(x.t)}</span><div class="meter"><i style="width:${Math.min(100, x.n / x.tot * 100)}%"></i></div><b>${x.n}/${x.tot}</b></div>`).join('') : Art.empty('Answer a few questions and your topics appear here.')}</div>
+        <div class="card s6"><h3>Recent activity</h3>${a.length ? a.slice(-5).reverse().map(x => `<div class="act"><span class="dot"></span><div><span>${esc(x.question)}</span><small class="soft">${partName(x.part)}, ${esc(x.topic)}, ${timeAgo(x.at)}</small></div></div>`).join('') : Art.empty('Nothing yet. Your first answer starts the story.')}</div>
+        <div class="card s6"><h3>Weak spots</h3>${weakN ? `<p>${weakN} answers are flagged or were cut short.</p><a class="btn small" href="#/weak">Open the improvement centre</a>` : '<p class="soft">Nothing flagged. Mark difficult answers while you review and they will be collected here.</p>'}
+          <h3 style="margin-top:18px">Reading room</h3><div class="chips">${READING.slice(0, 3).map(r => `<a class="chip" href="#/reading/${r.id}">${esc(r.title)}</a>`).join('')}</div></div>
+      </div>
       ${Store.persistent ? '' : '<div class="card alert">This browser is blocking storage, so recordings will be lost when you close the page. Leave private browsing to keep them.</div>'}`;
+    $('target').onchange = async e => { const q = await getP(); q.target = Number(e.target.value); await Store.put('learning', { ...q, id: 'profile', updated: Date.now() }); home(); };
+  }
+
+  async function daily() {
+    const seed = [...dayKey(Date.now())].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7);
+    let r = seed; const rnd = () => (r = (r * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const pick = (list, n) => { const c = [...list], out = []; while (out.length < n && c.length) out.push(c.splice(rnd() * c.length | 0, 1)[0]); return out; };
+    Session.start([...pick(BANK[1], 3), ...pick(BANK[2], 1), ...pick(BANK[3], 2)], { mode: 'daily', title: 'Daily challenge' });
   }
 
   function free() {
     const cats = [...new Set(BANK[4].map(q => q.topic))];
-    app.innerHTML = `<h1>Free speech</h1><p>Not an IELTS task. Just talk. Each mood has its own timer, from quick 10 second reactions to 45 second deep thinking.</p>
+    app.innerHTML = `${ph('c3', 'Free speech', 'Not an IELTS task. Just talk. Each mood has its own timer, from quick 10 second reactions to 45 second deep thinking.', Art.headphones())}
       <div class="card surprise"><h2>Surprise me</h2><p>Random moods, random questions, and the right timer for each one.</p>
       <div class="row"><label>Questions<select id="count">${opts([[5, '5'], [10, '10'], [20, '20']], 10)}</select></label><button id="mix" class="sun">Start talking</button></div></div>
       <h2>Or choose a mood</h2><div class="grid">${cats.map((c, i) => `<button class="card mood" data-i="${i}">${moodArt(c)}<span class="mb"><b>${esc(c)}</b><span>${esc(MOODS[c].tip)}</span><span class="tm">${MOODS[c].time} seconds per answer</span><small>${BANK[4].filter(q => q.topic === c).length} questions</small></span></button>`).join('')}</div>`;
@@ -55,8 +95,25 @@
   }
 
   function practice(presetPart, presetTopic) {
+    const E = Session.EXAM;
+    if (!presetPart) {
+      app.innerHTML = `${ph('c1', 'Practice centre', 'Three parts, three different skills. Timers follow the real test and cannot be changed.', Art.mic())}
+        <div class="parts">
+          <a class="part p1c" href="#/practice/1">${Art.headphones()}<h3>Part 1</h3><p>Familiar questions about you, your home and your life.</p><div class="t"><span>${E.p1} s per answer</span><span>${BANK[1].length} questions</span></div></a>
+          <a class="part p2c" href="#/practice/2">${Art.book('#ffc08a', '#ff6b4a')}<h3>Part 2</h3><p>One cue card. Prepare quietly, then speak at length.</p><div class="t"><span>${E.prep} s prep</span><span>${E.p2} s speaking</span><span>${BANK[2].length} cards</span></div></a>
+          <a class="part p3c" href="#/practice/3">${Art.trophy()}<h3>Part 3</h3><p>Abstract discussion: opinions, causes and comparisons.</p><div class="t"><span>${E.p3} s per answer</span><span>${BANK[3].length} questions</span></div></a>
+        </div>
+        <h2>Practice modes</h2><div class="modes">
+          <a href="#/topics">${Art.icon('grid')}Topic-based<small>Pick a theme and practise all three parts</small></a>
+          <a href="#/random">${Art.icon('shuffle')}Random<small>Mixed questions, new ones first</small></a>
+          <a href="#/practice/1">${Art.icon('chart')}By difficulty<small>Easy, intermediate or advanced</small></a>
+          <a href="#/weak">${Art.icon('target')}Weakness-based<small>Questions you flagged or cut short</small></a>
+          <a href="#/daily">${Art.icon('flame')}Daily challenge<small>Six fresh questions, the same for everyone today</small></a>
+        </div>`;
+      return;
+    }
     let part = Number(presetPart) || 1;
-    app.innerHTML = `<h1>Part by part</h1><div class="card"><div class="row">
+    app.innerHTML = `${ph('c' + (part === 1 ? 1 : part === 2 ? 3 : 4), 'Part ' + part + ' practice', part === 2 ? `${E.prep} seconds to prepare, ${E.p2} seconds to speak.` : `${part === 1 ? E.p1 : E.p3} seconds per answer.`, part === 2 ? Art.book('#ffc08a', '#ff6b4a') : part === 1 ? Art.headphones() : Art.trophy())}<p><a href="#/practice">All parts</a></p><div class="card"><div class="row">
       <label>Part<select id="part">${opts(PARTS, part)}</select></label>
       <label>Topic<select id="topic"></select></label>
       <label>Difficulty<select id="level">${opts([['', 'Any'], ['Easy', 'Easy'], ['Intermediate', 'Intermediate'], ['Advanced', 'Advanced']])}</select></label>
@@ -100,8 +157,8 @@
   }
 
   function exam() {
-    app.innerHTML = `<h1>Full speaking test</h1><div class="card">
-      <p>About 11 to 14 minutes, in the order of the real test.</p>
+    app.innerHTML = `${ph('c2', 'Full mock exam', 'A calm, distraction-free test from welcome to review.', Art.trophy())}<div class="card">
+      <p>Up to about 20 minutes, in the order of the real test. Standard timing is fixed.</p>
       <ul><li><b>Part 1:</b> 12 questions on three familiar topics, ${Session.EXAM.p1} seconds each.</li><li><b>Part 2:</b> one cue card, 1 minute to prepare and 2 minutes to speak.</li><li><b>Part 3:</b> 5 discussion questions linked to your cue card, ${Session.EXAM.p3} seconds each.</li></ul>
       <p class="soft">The timer cannot be paused. Find a quiet room and use headphones if you can, so the examiner's voice is not recorded.</p>
       <button id="go">Prepare the test</button></div>`;
@@ -109,7 +166,7 @@
   }
 
   function random() {
-    app.innerHTML = `<h1>Random practice</h1><div class="card"><div class="row">
+    app.innerHTML = `${ph('c5', 'Random practice', 'Mixed questions. The ones you have never answered come first.', Art.icon('shuffle', 56))}<div class="card"><div class="row">
       ${PARTS.map(([v, t]) => `<label class="inline"><input type="checkbox" name="p" value="${v}" checked>${t}</label>`).join('')}
       <label>Questions<input type="number" id="count" value="8" min="1" max="50"></label></div>
       <p class="soft">Questions you have never answered come first.</p><button id="go">Start</button> <span id="msg" class="soft"></span></div>`;
@@ -125,20 +182,54 @@
     };
   }
 
-  function topicsView() {
-    app.innerHTML = `<h1>By topic</h1>${PARTS.map(([p, name]) => `<h2>${name}</h2><div class="grid">${topics(p).map((t, i) => `<div class="card"><h3>${esc(t)}</h3><p class="soft">${BANK[p].filter(q => q.topic === t).length} questions</p><button class="small" data-p="${p}" data-i="${i}">Practise all</button> <a class="btn small ghost" href="#/practice/${p}/${encodeURIComponent(t)}">Browse</a></div>`).join('')}</div>`).join('')}`;
-    app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
-      const p = Number(b.dataset.p), t = topics(p)[b.dataset.i];
-      Session.start(BANK[p].filter(q => q.topic === t), { mode: 'topic', title: `Part ${p}: ${t}` });
-    });
+  const CATS = [
+    { k: 'tech', name: 'Technology and AI', c: ['#4b2fd0', '#12a8c9'], re: /technolog|phones|social media|media|digital/i, vocab: ['Technology', 'Media and Entertainment'] },
+    { k: 'env', name: 'Environment and Climate', c: ['#0f7a5c', '#2a8fe8'], re: /environment|weather|animals|gardens|nature|noise/i, vocab: ['Environment and Nature', 'Weather and Seasons'] },
+    { k: 'urban', name: 'Urbanization and Transport', c: ['#2a4fc0', '#7957ff'], re: /transport|hometown|accommodation|public places|urban|travel|neighbo|places/i, vocab: ['Hometown and Places', 'Transport and Cities', 'Housing and Home', 'Travel and Holidays'] },
+    { k: 'edu', name: 'Education', c: ['#d8693b', '#c93a7a'], re: /educat|work and stud|books|learning|language|memory|time management|work and amb|employment/i, vocab: ['Education and Learning', 'Work and Study'] },
+    { k: 'society', name: 'Society and Government', c: ['#5b2fe0', '#a24dd8'], re: /society|government|volunteer|culture|generations|economics|money|globali|festivals|celebrations|museums|relationships|family|friend|gifts|teamwork/i, vocab: ['Society and Government', 'Culture and Traditions', 'Family and Friends', 'Money and Shopping'] },
+    { k: 'sci', name: 'Science and Innovation', c: ['#0f4a8a', '#48ddf5'], re: /science|health|sleep|fitness|psychology|wellbeing|games/i, vocab: ['Science and Innovation', 'Health and Fitness'] },
+    { k: 'talk', name: 'Giving Opinions and Linking Ideas', c: ['#e0568a', '#ff8a3d'], re: /decisions|plans|achievements|experiences|situations|people|objects|events|memories|future|childhood|daily routine/i, vocab: ['Giving Opinions and Linking Ideas', 'Feelings and Personality'] },
+    { k: 'life', name: 'Everyday Life', c: ['#3b6fe0', '#1fa8c9'], re: /./, vocab: ['Food and Cooking', 'Hobbies and Free Time'] }
+  ];
+  async function topicsView() {
+    const attempts = await Store.all('attempts'), done = new Set(attempts.map(x => x.qid));
+    const cats = CATS.map(c => ({ ...c, topics: {} }));
+    [1, 2, 3].forEach(p => topics(p).forEach(t => { const c = cats.find(x => x.re.test(t)); (c.topics[t] = c.topics[t] || []).push(p); }));
+    app.innerHTML = `${ph('c1', 'Topic library', 'Every question grouped into themes, with the vocabulary you need for each.', Art.book())}
+      <div class="cats">${cats.map((c, i) => {
+        const names = Object.keys(c.topics), qs = ALL.filter(q => q.part < 4 && names.includes(q.topic)), got = qs.filter(q => done.has(q.id)).length;
+        const words = VOCAB.filter(v => c.vocab.includes(v.topic)), chips = words.filter((_, j) => j % Math.ceil(words.length / 4) === 0).slice(0, 4);
+        return `<article class="cat">${Art.scene(c.k, c.c[0], c.c[1])}<div class="bd"><h3>${c.name}</h3>
+          <div class="nums"><span><b>${qs.length}</b> questions</span><span><b>${words.length}</b> phrases</span><span><b>${names.length}</b> topics</span></div>
+          <div class="meter" title="${got} answered"><i style="width:${qs.length ? got / qs.length * 100 : 0}%"></i></div>
+          <div class="chips">${chips.map(w => `<span class="chip">${esc(w.term)}</span>`).join('')}</div>
+          <div class="acts">${[1, 2, 3].map(p => `<button class="small" data-c="${i}" data-p="${p}">Part ${p}</button>`).join('')}<a class="btn small ghost" href="#/vocabulary/${encodeURIComponent(c.vocab[0])}">Vocabulary</a></div>
+          <details><summary class="soft">All ${names.length} topics</summary><div class="chips" style="margin-top:8px">${names.map(t => c.topics[t].map(p => `<button class="small ghost" data-t="${esc(t)}" data-p="${p}">${esc(t)} P${p}</button>`).join('')).join('')}</div></details></div></article>`; }).join('')}</div>`;
+    app.onclick = async e => {
+      const b = e.target.closest('button[data-p]'); if (!b) return;
+      const p = Number(b.dataset.p);
+      if (b.dataset.t) return Session.start(BANK[p].filter(q => q.topic === b.dataset.t), { mode: 'topic', title: `Part ${p}: ${b.dataset.t}` });
+      const c = cats[b.dataset.c], pool = BANK[p].filter(q => Object.keys(c.topics).includes(q.topic));
+      Session.start(await fresh(pool, p === 2 ? 2 : 8), { mode: 'topic', title: `${c.name}: Part ${p}` });
+    };
   }
 
   // A question stays on the list while its most recent attempt is flagged or incomplete.
   async function weak() {
-    const latest = new Map();
-    (await Store.all('attempts')).sort((a, b) => a.at - b.at).forEach(a => latest.set(a.qid, a));
+    const all = (await Store.all('attempts')).sort((a, b) => a.at - b.at), latest = new Map();
+    all.forEach(a => latest.set(a.qid, a));
     const bad = [...latest.values()].filter(a => (a.flagged || a.incomplete) && BYID.has(a.qid)).reverse();
-    app.innerHTML = `<h1>Weak spots</h1>${bad.length ? `<p><button id="all">Practise all ${bad.length}</button></p><ul class="list card">${bad.map(a => `<li><span>${esc(a.question)}<br><span class="soft">${partName(a.part)}, ${a.flagged ? 'marked difficult' : 'incomplete'}</span></span><button class="small ghost" data-q="${a.qid}">Retry</button></li>`).join('')}</ul>` : '<div class="card">Nothing to revisit. When you review an answer, tick “Difficult” and it will appear here.</div>'}`;
+    const crit = Analysis.CRITERIA.map(c => { const v = all.map(a => Number(a.bands && a.bands[c.key])).filter(n => n >= 1); const probs = {}; c.checks.forEach((t, i) => { const n = all.filter(a => a.checks && a.checks[c.key + i]).length; if (n) probs[t] = n; }); return { ...c, avg: v.length ? v.reduce((x, y) => x + y, 0) / v.length : null, n: v.length, probs: Object.entries(probs).sort((x, y) => y[1] - x[1]) }; });
+    const rated = crit.filter(c => c.avg != null), lowest = [...rated].sort((x, y) => x.avg - y.avg)[0];
+    const FIX = { fc: ['Use more linking phrases and finish every answer with a reason or an example.', '#/vocabulary/Giving%20Opinions%20and%20Linking%20Ideas', 'Linking phrases'], lr: ['Learn two or three phrases from one topic each day and use them in your next answer.', '#/vocabulary', 'Vocabulary lab'], gr: ['Choose one structure and use it three times in your next session.', '#/vocabulary', 'Grammar for speaking'], pr: ['Record yourself, listen back, and repeat the words that sounded unclear.', '#/mic', 'Mic test'] };
+    const series = f => { const by = new Map(); all.forEach(a => { const v = f(a); if (v != null) { const k = a.sessionId; (by.get(k) || by.set(k, { at: a.at, v: [] }).get(k)).v.push(v); } }); return [...by.values()].map(x => ({ at: x.at, v: Math.round(x.v.reduce((p, q) => p + q, 0) / x.v.length * 10) / 10 })).slice(-20); };
+    app.innerHTML = `${ph('c4', 'Improvement centre', 'Your own ratings and flags, turned into a plan. Nothing here is invented: it appears when you rate your answers.', Art.trophy())}
+      <div class="grid">${crit.map(c => `<div class="card"><h3>${c.name}</h3>${c.avg != null ? `<p style="font:700 2.2rem/1 var(--display);margin:.1em 0">${(Math.round(c.avg * 10) / 10).toFixed(1)}</p><div class="meter"><i style="width:${c.avg / 9 * 100}%"></i></div><p class="soft">Average of ${c.n} self-ratings</p>` : '<p class="soft">Not rated yet. Rate this criterion after an answer.</p>'}
+        ${c.probs.length ? `<p class="soft" style="margin:0"><b>Most ticked:</b> ${esc(c.probs[0][0])} (${c.probs[0][1]})</p>` : ''}</div>`).join('')}</div>
+      ${lowest ? `<div class="card" style="margin-top:16px"><h3>Where to focus</h3><p>Your lowest self-rating is <b>${lowest.name}</b>. ${FIX[lowest.key][0]} <a href="${FIX[lowest.key][1]}">${FIX[lowest.key][2]}</a></p></div>` : ''}
+      <div class="grid" style="margin-top:16px">${chart('Self-rated band over time', series(a => Analysis.selfBand(a.bands)), 1, 9)}${chart('Words per minute', series(a => Analysis.measures(a.transcript, a.duration).wpm), 0, 220)}</div>
+      <h2>Flagged answers</h2>${bad.length ? `<p><button id="all">Practise all ${bad.length}</button></p><ul class="list card">${bad.map(a => `<li><span>${esc(a.question)}<br><span class="soft">${partName(a.part)}, ${esc(a.topic)}${a.incomplete ? ', incomplete' : ''}</span></span><button class="small ghost" data-q="${a.qid}">Practise</button></li>`).join('')}</ul>` : `<div class="card">${Art.empty('Nothing flagged. Tick "Difficult, revisit" when reviewing an answer and it will wait here.')}</div>`}`;
     const go = ids => Session.start(ids.map(i => BYID.get(i)), { mode: 'weakness', title: 'Weak spot practice' });
     if (bad.length) $('all').onclick = () => go(bad.map(a => a.qid));
     app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => go([b.dataset.q]));
@@ -220,7 +311,7 @@
     const words = list.reduce((s, a) => s + Analysis.words(a.transcript).length, 0);
     const timed = list.filter(a => Analysis.words(a.transcript).length);
     const secs = timed.reduce((s, a) => s + a.duration, 0);
-    app.innerHTML = `<h1>Session summary</h1><p class="soft">${esc(session?.title || '')}</p>
+    app.innerHTML = `${ph('c5', 'Session summary', esc(session?.title || ''), Art.trophy())}
       <div class="card stats"><div><b>${list.length}</b>answers</div><div><b>${Math.round(list.reduce((s, a) => s + a.duration, 0))} s</b>speaking</div><div><b>${words}</b>words</div><div><b>${secs >= 3 ? Math.round(words / secs * 60) : '–'}</b>words per minute</div></div>
       <p>Listen to each answer, correct the transcript, then tick what went wrong.</p><p><button id="dl" class="ghost">Download the full script</button></p><div id="cards"></div>`;
     $('dl').onclick = async () => {
@@ -251,52 +342,25 @@
     const count = {};
     attempts.forEach(a => Analysis.CRITERIA.forEach(c => c.checks.forEach((t, i) => { if (a.checks[c.key + i]) count[t] = (count[t] || 0) + 1; })));
     const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    app.innerHTML = `<h1>History and progress</h1>${stats(attempts)}
+    app.innerHTML = `${ph('c5', 'Practice history', 'Every session, with dates, length, parts and your own ratings.', Art.icon('clock', 56))}${stats(attempts)}
       <div class="grid">${chart('Self-rated band', series(a => Analysis.selfBand(a.bands)), 1, 9)}${chart('Words per minute', series(a => Analysis.measures(a.transcript, a.duration).wpm), 0, 220)}</div>
       <h2>Your most frequent problems</h2><div class="card">${top.length ? `<ul>${top.map(t => `<li>${t[0]} (${t[1]})</li>`).join('')}</ul>` : '<span class="soft">Tick problems in your self-evaluations to see patterns here.</span>'}</div>
-      <h2>Sessions</h2>${sessions.length ? `<ul class="list card">${sessions.map(s => `<li><span>${esc(s.title)}<br><span class="soft">${new Date(s.at).toLocaleString()}, ${s.list.length} answers</span></span><a class="btn small ghost" href="#/summary/${s.id}">Review</a></li>`).join('')}</ul>` : '<div class="card">No sessions yet. <a href="#/exam">Take a speaking test</a> or <a href="#/practice">practise one part</a>.</div>'}`;
-  }
-
-  async function settings() {
-    const s = Store.settings();
-    const num = (k, t) => `<label>${t}<input type="number" id="${k}" min="5" max="600" value="${s[k]}"></label>`;
-    const box = (k, t) => `<p><label class="inline"><input type="checkbox" id="${k}" ${s[k] ? 'checked' : ''}>${t}</label></p>`;
-    app.innerHTML = `<h1>Settings</h1><div class="card"><h3>Practice timing in seconds</h3><p class="soft">The full speaking test always uses standard timing.</p>
-      <div class="row">${num('p1', 'Part 1 answer')}${num('prep', 'Part 2 preparation')}${num('p2', 'Part 2 speaking')}${num('p3', 'Part 3 answer')}</div></div>
-      <div class="card"><h3>Examiner voice</h3>${box('voice', 'Read questions aloud')}
-      <div class="row"><label>Voice<select id="voiceName"></select></label><label>Speed<select id="rate">${opts([[0.85, 'Slow'], [0.95, 'Natural'], [1.05, 'Brisk']], s.rate)}</select></label><button id="hear" class="ghost">Hear it</button></div>
-      <p class="soft">Recorded examiner audio is used when the site has it. The list above is the backup voice from your device. Microsoft Edge has the most human ones (names with “Natural”). In Chrome, try “Google UK English Female”.</p></div>
-      <div class="card">${box('record', 'Save audio recordings')}${box('transcribe', 'Write a script of my answers')}<p class="soft">Some Android phones cannot do both at once. If the script stays empty, run the <a href="#/mic">mic test</a>.</p>${box('pauseReview', 'In practice, stop after each answer so I can review it')}
-      <label>Transcript accent<select id="lang">${opts([['en-GB', 'British English'], ['en-US', 'American English'], ['en-AU', 'Australian English'], ['en-IN', 'Indian English']], s.lang)}</select></label></div>
-      <p class="row"><button id="reset" class="ghost">Restore defaults</button><button id="export" class="ghost">Export history (no audio)</button><button id="wipe" class="danger">Delete all my data</button></p>
-      <p class="soft">${Cloud.user ? 'Your progress is saved in your account.' : 'Without an account, everything stays in this browser only.'}</p>`;
-    const fillVoices = () => { const list = Voice.list(); if ($('voiceName')) $('voiceName').innerHTML = opts([['', 'Best available' + (list[0] ? ' (' + list[0].name + ')' : '')], ...list.map(v => [v.name, v.name + ' · ' + v.lang])], Store.settings().voiceName); };
-    fillVoices(); Voice.onChange(fillVoices);
-    $('hear').onclick = () => { Voice.unlock(); Voice.speak([PHRASES.hello]); };
-    app.onchange = e => {
-      const k = e.target.id;
-      if (!(k in Store.DEFAULTS)) return;
-      const v = e.target.type === 'checkbox' ? e.target.checked : e.target.type === 'number' ? Math.min(600, Math.max(5, Number(e.target.value) || Store.DEFAULTS[k])) : e.target.value;
-      if (e.target.type === 'number') e.target.value = v;
-      Store.saveSettings({ ...Store.settings(), [k]: k === 'rate' ? Number(v) : v });
-    };
-    $('reset').onclick = () => { Store.saveSettings(Store.DEFAULTS); settings(); };
-    $('export').onclick = async () => {
-      const data = JSON.stringify({ sessions: await Store.all('sessions'), attempts: await Store.all('attempts') }, null, 1);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = 'ielts-history.json'; a.click();
-    };
-    $('wipe').onclick = async () => { if (confirm('Delete every recording and all history? This cannot be undone.')) { await Store.clear(); location.hash = '#/'; } };
+      <h2>Timeline</h2>${sessions.length ? `<ol class="tl">${sessions.map(s => { const secs = Math.round(s.list.reduce((x, y) => x + y.duration, 0)), parts = [...new Set(s.list.map(x => x.part))].sort().map(partName).join(', '), bd = bandAvg(s.list), rec = s.list.filter(x => x.hasAudio).length;
+        return `<li><div class="card" style="margin:0"><p style="margin:0 0 4px"><span class="tag">${s.mode === 'exam' ? 'Mock exam' : s.mode === 'free' ? 'Free speech' : 'Practice'}</span><span class="soft">${new Date(s.at).toLocaleString()}</span></p><h3 style="margin:0">${esc(s.title)}</h3>
+        <p class="soft" style="margin:.3em 0 .6em">${parts}, ${s.list.length} answers, ${Math.floor(secs / 60)} min ${secs % 60} s, ${bd ? 'self band ' + bd : 'not rated'}, ${rec ? rec + ' recordings' : 'no recordings'}</p><a class="btn small ghost" href="#/summary/${s.id}">Review</a></div></li>`; }).join('')}</ol>` : `<div class="card">${Art.empty('No sessions yet.')}<p style="text-align:center"><a href="#/exam">Take a mock exam</a> or <a href="#/practice">practise one part</a>.</p></div>`}`;
   }
 
   function micTest() {
-    app.innerHTML = `<h1>Mic test</h1><div class="card"><p>Press the button, say a sentence in English, and wait six seconds.</p><button id="t">Test my microphone</button>
-      <div class="script"><b>Script</b><div id="tw"></div></div><div id="out"></div></div>
-      <div class="card"><p class="soft">Page address type: <b>${esc(location.protocol)}</b>. Secure: <b>${window.isSecureContext ? 'yes' : 'no'}</b>. Recording supported: <b>${Mic.canRecord ? 'yes' : 'no'}</b>. Script supported: <b>${Mic.canTranscribe ? 'yes' : 'no'}</b>.</p></div>`;
+    app.innerHTML = `${ph('c2', 'Mic test', 'Check that you can be heard before an exam. Takes ten seconds.', '')}<div class="card"><div class="micstage" id="stage">${Art.mic()}<div>
+      <h3>Say a sentence in English</h3><p class="soft">Press the button and speak for six seconds. Then play it back.</p><div id="mstate"><span class="tag">Ready</span></div>
+      <p style="margin:10px 0">${Art.wave()}</p><button id="t">Test my microphone</button>
+      <div class="script"><b>Script</b><div id="tw"></div></div><div id="out"></div></div></div></div>
+      <div class="card"><h3>If it does not work</h3><ul class="soft"><li>Click the lock or microphone icon in the address bar and set Microphone to Allow.</li><li>On a phone, check that the browser is allowed to use the microphone in system settings.</li><li>Close other apps that use the microphone, such as calls.</li></ul>
+      <p class="soft">Page type: <b>${esc(location.protocol)}</b>. Secure: <b>${window.isSecureContext ? 'yes' : 'no'}</b>. Recording supported: <b>${Mic.canRecord ? 'yes' : 'no'}</b>.</p></div>`;
     $('t').onclick = async () => {
       const btn = $('t'), out = $('out'), s = Store.settings();
-      btn.disabled = true; out.textContent = 'Listening…'; $('tw').textContent = '';
-      if (s.record && !await Mic.request()) { out.textContent = 'Microphone ' + Mic.status + '.'; btn.disabled = false; return; }
+      btn.disabled = true; out.textContent = ''; $('tw').textContent = ''; $('stage').classList.add('live'); $('mstate').innerHTML = '<span class="tag red">Listening</span>';
+      if (s.record && !await Mic.request()) { out.innerHTML = '<p class="tag red">Microphone ' + esc(Mic.status) + '</p>'; $('stage').classList.remove('live'); $('mstate').innerHTML = '<span class="tag red">No access</span>'; btn.disabled = false; return; }
       const server = location.protocol.startsWith('http') && s.record && s.transcribe;
       const take = new Take({ transcribe: s.transcribe && !server, lang: s.lang, onText: t => { if ($('tw')) $('tw').textContent = t; } });
       take.start();
@@ -308,8 +372,8 @@
         catch (e) { r.tStatus = 'failed'; r.tError = e.message; }
       }
       if (!out.isConnected) return;
-      btn.disabled = false;
-      out.innerHTML = `<p>Audio: <b>${r.blob ? 'recorded. Play it and check you can hear yourself' : s.record ? 'nothing was recorded' : 'turned off in Settings'}</b></p><p>Script: <b>${esc(r.transcript ? 'working' : r.tStatus + (r.tError ? ' (' + r.tError + ')' : ''))}</b></p>`;
+      btn.disabled = false; $('stage').classList.remove('live'); $('mstate').innerHTML = r.blob ? '<span class="tag" style="background:#3fd68f33">Microphone works</span>' : '<span class="tag red">Nothing recorded</span>';
+      out.innerHTML = `<p>Audio: <b>${r.blob ? 'recorded. Play it and check you can hear yourself' : s.record ? 'nothing was recorded' : 'turned off'}</b></p><p>Script: <b>${esc(r.transcript ? 'working' : r.tStatus + (r.tError ? ' (' + r.tError + ')' : ''))}</b></p>`;
       $('tw').textContent = r.transcript;
       if (r.blob) { const url = URL.createObjectURL(r.blob); urls.push(url); out.insertAdjacentHTML('beforeend', `<audio controls src="${url}"></audio>`); }
     };
@@ -337,17 +401,18 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, settings, summary, vocabulary: Learning.vocabPage, profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, weak, history, summary, daily, vocabulary: Learning.vocabPage, reading: Learning.readingPage, profile: Learning.profilePage };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
     if (name === 'session' && Session.active) { app.onchange = null; return mark(name); }
     if (Session.active) Session.leave();
     chain = chain.then(async () => {
-      app.onchange = null;
+      app.onchange = null; app.onclick = null;
       urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
       mark(name);
       await (ROUTES[name] || home)(...args);
+      if (window.countUp) countUp(app);
       window.scrollTo(0, 0);
     }).catch(e => { console.error(e); app.innerHTML = '<div class="card alert">This screen could not load. Reload the page and try again.</div>'; });
   }
