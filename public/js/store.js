@@ -33,8 +33,9 @@
   Store.del = async (s, id) => { mem[s].delete(id); await run(s, 'readwrite', o => o.delete(id)); };
   Store.clear = async () => { for (const s of STORES) { mem[s].clear(); await run(s, 'readwrite', o => o.clear()); } };
 
-  const DEFAULTS = { p1: 20, prep: 60, p2: 120, p3: 35, voice: true, voiceName: '', rate: 0.95, lang: 'en-GB', transcribe: true, record: true, pauseReview: false };
-  Store.settings = () => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('ism-settings') || '{}') }; } catch (e) { return { ...DEFAULTS }; } };
+  const FIXED = { p1: 60, prep: 60, p2: 120, p3: 30 }; // standard IELTS timing, not changeable
+  const DEFAULTS = { ...FIXED, voice: true, voiceName: '', rate: 0.95, lang: 'en-GB', transcribe: true, record: true, pauseReview: false };
+  Store.settings = () => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('ism-settings') || '{}'), ...FIXED }; } catch (e) { return { ...DEFAULTS }; } };
   Store.saveSettings = s => { try { localStorage.setItem('ism-settings', JSON.stringify(s)); } catch (e) {} };
   Store.DEFAULTS = DEFAULTS;
   window.Store = Store;
