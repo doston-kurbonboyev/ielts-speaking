@@ -1,7 +1,7 @@
 /* Reading Room: searchable articles, paragraph highlights and synced personal notes. */
 (function(){
  const app=()=>document.getElementById('app'),esc=Session.esc;
- const profile=async()=>{const p=await Store.get('learning','profile')||{id:'profile'};p.notes=p.notes||[];p.highlights=p.highlights||{};p.reading=p.reading||[];return p};
+ const profile=async()=>{const p=Store.cleanProfile(await Store.get('learning','profile')||{id:'profile'});return p};
  const save=async p=>Store.put('learning',{...p,id:'profile',updated:Date.now()});
  const levels=['Intermediate','Advanced','Master'];
  const topics=[...new Set(READING_ARTICLES.map(a=>a.topic))].sort();

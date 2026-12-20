@@ -18,7 +18,7 @@
 
   // ---- saved progress (inside the learning profile, so it syncs with the account) ----
   const getP = async () => {
-    const p = (await Store.get('learning', 'profile')) || { id: 'profile' };
+    const p = Store.cleanProfile((await Store.get('learning', 'profile')) || { id: 'profile' });
     const q = p.pron = p.pron || {};
     q.log = q.log || []; q.hard = q.hard || {}; q.pairs = q.pairs || { right: 0, total: 0 }; q.confused = q.confused || {};
     return p;

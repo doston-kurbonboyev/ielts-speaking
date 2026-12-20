@@ -4,7 +4,7 @@
   const app = () => document.getElementById('app');
   const $ = id => document.getElementById(id);
   const getP = async () => {
-    const p = (await Store.get('learning', 'profile')) || { id: 'profile' };
+    const p = Store.cleanProfile((await Store.get('learning', 'profile')) || { id: 'profile' });
     p.learned = p.learned || []; p.saved = p.saved || []; p.goal = p.goal || 5; p.myWords = p.myWords || []; p.notes = p.notes || []; p.reading = p.reading || []; p.highlights = p.highlights || {};
     return p;
   };

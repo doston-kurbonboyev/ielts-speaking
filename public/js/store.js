@@ -38,5 +38,23 @@
   Store.settings = () => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('ism-settings') || '{}'), ...FIXED }; } catch (e) { return { ...DEFAULTS }; } };
   Store.saveSettings = s => { try { localStorage.setItem('ism-settings', JSON.stringify(s)); } catch (e) {} };
   Store.DEFAULTS = DEFAULTS;
+  // Saved profiles come from several app versions. Repair any field with the wrong shape instead of crashing.
+  Store.cleanProfile = p => {
+    p = p && typeof p === 'object' ? p : { id: 'profile' };
+    const arr = v => Array.isArray(v) ? v : [];
+    p.learned = arr(p.learned); p.saved = arr(p.saved); p.myWords = arr(p.myWords);
+    p.reading = Array.isArray(p.reading) ? p.reading.filter(x => typeof x === 'string') : (p.reading && typeof p.reading === 'object' ? Object.keys(p.reading) : []);
+    if (Array.isArray(p.notes)) p.notes = p.notes.filter(n => n && typeof n === 'object' && n.articleId);
+    else if (p.notes && typeof p.notes === 'object') p.notes = Object.entries(p.notes).filter(([, t]) => typeof t === 'string' && t.trim()).map(([id, text]) => ({ id: 'note-' + id, articleId: id, title: id, text, updated: Date.now() }));
+    else p.notes = [];
+    p.highlights = p.highlights && typeof p.highlights === 'object' && !Array.isArray(p.highlights) ? p.highlights : {};
+    p.goal = Number(p.goal) > 0 ? Number(p.goal) : 5;
+    if (p.pron && typeof p.pron === 'object') {
+      const q = p.pron; q.log = arr(q.log); q.hard = q.hard && typeof q.hard === 'object' && !Array.isArray(q.hard) ? q.hard : {};
+      q.pairs = q.pairs && typeof q.pairs === 'object' ? { right: Number(q.pairs.right) || 0, total: Number(q.pairs.total) || 0 } : { right: 0, total: 0 };
+      q.confused = q.confused && typeof q.confused === 'object' && !Array.isArray(q.confused) ? q.confused : {};
+    } else p.pron = undefined;
+    return p;
+  };
   window.Store = Store;
 })();

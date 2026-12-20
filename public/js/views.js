@@ -34,7 +34,7 @@
 
   const ph = (cls, title, text, art) => `<section class="ph ${cls}"><div><h1>${title}</h1><p>${text}</p></div>${art || ''}</section>`;
   const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-  const getP = async () => (await Store.get('learning', 'profile')) || { id: 'profile' };
+  const getP = async () => Store.cleanProfile((await Store.get('learning', 'profile')) || { id: 'profile' });
   const timeAgo = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
 
   async function home() {
