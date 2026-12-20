@@ -211,6 +211,51 @@ async function assessExam(req, env, user) {
     return json({assessment,model:ASSESSMENT_MODEL});
   } catch(e) { console.error('AI exam assessment failed',e); return fail(503,'The full exam report could not be generated. Please try again.'); }
 }
+const DAILY_PRON = 40;
+const PRON_SYSTEM = `You are a warm, practical English pronunciation coach for IELTS students.
+You can NOT hear audio. You only receive the TARGET text, what an automatic speech recogniser HEARD, and the words it did not match.
+Be honest about this: infer likely trouble spots from the mismatches and from typical learner patterns, say "likely" or "may", and never claim to have heard the student.
+Never give scores, bands or percentages. Keep every field short, concrete and kind.
+Answer with ONE JSON object and nothing else:
+{"summary":"1-2 sentences","focus":[{"word":"target word","likely_issue":"what probably went wrong","how_to_fix":"mouth/tongue/lips/stress advice in plain words"}],"drill_sentences":["3 short practice sentences reusing the problem sounds"],"tip":"one habit for tomorrow"}
+Use at most 3 focus items. If nothing was missed, congratulate and give a harder challenge in drill_sentences with an empty focus array.`;
+const PRON_ASK = `You are a warm English pronunciation coach for IELTS students. Answer the student's pronunciation question in under 120 words, in simple English, with one example and one tiny exercise. You cannot hear audio, so do not judge their voice. If the question is not about English pronunciation, politely steer back to it. Plain text only.`;
+const textOf = result => {
+  const parts = [];
+  if (typeof result?.response === 'string') parts.push(result.response);
+  if (typeof result?.output_text === 'string') parts.push(result.output_text);
+  if (typeof result?.choices?.[0]?.message?.content === 'string') parts.push(result.choices[0].message.content);
+  if (Array.isArray(result?.output)) for (const it of result.output) { if (typeof it?.text === 'string') parts.push(it.text); if (Array.isArray(it?.content)) for (const c of it.content) if (typeof c?.text === 'string') parts.push(c.text); }
+  return parts.find(v => v.trim())?.trim() || '';
+};
+async function pronCoach(req, env, user) {
+  let input; try { input = await req.json(); } catch { return fail(400, 'Invalid request.'); }
+  if (!env.AI) return fail(503, 'The AI coach is not configured on this Worker.');
+  const clip = (v, n) => String(v || '').trim().slice(0, n);
+  const ask = clip(input?.ask, 400), target = clip(input?.target, 600), heard = clip(input?.heard, 600);
+  const missed = Array.isArray(input?.missed) ? input.missed.slice(0, 12).map(w => clip(w, 30)).filter(Boolean) : [];
+  if (!ask && !target) return fail(400, 'Nothing to coach yet.');
+  const day = new Date().toISOString().slice(0, 10), key = 'pron:' + user;
+  const cur = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(key, day).first();
+  if ((cur?.n || 0) >= DAILY_PRON) return fail(429, 'You have reached the daily AI coach limit. Try again tomorrow.');
+  try {
+    let out;
+    if (ask) {
+      const r = await env.AI.run(ASSESSMENT_MODEL, { messages: [{ role: 'system', content: PRON_ASK }, { role: 'user', content: ask }], max_tokens: 500, temperature: 0.3 });
+      const answer = textOf(r); if (!answer) throw new Error('empty');
+      out = { answer };
+    } else {
+      const user_ = `Exercise: ${clip(input?.mode, 40) || 'read aloud'}\nTARGET: ${target}\nHEARD: ${heard || '(nothing recognised)'}\nNOT MATCHED: ${missed.join(', ') || '(none)'}`;
+      const r = await env.AI.run(ASSESSMENT_MODEL, { messages: [{ role: 'system', content: PRON_SYSTEM }, { role: 'user', content: user_ }], max_tokens: 900, temperature: 0.3 });
+      const raw = textOf(r).replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''), a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+      if (a < 0 || b <= a) throw new Error('no json');
+      const c = JSON.parse(raw.slice(a, b + 1));
+      out = { coach: { summary: clip(c.summary, 400), focus: (Array.isArray(c.focus) ? c.focus : []).slice(0, 3).map(f => ({ word: clip(f.word, 40), likely_issue: clip(f.likely_issue, 240), how_to_fix: clip(f.how_to_fix, 300) })), drill_sentences: (Array.isArray(c.drill_sentences) ? c.drill_sentences : []).slice(0, 3).map(x => clip(x, 160)), tip: clip(c.tip, 240) } };
+    }
+    await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(key, day).run();
+    return json(out);
+  } catch (e) { console.error('Pronunciation coach failed', e); return fail(503, 'The coach could not answer right now. Please try again.'); }
+}
 async function api(req, env, path, ctx) {
   const db = env.DB, method = req.method;
   if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); try { await db.prepare('ALTER TABLE users ADD COLUMN display_name TEXT').run(); } catch (e) { /* Column already exists on upgraded or newly initialized databases. */ } ready = true; }
@@ -231,6 +276,7 @@ async function api(req, env, path, ctx) {
   }
   if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
   if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
+  if (path === '/api/pron-coach' && method === 'POST') return pronCoach(req, env, user);
   if (path === '/api/sync' && method === 'GET') {
     const { results } = await db.prepare('SELECT store, data FROM items WHERE user = ?').bind(user).all();
     const out = { sessions: [], attempts: [], learning: [] };
