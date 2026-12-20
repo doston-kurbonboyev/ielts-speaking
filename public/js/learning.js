@@ -83,7 +83,6 @@
   const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const f1 = n => n == null ? '—' : (Math.round(n * 10) / 10).toString();
   const day = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
-  const bandOf = a => Analysis.selfBand(a.bands);
   const AVATARS = [['Explorer', () => Art.explorer()], ['Microphone', () => Art.mic()], ['Headphones', () => Art.headphones()], ['Book', () => Art.book()]];
 
   async function profilePage() {
@@ -92,15 +91,14 @@
     const sessions = await Store.all('sessions');
     const words = a => Analysis.words(a.transcript).length;
     const secs = all.reduce((s, a) => s + a.duration, 0);
-    const wpms = all.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean), bands = all.map(bandOf).filter(Boolean);
+    const wpms = all.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean);
     const days = new Set(all.map(a => day(a.at)));
     let streak = 0; for (let d = new Date(); ; d.setDate(d.getDate() - 1)) { if (days.has(day(d))) streak++; else if (streak || day(d) !== day(new Date())) break; }
     const today = all.filter(a => day(a.at) === day(Date.now())).length;
     const group = fn => { const m = {}; all.forEach(a => (m[fn(a)] = m[fn(a)] || []).push(a)); return Object.entries(m); };
-    const row = (name, list) => { const w = list.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean), b = list.map(bandOf).filter(Boolean);
-      return `<tr><th scope="row">${esc(name)}</th><td>${list.length}</td><td>${Math.round(list.reduce((s, a) => s + a.duration, 0) / 60)} min</td><td>${f1(avg(w))}</td><td>${f1(avg(b))}</td></tr>`; };
-    const table = (title, rows) => rows.length ? `<div class="card"><h3>${title}</h3><div class="scroll"><table class="ptable"><thead><tr><th></th><th>Answers</th><th>Spoken</th><th>Words/min</th><th>Self band</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>` : '';
-    const skills = Analysis.CRITERIA.map(c => { const v = all.map(a => Number(a.bands && a.bands[c.key])).filter(n => n >= 1); return { name: c.name, v: avg(v) }; });
+    const row = (name, list) => { const w = list.map(a => Analysis.measures(a.transcript, a.duration).wpm).filter(Boolean);
+      return `<tr><th scope="row">${esc(name)}</th><td>${list.length}</td><td>${Math.round(list.reduce((s, a) => s + a.duration, 0) / 60)} min</td><td>${f1(avg(w))}</td></tr>`; };
+    const table = (title, rows) => rows.length ? `<div class="card"><h3>${title}</h3><div class="scroll"><table class="ptable"><thead><tr><th></th><th>Answers</th><th>Spoken</th><th>Words/min</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>` : '';
     const last14 = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (13 - i)); return { d, n: all.filter(a => day(a.at) === day(d)).length }; });
     const mx = Math.max(1, ...last14.map(x => x.n));
     const topicRows = group(a => a.topic || 'Other').sort((a, b) => b[1].length - a[1].length).slice(0, 12).map(([t, l]) => row(t, l));
@@ -110,13 +108,12 @@
     const tile = (n, l) => `<div><b>${n}</b>${l}</div>`;
     app().innerHTML = `<section class="ph c3"><div style="display:flex;gap:18px;align-items:center"><div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#7957ff,#48ddf5);padding:12px;flex:none">${av[1]()}</div><div><h1>${esc(p.displayName || (who ? who.split('@')[0] : 'Your profile'))}</h1><p>${who ? 'Progress is saved in your account.' : 'Not signed in. <a href="#/account" style="color:#fff">Sign in</a> to keep progress on every device.'}</p></div></div></section>
       ${all.length ? '' : `<div class="card">${Art.empty('No answers yet. Do a few questions and your progress builds up here.')}<p style="text-align:center"><a class="btn" href="#/practice">Start practising</a></p></div>`}
-      <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}${tile(f1(avg(bands)), 'average self band')}</div>
+      <div class="stats">${tile(all.length, 'answers recorded')}${tile(Math.round(secs / 60), 'minutes spoken')}${tile(all.reduce((s, a) => s + words(a), 0), 'words spoken')}${tile(streak, 'day streak')}${tile(f1(avg(wpms)), 'words per minute')}</div>
       <div class="grid" style="margin:16px 0"><div class="card"><h3>Daily goal</h3><p>${today} of <label class="inl"><select id="goal">${[3, 5, 10, 15, 20].map(n => `<option ${n === p.goal ? 'selected' : ''}>${n}</option>`).join('')}</select></label> answers today</p><div class="meter"><i style="width:${Math.min(100, today / p.goal * 100)}%"></i></div></div>
         <div class="card"><h3>Name and picture</h3><label>Profile name<input id="pname" maxlength="40" value="${esc(p.displayName || '')}" placeholder="Your name"></label><div class="row" style="margin-top:10px">${AVATARS.map((a, i) => `<button class="small ${(p.avatarArt || 0) === i ? '' : 'ghost'}" data-av="${i}">${a[0]}</button>`).join('')}</div></div></div>
       <div class="card"><h3>Achievements</h3><div class="badges">${BADGES.map(b => `<div class="badge ${b[1] ? '' : 'off'}">${Art.trophy()}<b>${b[0]}</b><small>${b[2]}</small></div>`).join('')}</div></div>
       <div class="card"><h3>Last 14 days</h3><div class="bars" role="img" aria-label="Answers per day for the last 14 days">${last14.map(x => `<span title="${x.d.toDateString()}: ${x.n}"><i style="height:${Math.max(4, x.n / mx * 100)}%"></i></span>`).join('')}</div></div>
       ${table('By part', group(a => a.part).sort((a, b) => a[0] - b[0]).map(([k, l]) => row(PART_NAMES[k] || 'Part ' + k, l)))}
-      <div class="card"><h3>Skills (from your self-evaluation)</h3>${skills.map(s => `<div class="skill"><span>${s.name}</span><div class="meter"><i style="width:${(s.v || 0) / 9 * 100}%"></i></div><b>${f1(s.v)}</b></div>`).join('')}<p class="soft">Rate yourself after an answer in the review step to fill these in.</p></div>
       ${table('By topic (most practised)', topicRows)}
       <div class="card"><h3>Vocabulary learned</h3>${learnedBy.map(x => `<div class="skill"><span>${esc(x.t)}</span><div class="meter"><i style="width:${x.n / x.of * 100}%"></i></div><b>${x.n}/${x.of}</b></div>`).join('')}<a href="#/vocabulary">Open vocabulary</a></div>
       <section class="card rr-profile-notes"><h3>Reading room notes</h3><p class="soft">${p.notes.length} saved notes, ${p.reading.length} articles opened</p>${p.notes.map(n => `<article><b>${esc(n.title)}</b><p>${esc(n.text)}</p><a href="#/reading/${esc(n.articleId)}">Open article</a></article>`).join('') || '<p class="soft">Notes you save in the Reading room appear here.</p>'}<a class="btn ghost small" href="#/reading">Explore articles</a></section>

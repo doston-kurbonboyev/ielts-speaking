@@ -6,7 +6,7 @@ const GUEST_SCRIPTS = 60;
 const DAILY_ASSESSMENTS = 15;
 const ASSESSMENT_MODEL = '@cf/openai/gpt-oss-20b';
 const SCHEMA = [
-  'CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT UNIQUE, salt TEXT, hash TEXT, fails INTEGER DEFAULT 0, locked INTEGER DEFAULT 0)',
+  'CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT UNIQUE, display_name TEXT, salt TEXT, hash TEXT, fails INTEGER DEFAULT 0, locked INTEGER DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS tokens (hash TEXT PRIMARY KEY, user INTEGER, expires INTEGER)',
   'CREATE TABLE IF NOT EXISTS items (user INTEGER, store TEXT, id TEXT, data TEXT, PRIMARY KEY (user, store, id))',
   'CREATE TABLE IF NOT EXISTS audio (user INTEGER, id TEXT, mime TEXT, size INTEGER, at INTEGER, data BLOB, PRIMARY KEY (user, id))',
@@ -23,10 +23,10 @@ const sha = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder
 const random = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const base64 = buf => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
 
-async function newToken(db, user, name) {
+async function newToken(db, user, name, displayName = name) {
   const token = random();
   await db.prepare('INSERT INTO tokens VALUES (?, ?, ?)').bind(await sha(token), user, Date.now() + 90 * 864e5).run();
-  return json({ token, name });
+  return json({ token, name, displayName: displayName || name });
 }
 
 async function sendMail(env, subject, text) {
@@ -58,18 +58,20 @@ async function dailyReport(env) {
 }
 
 async function account(req, env, path, ctx) {
-  const { name = '', key = '', code = '' } = await req.json().catch(() => ({}));
+  const { name = '', key = '', code = '', displayName = '' } = await req.json().catch(() => ({}));
   const db = env.DB, user = String(name).trim().toLowerCase();
   if (!/^[a-z0-9_.@+-]{3,60}$/.test(user) || !/^[0-9a-f]{64}$/.test(key)) return fail(400, 'Use an email address, or 3 to 60 letters, numbers, dots, dashes or underscores (no spaces).');
   const row = await db.prepare('SELECT * FROM users WHERE name = ?').bind(user).first();
   if (path === '/api/register') {
     if (env.SIGNUP_CODE && code !== env.SIGNUP_CODE) return fail(403, 'Wrong class code.');
     if (row) return fail(409, 'That username is taken.');
+    const shown = String(displayName).trim();
+    if (shown.length < 2 || shown.length > 60) return fail(400, 'Enter your name (2 to 60 characters).');
     const salt = random();
-    const made = await db.prepare('INSERT INTO users (name, salt, hash) VALUES (?, ?, ?) RETURNING id').bind(user, salt, await sha(salt + key)).first();
+    const made = await db.prepare('INSERT INTO users (name, display_name, salt, hash) VALUES (?, ?, ?, ?) RETURNING id').bind(user, shown, salt, await sha(salt + key)).first();
     await db.prepare('INSERT OR REPLACE INTO joined VALUES (?, ?)').bind(made.id, Date.now()).run();
     ctx.waitUntil(sendMail(env, 'New student: ' + user, `${user} has just created an account.`).catch(e => console.error(e)));
-    return newToken(db, made.id, user);
+    return newToken(db, made.id, user, shown);
   }
   if (row && row.locked > Date.now()) return fail(429, 'Too many wrong passwords. Try again in 15 minutes.');
   if (!row || (await sha(row.salt + key)) !== row.hash) {
@@ -77,7 +79,7 @@ async function account(req, env, path, ctx) {
     return fail(401, 'Wrong username or password.');
   }
   await db.prepare('UPDATE users SET fails = 0 WHERE id = ?').bind(row.id).run();
-  return newToken(db, row.id, user);
+  return newToken(db, row.id, user, row.display_name || user.split('@')[0]);
 }
 
 async function transcribe(req, env, who, limit) {
@@ -211,7 +213,7 @@ async function assessExam(req, env, user) {
 }
 async function api(req, env, path, ctx) {
   const db = env.DB, method = req.method;
-  if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); ready = true; }
+  if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); try { await db.prepare('ALTER TABLE users ADD COLUMN display_name TEXT').run(); } catch (e) { /* Column already exists on upgraded or newly initialized databases. */ } ready = true; }
   if (method === 'POST' && (path === '/api/register' || path === '/api/login')) return account(req, env, path, ctx);
 
   const bearer = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
