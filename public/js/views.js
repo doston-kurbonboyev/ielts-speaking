@@ -379,17 +379,20 @@
       $('out').onclick = async () => { if (await Cloud.signOut()) account(); };
       return;
     }
-    app.innerHTML = `<h1>Save your progress</h1><form class="card" id="f" style="max-width:420px">
+    app.innerHTML = `<h1>Save your progress</h1><form class="card" id="f" style="max-width:460px">
       <p><label>Email or username<input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label></p>
-      <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label></p>
-      <p><label>Class code (only if your teacher gave you one)<input id="code"></label></p>
-      <div class="row"><button name="login">Sign in</button><button name="register" class="ghost">Create account</button></div>
-      <p id="msg" class="soft" role="status"></p><p class="soft">There is no password reset, so write yours down. The site owner can see your username and how much you practise.</p><p class="soft"><a href="#/teacher-login">Teacher? Sign in to your workspace here.</a></p></form>`;
-    $('f').onsubmit = async e => {
+      <p id="student-name-wrap" hidden><label>Your full name<input id="student-name" type="text" autocomplete="name" minlength="2" maxlength="60" placeholder="Name shown on your profile"></label></p>
+      <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label></p>
+      <div class="row"><button type="submit" name="login">Sign in</button><button type="submit" name="register" class="ghost">Create account</button></div>
+      <p id="msg" class="soft" role="status"></p><p class="soft">Your name will appear on your student profile. Use a password you can keep safe; there is currently no password reset.</p><p class="soft"><a href="#/teacher-login">Teacher or platform owner? Sign in to the staff workspace here.</a></p></form>`;
+    const form=$('f'), nameWrap=$('student-name-wrap'), nameInput=$('student-name');
+    form.querySelector('[name="register"]').addEventListener('click',()=>{nameWrap.hidden=false;nameInput.required=true;});
+    form.querySelector('[name="login"]').addEventListener('click',()=>{nameWrap.hidden=true;nameInput.required=false;});
+    form.onsubmit = async e => {
       e.preventDefault();
       const mode = e.submitter?.name || 'login';
       $('msg').textContent = 'Please wait…';
-      try { await Cloud.signIn(mode, $('u').value, $('pw').value, $('code').value); account(); }
+      try { await Cloud.signIn(mode, $('u').value, $('pw').value, '', mode==='register' ? nameInput.value : ''); account(); }
       catch (err) { if ($('msg')) $('msg').textContent = err.message; }
     };
   }
