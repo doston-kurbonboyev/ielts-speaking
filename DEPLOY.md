@@ -22,6 +22,13 @@ Tables are created automatically.
 Optional: to let only your students register, add a Secret named `SIGNUP_CODE`
 (project → Settings → Variables and Secrets).
 
+## Owner and teacher access
+
+1. In Cloudflare → Workers & Pages → `ielts-speaking` → Settings → Variables and Secrets, add `OWNER_USERNAME` with the exact existing owner login username (for this platform: `doston_main`). Keep this as a Worker secret or protected variable; do not hard-code it in the repository.
+2. The owner signs in through the **Teacher? Sign in to your workspace** link. The backend grants the owner role only after the existing account's password has been verified and the username matches `OWNER_USERNAME`.
+3. From the Owner dashboard, create teacher accounts and assign students. Teachers can see only students assigned to them; the owner can see all students and platform-wide totals.
+4. Student registration asks for the student's full name, which is shown in their profile and staff dashboards. No class code is required.
+
 ## 4. Natural examiner voice
 1. GitHub → Actions → "Make examiner voice" → Run workflow (limit 20 for a first listen).
 2. When the site has redeployed, open Settings → "Hear it".

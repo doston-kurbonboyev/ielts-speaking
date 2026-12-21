@@ -59,12 +59,11 @@ async function dailyReport(env) {
 }
 
 async function account(req, env, path, ctx) {
-  const { name = '', key = '', code = '', displayName = '' } = await req.json().catch(() => ({}));
+  const { name = '', key = '', displayName = '' } = await req.json().catch(() => ({}));
   const db = env.DB, user = String(name).trim().toLowerCase();
   if (!/^[a-z0-9_.@+-]{3,60}$/.test(user) || !/^[0-9a-f]{64}$/.test(key)) return fail(400, 'Use an email address, or 3 to 60 letters, numbers, dots, dashes or underscores (no spaces).');
   const row = await db.prepare('SELECT * FROM users WHERE name = ?').bind(user).first();
   if (path === '/api/register') {
-    if (env.SIGNUP_CODE && code !== env.SIGNUP_CODE) return fail(403, 'Wrong class code.');
     if (row) return fail(409, 'That username is taken.');
     const shown = String(displayName).trim();
     if (shown.length < 2 || shown.length > 60) return fail(400, 'Enter your name (2 to 60 characters).');
