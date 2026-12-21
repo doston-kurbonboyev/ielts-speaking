@@ -33,6 +33,14 @@
       };
     };
   }
+
+  function studentReport(data) {
+    const attempts=data.attempts||[], sessions=data.sessions||[], p=(data.learning||[]).find(x=>x.id==='profile')||{};
+    const learning= '<p class="soft">'+attempts.length+' answers · '+sessions.length+' sessions · '+(p.learned?.length||0)+' phrases learned · '+(p.saved?.length||0)+' starred phrases · '+(p.reading?.length||0)+' articles read</p>';
+    const sessionRows=sessions.slice().sort((a,b)=>(Number(b.at)||0)-(Number(a.at)||0)).slice(0,12).map(s=>'<p>'+esc(s.title||'Practice session')+' <span class="soft">· '+esc(date(s.at))+'</span></p>').join('');
+    const answerRows=attempts.map(a=>'<article class="card"><b>'+esc(a.question||'Speaking answer')+'</b><p class="soft">'+esc(a.part===4?'Free speech':'Part '+a.part)+' · '+esc(date(a.at))+' · '+duration(a.duration)+'</p><p>'+esc(a.transcript||'No transcript saved.')+'</p></article>').join('');
+    return '<div class="card"><h3>'+esc(data.student.displayName)+'</h3>'+learning+'<h4>Recent sessions</h4>'+(sessionRows||'<p class="soft">No sessions recorded.</p>')+'<h4>Speaking answers</h4>'+(answerRows||'<p class="soft">No speaking answers yet.</p>')+'</div>';
+  }
   async function ownerPage() {
     const [stats, studentsData, teachersData] = await Promise.all([request('admin/overview'),request('admin/students'),request('admin/teachers')]);
     const students = studentsData.students || [], teachers = teachersData.teachers || [];
@@ -54,7 +62,7 @@
     passwordPanel();
     document.querySelectorAll('[data-owner-student]').forEach(button=>button.onclick=async()=>{
       const host=document.getElementById('owner-student-detail'); host.innerHTML='<p class="soft">Loading student activity…</p>';
-      try { const data=await request('admin/student/'+button.dataset.ownerStudent), list=data.attempts||[]; host.innerHTML='<div class="card"><h3>'+esc(data.student.displayName)+'</h3><p>'+list.length+' saved answers</p>'+(list.length?list.map(a=>'<article class="card"><b>'+esc(a.question||'Speaking answer')+'</b><p class="soft">'+esc(a.part===4?'Free speech':'Part '+a.part)+' · '+esc(date(a.at))+' · '+duration(a.duration)+'</p><p>'+esc(a.transcript||'No transcript saved.')+'</p></article>').join(''):'<p class="soft">No speaking answers yet.</p>')+'</div>'; }
+      try { const data=await request('admin/student/'+button.dataset.ownerStudent); host.innerHTML=studentReport(data); }
       catch(err){host.textContent=err.message;}
     });
     document.querySelectorAll('[data-student]').forEach(select=>select.onchange=async()=>{
@@ -70,7 +78,7 @@
     passwordPanel();
     document.querySelectorAll('[data-open-student]').forEach(button=>button.onclick=async()=>{
       const host=document.getElementById('student-detail'); host.innerHTML='<p class="soft">Loading student activity…</p>';
-      try { const data=await request('teacher/student/'+button.dataset.openStudent), list=data.attempts||[]; host.innerHTML='<div class="card"><h3>'+esc(data.student.displayName)+'</h3><p>'+list.length+' saved answers</p>'+(list.length?list.map(a=>'<article class="card"><b>'+esc(a.question||'Speaking answer')+'</b><p class="soft">'+esc(a.part===4?'Free speech':'Part '+a.part)+' · '+esc(date(a.at))+' · '+duration(a.duration)+'</p><p>'+esc(a.transcript||'No transcript saved.')+'</p></article>').join(''):'<p class="soft">No speaking answers yet.</p>')+'</div>'; }
+      try { const data=await request('teacher/student/'+button.dataset.openStudent); host.innerHTML=studentReport(data); }
       catch(err){host.textContent=err.message;}
     });
   }
