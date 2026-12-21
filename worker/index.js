@@ -287,6 +287,18 @@ async function api(req, env, path, ctx) {
     return json({ id: me.id, name: me.name, displayName: me.display_name || me.name, role: me.role || 'student' });
   }
 
+  if (path === '/api/password' && method === 'POST') {
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid password request.'); }
+    const currentKey = String(input?.currentKey || ''), newKey = String(input?.newKey || '');
+    if (!/^[0-9a-f]{64}$/.test(currentKey) || !/^[0-9a-f]{64}$/.test(newKey)) return fail(400, 'Enter valid passwords.');
+    const account = await db.prepare('SELECT salt, hash FROM users WHERE id = ?').bind(user).first();
+    if (!account || await sha(account.salt + currentKey) !== account.hash) return fail(401, 'Your current password is incorrect.');
+    const salt = random();
+    await db.prepare('UPDATE users SET salt = ?, hash = ?, fails = 0, locked = 0 WHERE id = ?').bind(salt, await sha(salt + newKey), user).run();
+    await db.prepare('DELETE FROM tokens WHERE user = ? AND hash != ?').bind(user, await sha(bearer)).run();
+    return json({ ok: true });
+  }
+
   const ownerOnly = () => role === 'owner';
   const staffOnly = () => role === 'owner' || role === 'teacher';
   const studentMetrics = `SELECT u.id, u.name, u.display_name, u.role,
