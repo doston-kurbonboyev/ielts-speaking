@@ -394,7 +394,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
