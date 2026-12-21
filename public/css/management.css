@@ -1,0 +1,13 @@
+/* Staff workspace: responsive management tables and teacher forms. */
+#app .table-wrap{width:100%;overflow-x:auto;margin-top:1rem;border:1px solid var(--line);border-radius:14px}
+#app .table-wrap table{width:100%;border-collapse:collapse;min-width:680px;font-size:.9rem}
+#app .table-wrap th,#app .table-wrap td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+#app .table-wrap th{color:var(--soft);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;background:rgba(255,255,255,.025)}
+#app .table-wrap tr:last-child td{border-bottom:0}
+#app .table-wrap small{color:var(--soft);overflow-wrap:anywhere}
+#app .table-wrap select{max-width:180px;min-width:135px}
+#app #teacher-form .card{margin-top:1rem;display:grid;gap:.8rem}
+#app #teacher-form label{display:grid;gap:.35rem;color:var(--soft);font-size:.88rem}
+#app #teacher-form input{width:100%}
+#app [data-management-link]{color:var(--accent)!important}
+@media(max-width:640px){#app .table-wrap{margin-inline:-2px;width:calc(100% + 4px)}#app .grid{gap:.65rem}}

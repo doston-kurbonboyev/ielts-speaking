@@ -12,7 +12,8 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS audio (user INTEGER, id TEXT, mime TEXT, size INTEGER, at INTEGER, data BLOB, PRIMARY KEY (user, id))',
   'CREATE TABLE IF NOT EXISTS joined (user INTEGER PRIMARY KEY, at INTEGER)',
   'CREATE TABLE IF NOT EXISTS usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))',
-  'CREATE TABLE IF NOT EXISTS ai_usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))'
+  'CREATE TABLE IF NOT EXISTS ai_usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))',
+  'CREATE TABLE IF NOT EXISTS teacher_students (teacher_id INTEGER NOT NULL, student_id INTEGER NOT NULL UNIQUE, assigned_at INTEGER NOT NULL, PRIMARY KEY (teacher_id, student_id))'
 ];
 let ready = false;
 
@@ -23,10 +24,10 @@ const sha = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder
 const random = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const base64 = buf => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
 
-async function newToken(db, user, name, displayName = name) {
+async function newToken(db, user, name, displayName = name, role = 'student') {
   const token = random();
   await db.prepare('INSERT INTO tokens VALUES (?, ?, ?)').bind(await sha(token), user, Date.now() + 90 * 864e5).run();
-  return json({ token, name, displayName: displayName || name });
+  return json({ token, name, displayName: displayName || name, role });
 }
 
 async function sendMail(env, subject, text) {
@@ -71,7 +72,7 @@ async function account(req, env, path, ctx) {
     const made = await db.prepare('INSERT INTO users (name, display_name, salt, hash) VALUES (?, ?, ?, ?) RETURNING id').bind(user, shown, salt, await sha(salt + key)).first();
     await db.prepare('INSERT OR REPLACE INTO joined VALUES (?, ?)').bind(made.id, Date.now()).run();
     ctx.waitUntil(sendMail(env, 'New student: ' + user, `${user} has just created an account.`).catch(e => console.error(e)));
-    return newToken(db, made.id, user, shown);
+    return newToken(db, made.id, user, shown, 'student');
   }
   if (row && row.locked > Date.now()) return fail(429, 'Too many wrong passwords. Try again in 15 minutes.');
   if (!row || (await sha(row.salt + key)) !== row.hash) {
@@ -79,7 +80,12 @@ async function account(req, env, path, ctx) {
     return fail(401, 'Wrong username or password.');
   }
   await db.prepare('UPDATE users SET fails = 0 WHERE id = ?').bind(row.id).run();
-  return newToken(db, row.id, user, row.display_name || user.split('@')[0]);
+  // Owner privileges are granted only to the configured existing account after password verification.
+  if (env.OWNER_USERNAME && user === String(env.OWNER_USERNAME).trim().toLowerCase()) {
+    await db.prepare("UPDATE users SET role = 'owner' WHERE id = ?").bind(row.id).run();
+    row.role = 'owner';
+  }
+  return newToken(db, row.id, user, row.display_name || user.split('@')[0], row.role || 'student');
 }
 
 async function transcribe(req, env, who, limit) {
@@ -258,17 +264,159 @@ async function pronCoach(req, env, user) {
 }
 async function api(req, env, path, ctx) {
   const db = env.DB, method = req.method;
-  if (!ready) { await db.batch(SCHEMA.map(s => db.prepare(s))); try { await db.prepare('ALTER TABLE users ADD COLUMN display_name TEXT').run(); } catch (e) { /* Column already exists on upgraded or newly initialized databases. */ } ready = true; }
+  if (!ready) {
+    await db.batch(SCHEMA.map(s => db.prepare(s)));
+    try { await db.prepare('ALTER TABLE users ADD COLUMN display_name TEXT').run(); } catch (e) { /* Column already exists. */ }
+    try { await db.prepare("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'student'").run(); } catch (e) { /* Column already exists. */ }
+    ready = true;
+  }
   if (method === 'POST' && (path === '/api/register' || path === '/api/login')) return account(req, env, path, ctx);
 
   const bearer = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
-  const session = bearer && await db.prepare('SELECT user FROM tokens WHERE hash = ? AND expires > ?').bind(await sha(bearer), Date.now()).first();
+  const session = bearer && await db.prepare('SELECT t.user, u.role FROM tokens t JOIN users u ON u.id = t.user WHERE t.hash = ? AND t.expires > ?').bind(await sha(bearer), Date.now()).first();
   if (path === '/api/transcribe' && method === 'POST' && !bearer && !env.SIGNUP_CODE) {
     return transcribe(req, env, 'guest:' + await sha(req.headers.get('cf-connecting-ip') || 'local'), GUEST_SCRIPTS);
   }
   if (!session) return fail(401, 'Please sign in again.');
-  const user = session.user;
+
+  const user = session.user, role = session.role || 'student';
   let m;
+
+  if (path === '/api/me' && method === 'GET') {
+    const me = await db.prepare('SELECT id, name, display_name, role FROM users WHERE id = ?').bind(user).first();
+    if (env.OWNER_USERNAME && me.name === String(env.OWNER_USERNAME).trim().toLowerCase()) {
+      await db.prepare("UPDATE users SET role = 'owner' WHERE id = ?").bind(user).run();
+      me.role = 'owner';
+    }
+    return json({ id: me.id, name: me.name, displayName: me.display_name || me.name, role: me.role || 'student' });
+  }
+
+  if (path === '/api/password' && method === 'POST') {
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid password request.'); }
+    const currentKey = String(input?.currentKey || ''), newKey = String(input?.newKey || '');
+    if (!/^[0-9a-f]{64}$/.test(currentKey) || !/^[0-9a-f]{64}$/.test(newKey)) return fail(400, 'Enter valid passwords.');
+    const account = await db.prepare('SELECT salt, hash FROM users WHERE id = ?').bind(user).first();
+    if (!account || await sha(account.salt + currentKey) !== account.hash) return fail(401, 'Your current password is incorrect.');
+    const salt = random();
+    await db.prepare('UPDATE users SET salt = ?, hash = ?, fails = 0, locked = 0 WHERE id = ?').bind(salt, await sha(salt + newKey), user).run();
+    await db.prepare('DELETE FROM tokens WHERE user = ? AND hash != ?').bind(user, await sha(bearer)).run();
+    return json({ ok: true });
+  }
+
+  const ownerOnly = () => role === 'owner';
+  const staffOnly = () => role === 'owner' || role === 'teacher';
+  const studentMetrics = `SELECT u.id, u.name, u.display_name, u.role,
+      COUNT(i.id) AS answers,
+      ROUND(COALESCE(SUM(CAST(json_extract(i.data, '$.duration') AS REAL)), 0), 0) AS seconds_spoken,
+      MAX(CAST(json_extract(i.data, '$.at') AS INTEGER)) AS last_active
+    FROM users u LEFT JOIN items i ON i.user = u.id AND i.store = 'attempts'`;
+  const adminForbidden = () => fail(403, 'Owner access required.');
+
+  if (path === '/api/admin/overview' && method === 'GET') {
+    if (!ownerOnly()) return adminForbidden();
+    const total = await db.prepare('SELECT COUNT(*) AS n FROM users').first();
+    const teachers = await db.prepare("SELECT COUNT(*) AS n FROM users WHERE role = 'teacher'").first();
+    const students = await db.prepare("SELECT COUNT(*) AS n FROM users WHERE COALESCE(role, 'student') = 'student'").first();
+    const attempts = await db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(CAST(json_extract(data, '$.duration') AS REAL)), 0) AS seconds FROM items WHERE store = 'attempts'").first();
+    const active = await db.prepare("SELECT COUNT(DISTINCT user) AS n FROM items WHERE store = 'attempts' AND CAST(json_extract(data, '$.at') AS INTEGER) >= ?").bind(Date.now() - 864e5).first();
+    return json({ totalUsers: total.n || 0, teachers: teachers.n || 0, students: students.n || 0, answers: attempts.n || 0, secondsSpoken: Math.round(attempts.seconds || 0), activeToday: active.n || 0 });
+  }
+
+  if (path === '/api/admin/teachers' && method === 'GET') {
+    if (!ownerOnly()) return adminForbidden();
+    const { results } = await db.prepare(`SELECT u.id, u.name, u.display_name, COUNT(ts.student_id) AS student_count
+      FROM users u LEFT JOIN teacher_students ts ON ts.teacher_id = u.id
+      WHERE u.role = 'teacher' GROUP BY u.id ORDER BY u.display_name COLLATE NOCASE`).all();
+    return json({ teachers: results });
+  }
+
+  if (path === '/api/admin/teachers' && method === 'POST') {
+    if (!ownerOnly()) return adminForbidden();
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid teacher details.'); }
+    const name = String(input?.name || '').trim().toLowerCase();
+    const displayName = String(input?.displayName || '').trim();
+    const key = String(input?.key || '');
+    if (!/^[a-z0-9_.@+-]{3,60}$/.test(name)) return fail(400, 'Enter a valid teacher username.');
+    if (displayName.length < 2 || displayName.length > 60) return fail(400, 'Teacher name must be 2–60 characters.');
+    if (!/^[0-9a-f]{64}$/.test(key)) return fail(400, 'A valid password is required.');
+    const exists = await db.prepare('SELECT id FROM users WHERE name = ?').bind(name).first();
+    if (exists) return fail(409, 'That username is already registered.');
+    const salt = random();
+    const made = await db.prepare("INSERT INTO users (name, display_name, salt, hash, role) VALUES (?, ?, ?, ?, 'teacher') RETURNING id")
+      .bind(name, displayName, salt, await sha(salt + key)).first();
+    await db.prepare('INSERT OR REPLACE INTO joined VALUES (?, ?)').bind(made.id, Date.now()).run();
+    return json({ teacher: { id: made.id, name, display_name: displayName, student_count: 0 } }, 201);
+  }
+
+  if (path === '/api/admin/students' && method === 'GET') {
+    if (!ownerOnly()) return adminForbidden();
+    const { results } = await db.prepare(`SELECT u.id, u.name, u.display_name, u.role,
+        COUNT(i.id) AS answers,
+        ROUND(COALESCE(SUM(CAST(json_extract(i.data, '$.duration') AS REAL)), 0), 0) AS seconds_spoken,
+        MAX(CAST(json_extract(i.data, '$.at') AS INTEGER)) AS last_active,
+        t.id AS teacher_id, t.display_name AS teacher_name
+      FROM users u
+      LEFT JOIN items i ON i.user = u.id AND i.store = 'attempts'
+      LEFT JOIN teacher_students ts ON ts.student_id = u.id
+      LEFT JOIN users t ON t.id = ts.teacher_id
+      WHERE COALESCE(u.role, 'student') = 'student'
+      GROUP BY u.id ORDER BY u.id DESC`).all();
+    return json({ students: results });
+  }
+
+  if (path === '/api/admin/assign' && method === 'POST') {
+    if (!ownerOnly()) return adminForbidden();
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid assignment.'); }
+    const studentId = Number(input?.studentId), teacherId = input?.teacherId == null || input.teacherId === '' ? null : Number(input.teacherId);
+    if (!Number.isSafeInteger(studentId) || studentId < 1) return fail(400, 'Choose a valid student.');
+    const student = await db.prepare("SELECT id FROM users WHERE id = ? AND COALESCE(role, 'student') = 'student'").bind(studentId).first();
+    if (!student) return fail(404, 'Student not found.');
+    if (teacherId == null) await db.prepare('DELETE FROM teacher_students WHERE student_id = ?').bind(studentId).run();
+    else {
+      if (!Number.isSafeInteger(teacherId) || teacherId < 1) return fail(400, 'Choose a valid teacher.');
+      const teacher = await db.prepare("SELECT id FROM users WHERE id = ? AND role = 'teacher'").bind(teacherId).first();
+      if (!teacher) return fail(404, 'Teacher not found.');
+      await db.prepare('INSERT INTO teacher_students (teacher_id, student_id, assigned_at) VALUES (?, ?, ?) ON CONFLICT(student_id) DO UPDATE SET teacher_id = excluded.teacher_id, assigned_at = excluded.assigned_at')
+        .bind(teacherId, studentId, Date.now()).run();
+    }
+    return json({ ok: true });
+  }
+
+  if (path === '/api/teacher/students' && method === 'GET') {
+    if (!staffOnly()) return fail(403, 'Teacher access required.');
+    const query = role === 'owner'
+      ? `SELECT u.id, u.name, u.display_name, COUNT(i.id) AS answers,
+          ROUND(COALESCE(SUM(CAST(json_extract(i.data, '$.duration') AS REAL)), 0), 0) AS seconds_spoken,
+          MAX(CAST(json_extract(i.data, '$.at') AS INTEGER)) AS last_active
+        FROM users u LEFT JOIN items i ON i.user = u.id AND i.store = 'attempts'
+        WHERE COALESCE(u.role, 'student') = 'student' GROUP BY u.id ORDER BY u.display_name COLLATE NOCASE`
+      : `SELECT u.id, u.name, u.display_name, COUNT(i.id) AS answers,
+          ROUND(COALESCE(SUM(CAST(json_extract(i.data, '$.duration') AS REAL)), 0), 0) AS seconds_spoken,
+          MAX(CAST(json_extract(i.data, '$.at') AS INTEGER)) AS last_active
+        FROM teacher_students ts JOIN users u ON u.id = ts.student_id
+        LEFT JOIN items i ON i.user = u.id AND i.store = 'attempts'
+        WHERE ts.teacher_id = ? GROUP BY u.id ORDER BY u.display_name COLLATE NOCASE`;
+    const result = role === 'owner' ? await db.prepare(query).all() : await db.prepare(query).bind(user).all();
+    return json({ students: result.results });
+  }
+
+  if ((m = path.match(/^\/api\/(?:admin|teacher)\/student\/(\d+)$/)) && method === 'GET') {
+    if (!staffOnly()) return fail(403, 'Teacher access required.');
+    const studentId = Number(m[1]);
+    const student = await db.prepare("SELECT id, name, display_name FROM users WHERE id = ? AND COALESCE(role, 'student') = 'student'").bind(studentId).first();
+    if (!student) return fail(404, 'Student not found.');
+    if (role !== 'owner') {
+      const assigned = await db.prepare('SELECT 1 AS ok FROM teacher_students WHERE teacher_id = ? AND student_id = ?').bind(user, studentId).first();
+      if (!assigned) return fail(403, 'This student is not assigned to your teacher account.');
+    }
+    const { results } = await db.prepare("SELECT store, data FROM items WHERE user = ? AND store IN ('attempts', 'sessions', 'learning')").bind(studentId).all();
+    const activity = { attempts: [], sessions: [], learning: [] };
+    results.forEach(r => { try { activity[r.store].push(JSON.parse(r.data)); } catch (e) { /* Ignore malformed legacy records without breaking the report. */ } });
+    activity.attempts.sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0));
+    activity.sessions.sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0));
+    activity.attempts = activity.attempts.slice(0, 200);
+    return json({ student: { id: student.id, name: student.name, displayName: student.display_name || student.name }, ...activity });
+  }
 
   if (path === '/api/logout' && method === 'POST') {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();

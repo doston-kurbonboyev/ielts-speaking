@@ -70,7 +70,7 @@
     name = name.trim().toLowerCase();
     if (password.length < 6) throw new Error('Use a password of at least 6 characters.');
     const res = await api(mode, { method: 'POST', body: JSON.stringify({ name, key: await derive(name, password), code }), headers: { 'content-type': 'application/json' } });
-    auth = await res.json(); write('ism-auth', auth);
+    auth = await res.json(); write('ism-auth', auth); window.dispatchEvent(new Event('role-change'));
     // Anything practised before signing in is uploaded to this account.
     for (const s of ['sessions', 'attempts', 'audio', 'learning']) for (const v of await Store.all(s)) queue[s + ':' + v.id] = { op: 'put', n: Math.random() };
     write('ism-queue', queue);
@@ -109,16 +109,22 @@
     working.delete(id);
   }
 
+  async function refreshUser() {
+    if (!auth?.token) return null;
+    try { const me = await (await api('me')).json(); auth = { ...auth, ...me }; write('ism-auth', auth); label(); window.dispatchEvent(new Event('role-change')); return me; }
+    catch (e) { return null; }
+  }
+
   function label() {
     const n = document.getElementById('who');
     if (n) (n.querySelector('span') || n).textContent = auth ? auth.name.split('@')[0] : 'Sign in';
   }
 
-  window.Cloud = { get user() { return auth?.name || null; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe };
+  window.Cloud = { get user() { return auth?.name || null; }, get role() { return auth?.role || 'student'; }, get displayName() { return auth?.displayName || auth?.display_name || auth?.name || ''; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe, refreshUser, deriveKey: derive };
   window.addEventListener('online', flush);
   setInterval(flush, 30000);
   label();
-  flush().then(pull).then(async () => {
+  flush().then(pull).then(refreshUser).then(async () => {
     (await Store.all('attempts')).filter(a => a.tStatus === 'pending').forEach(a => transcribe(a.id));
     window.dispatchEvent(new Event('synced'));
   }).catch(() => {});
