@@ -384,7 +384,7 @@
       <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label></p>
       <p><label>Class code (only if your teacher gave you one)<input id="code"></label></p>
       <div class="row"><button name="login">Sign in</button><button name="register" class="ghost">Create account</button></div>
-      <p id="msg" class="soft" role="status"></p><p class="soft">There is no password reset, so write yours down. The site owner can see your username and how much you practise.</p></form>`;
+      <p id="msg" class="soft" role="status"></p><p class="soft">There is no password reset, so write yours down. The site owner can see your username and how much you practise.</p><p class="soft"><a href="#/teacher-login">Teacher? Sign in to your workspace here.</a></p></form>`;
     $('f').onsubmit = async e => {
       e.preventDefault();
       const mode = e.submitter?.name || 'login';
@@ -394,7 +394,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page() };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page(), 'teacher-login': () => Management.teacherLogin() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
