@@ -23,8 +23,8 @@
     app.innerHTML = '<section class="ph c2"><div><p class="tag">SUPER ADMIN · DOSTON MAIN</p><h1>Platform overview</h1><p>Full visibility and control over every student and teacher account.</p></div></section>' +
       '<div class="grid">' + card(stats.totalUsers,'Total accounts') + card(stats.students,'Students') + card(stats.teachers,'Teachers') + card(stats.activeToday,'Active in last 24 hours') + card(stats.answers,'Answers recorded') + card(duration(stats.secondsSpoken),'Total speaking time') + '</div>' +
       '<section class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><h2>Teacher accounts</h2><p class="soft">Create staff logins and assign students.</p></div><button id="add-teacher">Add teacher</button></div><div id="teacher-list">' + (teachers.length ? teachers.map(t=>'<p><b>'+esc(t.display_name)+'</b> · '+esc(t.name)+' · '+Number(t.student_count||0)+' students</p>').join('') : '<p class="soft">No teacher accounts yet.</p>') + '</div><div id="teacher-form"></div></section>' +
-      '<section class="card"><h2>Student directory</h2><p class="soft">All registered student accounts and their activity. Assign each student to a teacher where needed.</p><div class="table-wrap"><table><thead><tr><th>Student</th><th>Answers</th><th>Speaking</th><th>Last active</th><th>Assigned teacher</th></tr></thead><tbody>' +
-      (students.length ? students.map(s=>'<tr><td><b>'+esc(s.display_name||s.name)+'</b><br><small>'+esc(s.name)+'</small></td><td>'+Number(s.answers||0)+'</td><td>'+duration(s.seconds_spoken)+'</td><td>'+esc(date(s.last_active))+'</td><td><select data-student="'+s.id+'"><option value="">Unassigned</option>'+teachers.map(t=>'<option value="'+t.id+'" '+(Number(s.teacher_id)===Number(t.id)?'selected':'')+'>'+esc(t.display_name)+'</option>').join('')+'</select></td></tr>').join('') : '<tr><td colspan="5">No student accounts found.</td></tr>') + '</tbody></table></div><p id="assignment-status" class="soft" role="status"></p></section>';
+      '<section class="card"><h2>Student directory</h2><p class="soft">All registered student accounts and their activity. Assign each student to a teacher where needed.</p><div class="table-wrap"><table><thead><tr><th>Student</th><th>Answers</th><th>Speaking</th><th>Last active</th><th>Assigned teacher</th><th>Activity</th></tr></thead><tbody>' +
+      (students.length ? students.map(s=>'<tr><td><b>'+esc(s.display_name||s.name)+'</b><br><small>'+esc(s.name)+'</small></td><td>'+Number(s.answers||0)+'</td><td>'+duration(s.seconds_spoken)+'</td><td>'+esc(date(s.last_active))+'</td><td><select data-student="'+s.id+'"><option value="">Unassigned</option>'+teachers.map(t=>'<option value="'+t.id+'" '+(Number(s.teacher_id)===Number(t.id)?'selected':'')+'>'+esc(t.display_name)+'</option>').join('')+'</select></td></tr>').join('') : '<tr><td colspan="5">No student accounts found.</td></tr>') + '</tbody></table></div><p id="assignment-status" class="soft" role="status"></p><div id="owner-student-detail"></div></section>';
     document.getElementById('add-teacher').onclick = () => {
       const host=document.getElementById('teacher-form');
       host.innerHTML='<form id="new-teacher" class="card"><h3>Create teacher login</h3><label>Teacher full name<input id="teacher-name" required minlength="2" maxlength="60"></label><label>Username or email<input id="teacher-user" required autocomplete="off"></label><label>Temporary password<input id="teacher-pass" type="password" required minlength="8" autocomplete="new-password"></label><p class="soft">Share the temporary password privately. The teacher should change it after signing in; password changes are not yet available in this version.</p><button>Create teacher</button><p id="teacher-status" role="status"></p></form>';
@@ -35,6 +35,11 @@
         catch(err){status.textContent=err.message;}
       };
     };
+    document.querySelectorAll('[data-owner-student]').forEach(button=>button.onclick=async()=>{
+      const host=document.getElementById('owner-student-detail'); host.innerHTML='<p class="soft">Loading student activity…</p>';
+      try { const data=await request('admin/student/'+button.dataset.ownerStudent), list=data.attempts||[]; host.innerHTML='<div class="card"><h3>'+esc(data.student.displayName)+'</h3><p>'+list.length+' saved answers</p>'+(list.length?list.map(a=>'<article class="card"><b>'+esc(a.question||'Speaking answer')+'</b><p class="soft">'+esc(a.part===4?'Free speech':'Part '+a.part)+' · '+esc(date(a.at))+' · '+duration(a.duration)+'</p><p>'+esc(a.transcript||'No transcript saved.')+'</p></article>').join(''):'<p class="soft">No speaking answers yet.</p>')+'</div>'; }
+      catch(err){host.textContent=err.message;}
+    });
     document.querySelectorAll('[data-student]').forEach(select=>select.onchange=async()=>{
       const status=document.getElementById('assignment-status'); status.textContent='Saving assignment…';
       try { await request('admin/assign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({studentId:Number(select.dataset.student),teacherId:select.value||null})}); status.textContent='Assignment saved.'; }
@@ -51,5 +56,14 @@
       catch(err){host.textContent=err.message;}
     });
   }
-  window.Management={page};
+  async function teacherLogin() {
+    app.innerHTML='<section class="ph c2"><div><p class="tag">STAFF ACCESS</p><h1>Teacher sign in</h1><p>Use the username and password provided by the platform owner.</p></div></section><form class="card" id="teacher-login" style="max-width:460px"><label>Teacher username<input id="tl-user" autocomplete="username" required autocapitalize="none"></label><label>Password<input id="tl-pass" type="password" autocomplete="current-password" required minlength="6"></label><button>Sign in to teacher workspace</button><p id="tl-status" class="soft" role="status"></p><p class="soft">Student accounts cannot access the teacher workspace. Contact the platform owner if you need an account.</p></form>';
+    document.getElementById('teacher-login').onsubmit=async e=>{
+      e.preventDefault(); const status=document.getElementById('tl-status'), name=document.getElementById('tl-user').value, password=document.getElementById('tl-pass').value;
+      status.textContent='Checking account…';
+      try { await Cloud.signIn('login',name,password,''); if(Cloud.role==='teacher'||Cloud.role==='owner') location.hash='#/management'; else status.textContent='This account is not a teacher account. Your student account remains signed in; use the regular account area instead.'; }
+      catch(err){status.textContent=err.message;}
+    };
+  }
+  window.Management={page,teacherLogin};
 })();
