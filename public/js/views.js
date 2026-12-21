@@ -414,5 +414,6 @@
   window.Views = { attemptCard };
   window.addEventListener('synced', () => { if (Cloud.user && ['', '#/', '#/history'].includes(location.hash)) route(); });
   window.addEventListener('hashchange', route);
+  window.addEventListener('role-change', () => { if (location.hash === '#/management') route(); });
   route();
 })();
