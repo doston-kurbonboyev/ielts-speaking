@@ -409,8 +409,13 @@ async function api(req, env, path, ctx) {
       const assigned = await db.prepare('SELECT 1 AS ok FROM teacher_students WHERE teacher_id = ? AND student_id = ?').bind(user, studentId).first();
       if (!assigned) return fail(403, 'This student is not assigned to your teacher account.');
     }
-    const { results } = await db.prepare("SELECT id, data FROM items WHERE user = ? AND store = 'attempts' ORDER BY CAST(json_extract(data, '$.at') AS INTEGER) DESC LIMIT 200").bind(studentId).all();
-    return json({ student: { id: student.id, name: student.name, displayName: student.display_name || student.name }, attempts: results.map(r => JSON.parse(r.data)) });
+    const { results } = await db.prepare("SELECT store, data FROM items WHERE user = ? AND store IN ('attempts', 'sessions', 'learning')").bind(studentId).all();
+    const activity = { attempts: [], sessions: [], learning: [] };
+    results.forEach(r => { try { activity[r.store].push(JSON.parse(r.data)); } catch (e) { /* Ignore malformed legacy records without breaking the report. */ } });
+    activity.attempts.sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0));
+    activity.sessions.sort((a, b) => (Number(b.at) || 0) - (Number(a.at) || 0));
+    activity.attempts = activity.attempts.slice(0, 200);
+    return json({ student: { id: student.id, name: student.name, displayName: student.display_name || student.name }, ...activity });
   }
 
   if (path === '/api/logout' && method === 'POST') {
