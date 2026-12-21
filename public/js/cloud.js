@@ -68,7 +68,7 @@
 
   async function signIn(mode, name, password, code = '', displayName = '') {
     name = name.trim().toLowerCase();
-    if (password.length < 8) throw new Error('Use a password of at least 8 characters.');
+    if (password.length < (mode === 'register' ? 8 : 6)) throw new Error('Use a password of at least ' + (mode === 'register' ? 8 : 6) + ' characters.');
     const res = await api(mode, { method: 'POST', body: JSON.stringify({ name, key: await derive(name, password), displayName: String(displayName || '').trim() }), headers: { 'content-type': 'application/json' } });
     auth = await res.json(); write('ism-auth', auth); window.dispatchEvent(new Event('role-change'));
     // Anything practised before signing in is uploaded to this account.
