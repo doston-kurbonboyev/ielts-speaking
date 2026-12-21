@@ -8,6 +8,17 @@
   menu.onclick = () => set(!side.classList.contains('open'));
   scrim.onclick = () => set(false);
   window.addEventListener('hashchange', () => set(false));
+  function roleNav() {
+    let link = side.querySelector('[data-management-link]');
+    const allowed = window.Cloud && ['owner', 'teacher'].includes(Cloud.role);
+    if (allowed && !link) {
+      link = document.createElement('a'); link.href = '#/management'; link.dataset.managementLink = 'true'; link.dataset.i = 'grid';
+      link.insertAdjacentHTML('afterbegin', Art.icon('grid')); link.append(document.createTextNode(Cloud.role === 'owner' ? 'Owner dashboard' : 'Teacher dashboard'));
+      const me = side.querySelector('.me'); side.querySelector('nav').insertBefore(link, me || null);
+    } else if (!allowed && link) link.remove();
+    else if (link) link.textContent = Cloud.role === 'owner' ? 'Owner dashboard' : 'Teacher dashboard';
+  }
+  window.addEventListener('role-change', roleNav); roleNav();
   // Numbers count up when a screen appears.
   window.countUp = root => (root || document).querySelectorAll('[data-count]').forEach(el => {
     const to = Number(el.dataset.count) || 0, t0 = performance.now();
