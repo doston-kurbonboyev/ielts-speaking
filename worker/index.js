@@ -384,7 +384,7 @@ async function api(req, env, path, ctx) {
     return json({ students: result.results });
   }
 
-  if ((m = path.match(/^\\/api\\/(?:admin|teacher)\\/student\\/(\\d+)$/)) && method === 'GET') {
+  if ((m = path.match(/^\/api\/(?:admin|teacher)\/student\/(\d+)$/)) && method === 'GET') {
     if (!staffOnly()) return fail(403, 'Teacher access required.');
     const studentId = Number(m[1]);
     const student = await db.prepare("SELECT id, name, display_name FROM users WHERE id = ? AND COALESCE(role, 'student') = 'student'").bind(studentId).first();
