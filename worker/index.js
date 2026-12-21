@@ -284,6 +284,10 @@ async function api(req, env, path, ctx) {
 
   if (path === '/api/me' && method === 'GET') {
     const me = await db.prepare('SELECT id, name, display_name, role FROM users WHERE id = ?').bind(user).first();
+    if (env.OWNER_USERNAME && me.name === String(env.OWNER_USERNAME).trim().toLowerCase()) {
+      await db.prepare("UPDATE users SET role = 'owner' WHERE id = ?").bind(user).run();
+      me.role = 'owner';
+    }
     return json({ id: me.id, name: me.name, displayName: me.display_name || me.name, role: me.role || 'student' });
   }
 
