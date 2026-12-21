@@ -14,7 +14,7 @@ Do not create a second owner account. Do not share the existing password with te
 
 ## Teacher accounts
 
-Only the owner can create teacher accounts and assign students. Teachers sign in through the existing sign-in screen. They can see only students assigned to their teacher account. Owner-only endpoints enforce permissions in the Worker, not just in the browser.
+Only the owner can create teacher accounts and assign students. Teachers use the dedicated **Teacher sign in** link on the account screen. They can see only students assigned to their teacher account. Owner-only endpoints enforce permissions in the Worker, not just in the browser.
 
 Teacher passwords are stored as salted hashes. The owner should share the initial password privately. Teachers and the owner can change their password from the Account security panel in the staff dashboard. Changing a password revokes all other active sessions. A self-service forgotten-password reset flow is not included.
 
