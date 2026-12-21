@@ -382,12 +382,12 @@
     app.innerHTML = `<h1>Save your progress</h1><form class="card" id="f" style="max-width:460px">
       <p><label>Email or username<input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label></p>
       <p id="student-name-wrap" hidden><label>Your full name<input id="student-name" type="text" autocomplete="name" minlength="2" maxlength="60" placeholder="Name shown on your profile"></label></p>
-      <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label></p>
+      <p><label>Password<input id="pw" type="password" autocomplete="current-password" minlength="6" required></label></p>
       <div class="row"><button type="submit" name="login">Sign in</button><button type="submit" name="register" class="ghost">Create account</button></div>
       <p id="msg" class="soft" role="status"></p><p class="soft">Your name will appear on your student profile. Use a password you can keep safe; there is currently no password reset.</p><p class="soft"><a href="#/teacher-login">Teacher or platform owner? Sign in to the staff workspace here.</a></p></form>`;
     const form=$('f'), nameWrap=$('student-name-wrap'), nameInput=$('student-name');
-    form.querySelector('[name="register"]').addEventListener('click',()=>{nameWrap.hidden=false;nameInput.required=true;});
-    form.querySelector('[name="login"]').addEventListener('click',()=>{nameWrap.hidden=true;nameInput.required=false;});
+    form.querySelector('[name="register"]').addEventListener('click',()=>{nameWrap.hidden=false;nameInput.required=true;$('pw').minLength=8;});
+    form.querySelector('[name="login"]').addEventListener('click',()=>{nameWrap.hidden=true;nameInput.required=false;$('pw').minLength=6;});
     form.onsubmit = async e => {
       e.preventDefault();
       const mode = e.submitter?.name || 'login';
