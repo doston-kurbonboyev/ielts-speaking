@@ -77,6 +77,15 @@
     await flush(); await pull(); label();
   }
 
+  // One-time owner setup. The secret is typed on this screen and sent only to this site's own Worker.
+  async function ownerSetup(secret, name, password, displayName) {
+    name = name.trim().toLowerCase();
+    if (password.length < 8) throw new Error('Use a password of at least 8 characters.');
+    const res = await api('owner/setup', { method: 'POST', body: JSON.stringify({ name, key: await derive(name, password), displayName: String(displayName || '').trim() }), headers: { 'content-type': 'application/json', 'x-owner-setup-secret': secret.trim() } });
+    auth = await res.json(); write('ism-auth', auth); window.dispatchEvent(new Event('role-change'));
+    await pull(); label();
+  }
+
   async function signOut() {
     await flush();
     if (auth && Object.keys(queue).length && !confirm('Some progress has not been uploaded yet and will be lost. Sign out anyway?')) return false;
@@ -120,7 +129,7 @@
     if (n) (n.querySelector('span') || n).textContent = auth ? auth.name.split('@')[0] : 'Sign in';
   }
 
-  window.Cloud = { get user() { return auth?.name || null; }, get role() { return auth?.role || 'student'; }, get displayName() { return auth?.displayName || auth?.display_name || auth?.name || ''; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe, refreshUser, deriveKey: derive };
+  window.Cloud = { ownerSetup, get user() { return auth?.name || null; }, get role() { return auth?.role || 'student'; }, get displayName() { return auth?.displayName || auth?.display_name || auth?.name || ''; }, get waiting() { return Object.keys(queue).length; }, api, signIn, signOut, flush, pull, transcribe, refreshUser, deriveKey: derive };
   window.addEventListener('online', flush);
   setInterval(flush, 30000);
   label();

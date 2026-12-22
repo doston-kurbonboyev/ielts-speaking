@@ -80,7 +80,7 @@ async function account(req, env, path, ctx) {
   }
   await db.prepare('UPDATE users SET fails = 0 WHERE id = ?').bind(row.id).run();
   // Owner privileges are granted only to the configured existing account after password verification.
-  if (env.OWNER_USERNAME && user === String(env.OWNER_USERNAME).trim().toLowerCase()) {
+  if (ownerName(env) && user === ownerName(env)) {
     await db.prepare("UPDATE users SET role = 'owner' WHERE id = ?").bind(row.id).run();
     row.role = 'owner';
   }
@@ -261,6 +261,7 @@ async function pronCoach(req, env, user) {
     return json(out);
   } catch (e) { console.error('Pronunciation coach failed', e); return fail(503, 'The coach could not answer right now. Please try again.'); }
 }
+const ownerName = env => String(env.OWNER_USERNAME || env.OWNER_USER || '').trim().toLowerCase();
 async function api(req, env, path, ctx) {
   const db = env.DB, method = req.method;
   if (!ready) {
@@ -271,7 +272,7 @@ async function api(req, env, path, ctx) {
   }
   // One-time owner provisioning. Requires a high-entropy Cloudflare secret and closes after an owner exists.
   if (path === '/api/owner/setup' && method === 'POST') {
-    const configuredName = String(env.OWNER_USERNAME || '').trim().toLowerCase();
+    const configuredName = ownerName(env);
     const expectedSecret = String(env.OWNER_SETUP_SECRET || '');
     const suppliedSecret = String(req.headers.get('x-owner-setup-secret') || '');
     if (!configuredName || expectedSecret.length < 32 || suppliedSecret.length < 32 ||
@@ -286,6 +287,14 @@ async function api(req, env, path, ctx) {
     if (displayName.length < 2 || displayName.length > 60) return fail(400, 'Enter a display name between 2 and 60 characters.');
     if (!/^[0-9a-f]{64}$/.test(key)) return fail(400, 'A valid password key is required.');
     const salt = random();
+    // The setup secret proves ownership of the platform: if the owner username was already registered as a normal
+    // account (for example with a forgotten password), take that account over instead of failing.
+    const taken = await db.prepare('SELECT id FROM users WHERE name = ?').bind(name).first();
+    if (taken) {
+      await db.prepare("UPDATE users SET salt = ?, hash = ?, display_name = ?, role = 'owner', fails = 0, locked = 0 WHERE id = ?").bind(salt, await sha(salt + key), displayName, taken.id).run();
+      await db.prepare('DELETE FROM tokens WHERE user = ?').bind(taken.id).run();
+      return newToken(db, taken.id, name, displayName, 'owner');
+    }
     try {
       const made = await db.prepare("INSERT INTO users (name, display_name, salt, hash, role) VALUES (?, ?, ?, ?, 'owner') RETURNING id")
         .bind(name, displayName, salt, await sha(salt + key)).first();
@@ -309,7 +318,7 @@ async function api(req, env, path, ctx) {
 
   if (path === '/api/me' && method === 'GET') {
     const me = await db.prepare('SELECT id, name, display_name, role FROM users WHERE id = ?').bind(user).first();
-    if (env.OWNER_USERNAME && me.name === String(env.OWNER_USERNAME).trim().toLowerCase()) {
+    if (ownerName(env) && me.name === ownerName(env)) {
       await db.prepare("UPDATE users SET role = 'owner' WHERE id = ?").bind(user).run();
       me.role = 'owner';
     }
