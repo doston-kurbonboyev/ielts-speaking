@@ -269,6 +269,32 @@ async function api(req, env, path, ctx) {
     try { await db.prepare("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'student'").run(); } catch (e) { /* Column already exists. */ }
     ready = true;
   }
+  // One-time owner provisioning. Requires a high-entropy Cloudflare secret and closes after an owner exists.
+  if (path === '/api/owner/setup' && method === 'POST') {
+    const configuredName = String(env.OWNER_USERNAME || '').trim().toLowerCase();
+    const expectedSecret = String(env.OWNER_SETUP_SECRET || '');
+    const suppliedSecret = String(req.headers.get('x-owner-setup-secret') || '');
+    if (!configuredName || expectedSecret.length < 32 || suppliedSecret.length < 32 ||
+        await sha(suppliedSecret) !== await sha(expectedSecret)) return fail(404, 'Owner setup is unavailable.');
+    const existingOwner = await db.prepare("SELECT id FROM users WHERE role = 'owner' LIMIT 1").first();
+    if (existingOwner) return fail(409, 'An owner account has already been created.');
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid owner setup request.'); }
+    const name = String(input?.name || '').trim().toLowerCase();
+    const displayName = String(input?.displayName || '').trim();
+    const key = String(input?.key || '');
+    if (name !== configuredName) return fail(400, 'The username does not match the configured owner username.');
+    if (displayName.length < 2 || displayName.length > 60) return fail(400, 'Enter a display name between 2 and 60 characters.');
+    if (!/^[0-9a-f]{64}$/.test(key)) return fail(400, 'A valid password key is required.');
+    const salt = random();
+    try {
+      const made = await db.prepare("INSERT INTO users (name, display_name, salt, hash, role) VALUES (?, ?, ?, ?, 'owner') RETURNING id")
+        .bind(name, displayName, salt, await sha(salt + key)).first();
+      await db.prepare('INSERT OR REPLACE INTO joined VALUES (?, ?)').bind(made.id, Date.now()).run();
+      return newToken(db, made.id, name, displayName, 'owner');
+    } catch (e) {
+      return fail(409, 'The owner username is already registered.');
+    }
+  }
   if (method === 'POST' && (path === '/api/register' || path === '/api/login')) return account(req, env, path, ctx);
 
   const bearer = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
