@@ -74,10 +74,10 @@
       (state.mode==='why'?'<div class="lab-steps"><label>Why 1<input id="why1" placeholder="Because..."></label><label>Why 2<input id="why2" placeholder="This matters because..."></label><label>Why 3<input id="why3" placeholder="As a result..."></label></div>':'')+
       (state.mode==='angles'?'<div class="lab-chips">'+['Money','Health','Education','Technology','Future'].map(x=>'<label><input type="checkbox" value="'+x+'"> '+x+'</label>').join('')+'</div>':'')+
       (state.mode==='sides'?'<div class="lab-steps"><label>For<input id="sideFor" placeholder="A benefit is..."></label><label>Against<input id="sideAgainst" placeholder="On the other hand..."></label></div>':'')+
-      '<div class="lab-timer"><div class="lab-clock" id="lab-clock">'+fmt(seconds)+'</div><p id="lab-status">Ready when you are</p></div><div class="lab-controls"><button class="lab-primary" id="lab-record">Start recording & timer</button><button id="lab-stop" disabled>Stop</button><button id="lab-replay" disabled>Replay</button></div><div class="lab-transcript"><label for="lab-transcript">Transcript (edit if needed)</label><textarea id="lab-transcript" placeholder="Your live transcript will appear here...">'+esc(state.transcript)+'</textarea><p class="lab-muted" id="lab-mic-note">Recording stays on this device until saved. Microphone access is required.</p></div><div class="lab-controls"><button id="lab-feedback" disabled>Analyse my answer</button><button id="lab-save" class="lab-secondary">Save attempt</button></div><div id="lab-feedback-out"></div><div class="lab-controls"><button id="lab-next" class="lab-secondary">Next prompt</button></div></div>';
+      '<div class="lab-timer"><div class="lab-clock" id="lab-clock">'+fmt(state.mode==='random'?60:seconds)+'</div><p id="lab-status">'+(state.mode==='random'?'One minute to make notes':'Ready when you are')+'</p></div>'+(state.mode==='random'?'<label class="lab-field">One-minute notes<textarea id="lab-notes" placeholder="Write keywords only; no full sentences..."></textarea></label>':'')+'<div class="lab-controls"><button class="lab-primary" id="lab-record">'+(state.mode==='random'?'Start 1-minute preparation':'Start recording & timer')+'</button><button id="lab-stop" disabled>Stop</button><button id="lab-replay" disabled>Replay</button></div><div class="lab-transcript"><label for="lab-transcript">Transcript (edit if needed)</label><textarea id="lab-transcript" placeholder="Your live transcript will appear here...">'+esc(state.transcript)+'</textarea><p class="lab-muted" id="lab-mic-note">Recording stays on this device until saved. Microphone access is required.</p></div><div class="lab-controls"><button id="lab-feedback" disabled>Analyse my answer</button><button id="lab-save" class="lab-secondary">Save attempt</button></div><div id="lab-feedback-out"></div><div class="lab-controls"><button id="lab-next" class="lab-secondary">Next prompt</button></div></div>';
     const $=id=>root.querySelector('#'+id);
     if(state.mode==='five')$('lab-story').oninput=e=>state.story=e.target.value;
-    $('lab-record').onclick=()=>record(seconds);
+    $('lab-record').onclick=()=>{if(state.mode==='random')prepareRandom();else record(seconds)};
     $('lab-stop').onclick=()=>stop();
     $('lab-replay').onclick=()=>{if(state.blob){const a=new Audio(URL.createObjectURL(state.blob));a.play()}};
     $('lab-transcript').oninput=e=>state.transcript=e.target.value;
@@ -86,6 +86,7 @@
     $('lab-next').onclick=()=>{if(state.take?.active)stop();if(state.mode==='four'){state.round=(state.round+1)%3;if(state.round===0)state.index=(state.index+1)%5}else state.index=(state.index+1)%5;state.transcript='';state.blob=null;render()};
   }
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record'),clock=root.querySelector('#lab-clock'),status=root.querySelector('#lab-status');btn.disabled=true;let left=60;const tick=()=>{clock.textContent=fmt(left);if(left<=0){clearInterval(state.timer);status.textContent='Preparation finished · your 2-minute answer starts now';record(120);return}left--};tick();state.timer=setInterval(tick,1000)}
   async function record(seconds){
     const root=document.getElementById('lab-content'),$=id=>root.querySelector('#'+id);
     $('lab-record').disabled=true;
@@ -97,7 +98,7 @@
   }
   async function stop(){
     if(state.timer)clearInterval(state.timer);state.timer=null;
-    if(state.take?.active){const result=await state.take.stop();state.blob=result.blob;state.transcript=result.transcript||state.transcript;state.duration=result.duration;state.take=null}
+    if(state.take?.active){const result=await state.take.stop();state.blob=result.blob;state.transcript=result.transcript||state.transcript;state.duration=result.duration;state.take=null;if(state.blob&&!state.transcript){try{const tr=await Cloud.api('transcribe',{method:'POST',body:state.blob,headers:{'content-type':state.blob.type||'audio/webm'}});state.transcript=(await tr.json()).text||''}catch(e){/* Keep the audio; transcript can be edited or retried. */}}}
     state.recording=false;
     const root=document.getElementById('lab-content');if(!root)return;
     root.querySelector('#lab-status').textContent='Recording saved locally · ready for review';
