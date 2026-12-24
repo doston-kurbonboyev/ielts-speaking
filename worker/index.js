@@ -573,7 +573,8 @@ async function api(req, env, path, ctx) {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();
     return json({});
   }
-  if (path === '/api/ppf/coach' && method === 'POST') return ppfCoach(req, env, user);\n  if (path === '/api/practice-lab/feedback' && method === 'POST') return practiceLabFeedback(req, env, user);
+  if (path === '/api/ppf/coach' && method === 'POST') return ppfCoach(req, env, user);
+  if (path === '/api/practice-lab/feedback' && method === 'POST') return practiceLabFeedback(req, env, user);
   if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
   if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
   if (path === '/api/pron-coach' && method === 'POST') return pronCoach(req, env, user);
