@@ -4,26 +4,25 @@
 @media(max-width:380px){.lab-grid{grid-template-columns:1fr}}
 
 
-/* Immersive speaking exam stage */
-.lab-exam-stage{position:relative;isolation:isolate;overflow:hidden;min-height:270px;margin:18px 0;padding:26px 18px 20px;border:1px solid #7186ff44;border-radius:22px;background:radial-gradient(ellipse at 50% 110%,#344d9b66,transparent 55%),linear-gradient(145deg,#0b1434,#111b42 60%,#10142d);text-align:center}
-.lab-focus-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.55}
-.lab-focus-orbit span{position:absolute;width:130px;height:130px;border:1px solid #6b8fff55;border-radius:50%;animation:lab-orbit-pulse 4s ease-in-out infinite}
-.lab-focus-orbit span:nth-child(2){width:190px;height:190px;animation-delay:1s}
-.lab-focus-orbit span:nth-child(3){width:250px;height:250px;animation-delay:2s}
+/* Focused IELTS exam stage: no cartoon examiner or visible running clock. */
+.lab-exam-stage{position:relative;isolation:isolate;overflow:hidden;min-height:230px;margin:18px 0;padding:25px 18px 20px;border:1px solid #7186ff44;border-radius:22px;background:radial-gradient(ellipse at 50% 110%,#344d9b66,transparent 55%),linear-gradient(145deg,#0b1434,#111b42 60%,#10142d);text-align:center}
+.lab-focus-orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.5}
+.lab-focus-orbit span{position:absolute;width:125px;height:125px;border:1px solid #6b8fff55;border-radius:50%;animation:lab-orbit-pulse 4s ease-in-out infinite}
+.lab-focus-orbit span:nth-child(2){width:185px;height:185px;animation-delay:1s}
+.lab-focus-orbit span:nth-child(3){width:245px;height:245px;animation-delay:2s}
 .lab-stage-label{position:relative;z-index:2;color:#a9baff;font-size:.72rem;font-weight:900;letter-spacing:.19em}
 .lab-exam-stage>p{position:relative;z-index:2;color:#d7defe;margin:10px 0 4px}
-.lab-examiner{position:relative;z-index:2;width:170px;height:205px;margin:18px auto 8px;opacity:.22;transform:translateY(16px) scale(.94);transition:opacity .7s,transform .7s;filter:drop-shadow(0 12px 28px #647bff55)}
-.lab-examiner-glow{position:absolute;inset:10px 12px 0;border-radius:50%;background:radial-gradient(ellipse,#7c8cff44,transparent 68%);filter:blur(10px)}
-.lab-examiner-head{position:absolute;top:8px;left:62px;width:48px;height:59px;border-radius:48% 48% 44% 44%;background:linear-gradient(120deg,#e5c5a7,#9e7890 70%,#475a83);box-shadow:inset -8px -2px 0 #28395c}
-.lab-examiner-neck{position:absolute;top:60px;left:78px;width:18px;height:22px;background:#b38c91}
-.lab-examiner-body{position:absolute;top:76px;left:30px;width:112px;height:112px;border-radius:48% 48% 12px 12px;background:linear-gradient(110deg,#253d69,#536b9a 48%,#1b2a4d);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);border-top:3px solid #a9baff}
-.lab-examiner-lapel{position:absolute;top:0;left:43px;width:26px;height:60px;border-left:2px solid #a9baff;border-right:2px solid #a9baff;transform:skew(-8deg)}
-.lab-examiner-caption{position:absolute;bottom:0;width:100%;font-size:.6rem;letter-spacing:.22em;color:#aab9ee;font-weight:800}
-.lab-exam-stage.is-preparing .lab-focus-orbit span{animation-duration:2.5s;opacity:.9}
-.lab-exam-stage.is-speaking .lab-examiner{opacity:1;transform:translateY(0) scale(1);animation:lab-examiner-breathe 3.8s ease-in-out infinite}
-.lab-exam-stage.is-speaking .lab-examiner-head{animation:lab-examiner-listen 5s ease-in-out infinite}
-.lab-exam-stage.is-review .lab-examiner{opacity:.38;transform:translateY(4px) scale(.96)}
-.lab-wave-wrap{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;margin:14px auto 0;opacity:.48;transition:opacity .3s}
+.lab-stage-visual{position:relative;z-index:2;width:150px;height:92px;margin:16px auto 8px;display:grid;place-items:center}
+.lab-focus-ring{position:absolute;width:54px;height:54px;border:1px solid #7e91ff88;border-radius:50%;animation:lab-focus-breathe 3s ease-in-out infinite}
+.lab-focus-ring:nth-child(2){width:88px;height:88px;animation-delay:.5s}
+.lab-focus-ring:nth-child(3){width:126px;height:126px;animation-delay:1s}
+.lab-stage-core{font-size:.62rem;font-weight:900;letter-spacing:.24em;color:#b8c8ff}
+.lab-exam-stage.is-speaking .lab-stage-core{color:#ffb5c3}
+.lab-exam-stage.is-speaking .lab-focus-ring{border-color:#ff648488;animation-duration:1.2s}
+.lab-countdown{position:relative;z-index:5;width:76px;height:76px;margin:14px auto 2px;display:grid;place-items:center;border-radius:50%;border:2px solid #ff526e;background:#4a1023;color:#fff;font:900 2.25rem/1 var(--display);font-variant-numeric:tabular-nums;box-shadow:0 0 0 7px #ff526e22,0 0 32px #ff315a66;animation:lab-warning-pulse .75s ease-in-out infinite alternate}
+.lab-countdown[hidden]{display:none}
+.lab-countdown.urgent{color:#fff}
+.lab-wave-wrap{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;margin:14px auto 0;opacity:.42;transition:opacity .3s}
 .lab-wave-wrap.active{opacity:1}
 .lab-wave-label{font-size:.62rem;letter-spacing:.16em;font-weight:900;color:#9fb4ff}
 .lab-rec-dot{width:8px;height:8px;border-radius:50%;background:#66708c;display:inline-block}
@@ -31,9 +30,11 @@
 .lab-wave{height:48px;display:flex;align-items:center;justify-content:center;gap:3px;width:min(100%,380px)}
 .lab-wave i{display:block;width:4px;height:32px;border-radius:8px;background:linear-gradient(180deg,#48d9ff,#8875ff);transform:scaleY(.08);transition:transform .08s linear;transform-origin:center}
 .lab-wave-hint{font-size:.68rem;color:#8998c8}
+.lab-transcript[hidden],.lab-review-controls[hidden]{display:none}
+.lab-field textarea:disabled{opacity:.72;border-color:#ff647466;cursor:not-allowed}
 @keyframes lab-orbit-pulse{0%,100%{transform:scale(.9);opacity:.25}50%{transform:scale(1.08);opacity:.8}}
-@keyframes lab-examiner-breathe{0%,100%{filter:drop-shadow(0 12px 25px #647bff33)}50%{filter:drop-shadow(0 12px 38px #647bff88)}}
-@keyframes lab-examiner-listen{0%,100%{transform:rotate(0)}45%{transform:rotate(2deg)}70%{transform:rotate(-1deg)}}
+@keyframes lab-focus-breathe{0%,100%{transform:scale(.82);opacity:.25}50%{transform:scale(1.12);opacity:.9}}
+@keyframes lab-warning-pulse{to{transform:scale(1.07);box-shadow:0 0 0 12px #ff526e11,0 0 42px #ff315a99}}
 @keyframes lab-rec-pulse{50%{box-shadow:0 0 0 9px #ff547500}}
-@media(max-width:520px){.lab-exam-stage{min-height:250px;padding:20px 12px}.lab-examiner{transform:scale(.86);margin:10px auto 0}.lab-wave i{width:3px}}
+@media(max-width:520px){.lab-exam-stage{min-height:220px;padding:20px 12px}.lab-wave i{width:3px}}
 @media(prefers-reduced-motion:reduce){.lab-exam-stage *, .lab-focus-orbit span{animation:none!important;transition:none!important}}
