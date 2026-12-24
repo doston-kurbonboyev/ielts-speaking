@@ -42,12 +42,21 @@
     sides:['Switch sides','Build balanced arguments and avoid defending only your first instinct.','Speak for 40 seconds in favour, 40 seconds against, then give a qualified final opinion.'],
     angles:['Five angles','Generate ideas systematically when a Part 3 topic feels unfamiliar.','Consider money, health, education, technology and the future; choose the strongest one or two.']
   };
-  let state={mode:'random',screen:'learn',index:0,round:0,story:'',notes:'',take:null,blob:null,transcript:'',timer:null,remaining:0,started:0,attemptId:null,recording:false};
+  let state={mode:'random',screen:'learn',index:0,round:0,story:'',notes:'',take:null,blob:null,transcript:'',timer:null,remaining:0,started:0,attemptId:null,recording:false,topic:'',level:'Intermediate',queue:[],currentTopic:'Practice Lab'};
   const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   const shuffle=a=>[...a].sort(()=>Math.random()-.5);
   const modes=[['random','Random card','Part 2'],['four','4–3–2','Part 2'],['five','One story, five cards','Part 2'],['why','Why ladder','Part 3'],['sides','Switch sides','Part 3'],['angles','Five angles','Part 3']];
-  const cards=()=>prompts[state.mode==='random'?'random':state.mode==='five'?'five':state.mode==='four'?'random':'random'];
-  function shell(){return '<section class="lab-hero"><div><span class="lab-kicker">SPEAKING WORKOUTS · PART 2 & 3</span><h1>Practice Lab</h1><p>Train one speaking skill at a time. Your attempts stay in your history.</p></div><div class="lab-orbit">✦</div></section><div class="lab-tabs"><button data-tab="learn">Learn</button><button data-tab="practice">Practise</button><button data-tab="history">History</button></div><div id="lab-content"></div>'}
+  const cards=()=>prompts[state.mode==='five'?'five':'random'];
+  const topicName=q=>(q&&String(q.topic||'').trim())||'General practice';
+  function promptPool(){
+    const part=['random','four','five'].includes(state.mode)?2:3;
+    const bank=(window.BANK&&Array.isArray(BANK[part]))?BANK[part]:[];
+    return bank.filter(q=>q&&q.text&&(['Intermediate','Advanced'].includes(q.level))&&(!state.topic||topicName(q)===state.topic)&&(!state.level||q.level===state.level));
+  }
+  function refreshQueue(){state.queue=shuffle(promptPool());state.index=0;state.selectedPrompt=null;state.currentBullets=[];}
+  function topicOptions(){const part=['random','four','five'].includes(state.mode)?2:3;const bank=(window.BANK&&BANK[part])||[];return [...new Set(bank.filter(q=>q&&['Intermediate','Advanced'].includes(q.level)).map(topicName))].sort();}
+  function bankCount(){const b=window.BANK||{};return [2,3].reduce((n,p)=>n+((b[p]||[]).filter(q=>q&&q.text&&['Intermediate','Advanced'].includes(q.level)).length),0)}
+  function shell(){return '<section class="lab-hero"><div><span class="lab-kicker">SPEAKING WORKOUTS · PART 2 & 3</span><h1>Practice Lab</h1><p>Train one speaking skill at a time. Explore '+bankCount().toLocaleString()+' Intermediate to Advanced prompts, with topic filters and saved history.</p></div><div class="lab-orbit">✦</div></section><div class="lab-tabs"><button data-tab="learn">Learn</button><button data-tab="practice">Practise</button><button data-tab="history">History</button></div><div id="lab-content"></div>'}
   function page(){app().innerHTML=shell();app().querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(state.take?.active)return;state.screen=b.dataset.tab;render()});render()}
   function render(){
     const root=document.getElementById('lab-content');if(!root)return;
@@ -56,26 +65,32 @@
   }
   function learnPage(root){
     root.innerHTML='<div class="lab-grid">'+modes.map(([id,n,p])=>'<button class="lab-mode '+(id===state.mode?'chosen':'')+'" data-mode="'+id+'"><span>'+p+'</span><b>'+n+'</b><small>'+learn[id][1]+'</small></button>').join('')+'</div><section class="lab-panel"><span class="lab-kicker">LEARN THE METHOD</span><h2>'+learn[state.mode][0]+'</h2><p>'+learn[state.mode][1]+'</p><h3>How to do it</h3><p>'+learn[state.mode][2]+'</p><div class="lab-example"><b>Worked example</b><p>'+examples[state.mode]+'</p></div><button class="lab-primary" id="lab-start">Start practising <span>→</span></button></section>';
-    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});root.querySelector('#lab-start').onclick=()=>{state.screen='practice';state.index=0;state.round=0;render()};
+    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;state.topic='';refreshQueue();render()});root.querySelector('#lab-start').onclick=()=>{state.screen='practice';state.index=0;state.round=0;refreshQueue();render()};
   }
   function promptFor(){
-    if(state.mode==='why')return prompts.why[state.index%5];
-    if(state.mode==='sides')return prompts.sides[state.index%5];
-    if(state.mode==='angles')return prompts.angles[state.index%5];
-    return (state.mode==='five'?prompts.five:prompts.random)[state.index%5];
+    if(state.mode==='five') { const q=prompts.five[state.index%5]; state.currentTopic=['People','Places','Objects','Events','Skills'][state.index%5];state.currentBullets=q.b;state.currentLevel='Intermediate'; return q.t; }
+    if(!state.queue.length)refreshQueue();
+    const q=state.queue[state.index%state.queue.length];
+    if(q){state.currentTopic=topicName(q);state.currentLevel=q.level||'Intermediate';state.currentBullets=[...(q.bullets||[]),...(q.closing?[q.closing]:[])];return q.text;}
+    state.currentTopic='General practice';state.currentLevel='Intermediate';state.currentBullets=[];
+    const fallback=state.mode==='why'?prompts.why:state.mode==='sides'?prompts.sides:prompts.angles;
+    return fallback[state.index%fallback.length];
   }
   function practicePage(root){
     const q=promptFor(), isP2=['random','four','five'].includes(state.mode);
     const round=state.mode==='four'?state.round:0;
     const seconds=state.mode==='four'?[240,180,120][round]:state.mode==='random'?120:state.mode==='sides'?40:state.mode==='why'?35:state.mode==='angles'?60:120;
     const title=learn[state.mode][0];
-    root.innerHTML='<div class="lab-workout"><div class="lab-workout-head"><div><span class="lab-kicker">'+(isP2?'PART 2':'PART 3')+' · '+title.toUpperCase()+'</span><h2>'+title+'</h2></div><span class="lab-round">'+(state.mode==='four'?'ROUND '+(round+1)+' / 3':'QUESTION '+(state.index+1)+' / 5')+'</span></div><div class="lab-prompt"><span class="lab-kicker">YOUR PROMPT</span><h3>'+esc(q)+'</h3>'+((state.mode==='random'||state.mode==='five')?'<ul>'+cards()[state.index%5].b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'+
+    const topicBar='<div class="lab-filters"><label>Topic<select id="lab-topic"><option value="">All topics</option>'+topicOptions().map(t=>'<option value="'+esc(t)+'" '+(state.topic===t?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><label>Level<select id="lab-level"><option value="Intermediate" '+(state.level==='Intermediate'?'selected':'')+'>Intermediate</option><option value="Advanced" '+(state.level==='Advanced'?'selected':'')+'>Advanced · C1+</option><option value="" '+(!state.level?'selected':'')+'>All levels</option></select></label><span class="lab-muted">'+promptPool().length+' available prompts in this filter</span></div>';
+    root.innerHTML=topicBar+'<div class="lab-workout"><div class="lab-workout-head"><div><span class="lab-kicker">'+(isP2?'PART 2':'PART 3')+' · '+title.toUpperCase()+'</span><h2>'+title+'</h2></div><span class="lab-round">'+(state.mode==='four'?'ROUND '+(round+1)+' / 3':'QUESTION '+(state.index+1)+' / 5')+'</span></div><div class="lab-prompt"><span class="lab-kicker">YOUR PROMPT</span><h3>'+esc(q)+'</h3>'+((state.mode==='random'||state.mode==='four'||state.mode==='five')&&state.currentBullets.length?'<ul>'+state.currentBullets.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'+
       (state.mode==='five'?'<label class="lab-field">Your reusable story<textarea id="lab-story" placeholder="Write your story once, then adapt it to each card...">'+esc(state.story)+'</textarea></label><div class="lab-chips">'+['Person','Place','Object','Event','Skill'].map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
       (state.mode==='why'?'<div class="lab-steps"><label>Why 1<input id="why1" placeholder="Because..."></label><label>Why 2<input id="why2" placeholder="This matters because..."></label><label>Why 3<input id="why3" placeholder="As a result..."></label></div>':'')+
       (state.mode==='angles'?'<div class="lab-chips">'+['Money','Health','Education','Technology','Future'].map(x=>'<label><input type="checkbox" value="'+x+'"> '+x+'</label>').join('')+'</div>':'')+
       (state.mode==='sides'?'<div class="lab-steps"><label>For<input id="sideFor" placeholder="A benefit is..."></label><label>Against<input id="sideAgainst" placeholder="On the other hand..."></label></div>':'')+
       '<div class="lab-timer"><div class="lab-clock" id="lab-clock">'+fmt(state.mode==='random'?60:seconds)+'</div><p id="lab-status">'+(state.mode==='random'?'One minute to make notes':'Ready when you are')+'</p></div>'+(state.mode==='random'?'<label class="lab-field">One-minute notes<textarea id="lab-notes" placeholder="Write keywords only; no full sentences..."></textarea></label>':'')+'<div class="lab-controls"><button class="lab-primary" id="lab-record">'+(state.mode==='random'?'Start 1-minute preparation':'Start recording & timer')+'</button><button id="lab-stop" disabled>Stop</button><button id="lab-replay" disabled>Replay</button></div><div class="lab-transcript"><label for="lab-transcript">Transcript (edit if needed)</label><textarea id="lab-transcript" placeholder="Your live transcript will appear here...">'+esc(state.transcript)+'</textarea><p class="lab-muted" id="lab-mic-note">Recording stays on this device until saved. Microphone access is required.</p></div><div class="lab-controls"><button id="lab-feedback" disabled>Analyse my answer</button><button id="lab-save" class="lab-secondary">Save attempt</button></div><div id="lab-feedback-out"></div><div class="lab-controls"><button id="lab-next" class="lab-secondary">Next prompt</button></div></div>';
     const $=id=>root.querySelector('#'+id);
+    $('lab-topic').onchange=e=>{state.topic=e.target.value;refreshQueue();render()};
+    $('lab-level').onchange=e=>{state.level=e.target.value;refreshQueue();render()};
     if(state.mode==='five')$('lab-story').oninput=e=>state.story=e.target.value;
     $('lab-record').onclick=()=>{if(state.mode==='random')prepareRandom();else record(seconds)};
     $('lab-stop').onclick=()=>stop();
@@ -83,7 +98,7 @@
     $('lab-transcript').oninput=e=>state.transcript=e.target.value;
     $('lab-feedback').onclick=()=>feedback(q,root);
     $('lab-save').onclick=()=>save(q,seconds);
-    $('lab-next').onclick=()=>{if(state.take?.active)stop();if(state.mode==='four'){state.round=(state.round+1)%3;if(state.round===0)state.index=(state.index+1)%5}else state.index=(state.index+1)%5;state.transcript='';state.blob=null;render()};
+    $('lab-next').onclick=()=>{if(state.take?.active)stop();if(state.mode==='four'){state.round=(state.round+1)%3;if(state.round===0)state.index=(state.index+1)%Math.max(1,state.queue.length)}else state.index=(state.index+1)%Math.max(1,state.queue.length);state.transcript='';state.blob=null;render()};
   }
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record'),clock=root.querySelector('#lab-clock'),status=root.querySelector('#lab-status');btn.disabled=true;let left=60;const tick=()=>{clock.textContent=fmt(left);if(left<=0){clearInterval(state.timer);status.textContent='Preparation finished · your 2-minute answer starts now';record(120);return}left--};tick();state.timer=setInterval(tick,1000)}
@@ -107,7 +122,7 @@
   }
   async function save(q,seconds){
     if(state.take?.active)await stop();
-    const id=uid(),a={id,sessionId:'lab-'+id,qid:'lab-'+state.mode+'-'+state.index+'-'+state.round,part:['random','four','five'].includes(state.mode)?2:3,topic:'Practice Lab · '+learn[state.mode][0],question:q,mode:'practice-lab:'+state.mode,at:Date.now(),duration:state.duration||0,transcript:state.transcript,hasAudio:!!state.blob,tStatus:state.transcript?'ok':'empty',lab:{mode:state.mode,round:state.round,story:state.story}};
+    const id=uid(),a={id,sessionId:'lab-'+id,qid:'lab-'+state.mode+'-'+state.index+'-'+state.round,part:['random','four','five'].includes(state.mode)?2:3,topic:state.currentTopic||'General practice',level:state.currentLevel||'Intermediate',question:q,mode:'practice-lab:'+state.mode,at:Date.now(),duration:state.duration||0,transcript:state.transcript,hasAudio:!!state.blob,tStatus:state.transcript?'ok':'empty',lab:{mode:state.mode,round:state.round,story:state.story}};
     await Store.put('attempts',a);await Store.put('sessions',{id:a.sessionId,mode:'practice-lab',title:'Practice Lab · '+learn[state.mode][0],at:a.at});
     if(state.blob)await Store.put('audio',{id,blob:state.blob});
     state.attemptId=id;const out=document.querySelector('#lab-feedback-out');if(out)out.innerHTML='<p class="lab-success">Attempt saved to your history.</p>';
@@ -125,7 +140,7 @@
   }
   async function historyPage(root){
     const all=(await Store.all('attempts')).filter(a=>String(a.mode||'').startsWith('practice-lab:')).sort((a,b)=>b.at-a.at);
-    root.innerHTML=all.length?'<div class="lab-history">'+all.map(a=>'<article><span class="lab-kicker">'+esc(a.topic||'Practice Lab')+'</span><h3>'+esc(a.question)+'</h3><p>'+new Date(a.at).toLocaleString()+' · '+Math.round((a.duration||0))+' sec · '+(a.transcript? a.transcript.split(/\s+/).length+' words':'No transcript')+'</p><details><summary>View transcript and feedback</summary><p>'+esc(a.transcript||'No transcript')+'</p>'+(a.feedback?renderFeedback(a.feedback):'')+'</details></article>').join('')+'</div>':'<section class="lab-panel"><h2>No saved attempts yet</h2><p>Complete an exercise and choose Save attempt. Attempts are stored in your browser and synced to your account when signed in.</p></section>';
+    root.innerHTML=all.length?'<div class="lab-history">'+all.map(a=>'<article><span class="lab-kicker">'+esc(a.topic||'General practice')+'</span><h3>'+esc(a.question)+'</h3><p>'+new Date(a.at).toLocaleString()+' · '+Math.round((a.duration||0))+' sec · '+(a.transcript? a.transcript.split(/\s+/).length+' words':'No transcript')+'</p><details><summary>View transcript and feedback</summary><p>'+esc(a.transcript||'No transcript')+'</p>'+(a.feedback?renderFeedback(a.feedback):'')+'</details></article>').join('')+'</div>':'<section class="lab-panel"><h2>No saved attempts yet</h2><p>Complete an exercise and choose Save attempt. Attempts are stored in your browser and synced to your account when signed in.</p></section>';
   }
   window.PracticeLab={page};
 })();
