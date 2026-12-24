@@ -115,7 +115,7 @@ function bindCoach(){
  $('ppf-coach-send').onclick=()=>ask('coach');$('ppf-coach-review').onclick=()=>ask('review');
 }
 
-function render(){const root=$('app');root.innerHTML='<main class="ppf-shell">'+nav()+'<div id="ppf-content">'+({lesson:lesson,builder:builder,connect:connect,flex:flex,challenges:challenges,grammar:grammarChallenge,bank:bank,review:review,coach:coach}[tab] instanceof Function?await ({lesson:lesson,builder:builder,connect:connect,flex:flex,challenges:challenges,grammar:grammarChallenge,bank:bank,review:review}[tab]()) : '')+'</div></main>';bind()}
+async function render(){const root=$('app');root.innerHTML='<main class="ppf-shell">'+nav()+'<div id="ppf-content">'+({lesson:lesson,builder:builder,connect:connect,flex:flex,challenges:challenges,grammar:grammarChallenge,bank:bank,review:review,coach:coach}[tab] instanceof Function?await ({lesson:lesson,builder:builder,connect:connect,flex:flex,challenges:challenges,grammar:grammarChallenge,bank:bank,review:review,coach:coach}[tab]()) : '')+'</div></main>';bind()}
 function bind(){
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>showModel(b.dataset.reveal));
