@@ -1,13 +1,13 @@
 /* Persistence: IndexedDB for sessions, attempts and audio; memory fallback; settings in localStorage. */
 (function () {
-  const STORES = ['sessions', 'attempts', 'audio', 'learning'];
-  const mem = { sessions: new Map(), attempts: new Map(), audio: new Map(), learning: new Map() };
+  const STORES = ['sessions', 'attempts', 'audio', 'learning', 'lab'];
+  const mem = { sessions: new Map(), attempts: new Map(), audio: new Map(), learning: new Map(), lab: new Map() };
   let dbp = null;
   const Store = { persistent: true };
   function open() {
     return dbp || (dbp = new Promise(resolve => {
       let req;
-      try { req = indexedDB.open('ielts-speaking-master', 2); } catch (e) { Store.persistent = false; return resolve(null); }
+      try { req = indexedDB.open('ielts-speaking-master', 3); } catch (e) { Store.persistent = false; return resolve(null); }
       req.onupgradeneeded = () => STORES.forEach(s => { if (!req.result.objectStoreNames.contains(s)) req.result.createObjectStore(s, { keyPath: 'id' }); });
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => { Store.persistent = false; resolve(null); };

@@ -106,6 +106,7 @@
           <a href="#/random">${Art.icon('shuffle')}Random<small>Mixed questions, new ones first</small></a>
           <a href="#/practice/1">${Art.icon('chart')}By difficulty<small>Easy, intermediate or advanced</small></a>
           <a href="#/pronunciation">${Art.icon('play')}Pronunciation lab<small>Sounds, stress, rhythm, with an AI coach</small></a>
+          <a href="#/lab">${Art.icon('target')}Practice lab<small>Part 2 and 3 exercises with feedback</small></a>
           <a href="#/daily">${Art.icon('flame')}Daily challenge<small>Six fresh questions, the same for everyone today</small></a>
         </div>`;
       return;
@@ -397,7 +398,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page(), 'teacher-login': () => Management.teacherLogin() };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), lab: (ex, tab) => Lab.page(ex, tab), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page(), 'teacher-login': () => Management.teacherLogin() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);

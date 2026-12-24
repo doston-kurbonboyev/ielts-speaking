@@ -1,4 +1,5 @@
 /* Backend: accounts, saved progress, recordings, transcription and AI speaking assessment. */
+import { labFeedback, labWhy } from './lab.js';
 const MAX_AUDIO = 1_900_000;
 const USER_AUDIO_CAP = 25_000_000;
 const DAILY_SCRIPTS = 200;
@@ -459,13 +460,15 @@ async function api(req, env, path, ctx) {
   if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
   if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
   if (path === '/api/pron-coach' && method === 'POST') return pronCoach(req, env, user);
+  if (path === '/api/lab-feedback' && method === 'POST') return labFeedback(req, env, user);
+  if (path === '/api/lab-why' && method === 'POST') return labWhy(req, env, user);
   if (path === '/api/sync' && method === 'GET') {
     const { results } = await db.prepare('SELECT store, data FROM items WHERE user = ?').bind(user).all();
-    const out = { sessions: [], attempts: [], learning: [] };
-    results.forEach(r => out[r.store].push(JSON.parse(r.data)));
+    const out = { sessions: [], attempts: [], learning: [], lab: [] };
+    results.forEach(r => { if (out[r.store]) out[r.store].push(JSON.parse(r.data)); });
     return json(out);
   }
-  if ((m = path.match(/^\/api\/item\/(sessions|attempts|learning)\/([\w-]{1,40})$/))) {
+  if ((m = path.match(/^\/api\/item\/(sessions|attempts|learning|lab)\/([\w-]{1,40})$/))) {
     if (method === 'DELETE') { await db.prepare('DELETE FROM items WHERE user = ? AND store = ? AND id = ?').bind(user, m[1], m[2]).run(); return json({}); }
     if (method === 'PUT') {
       const text = await req.text();
