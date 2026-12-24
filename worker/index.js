@@ -121,7 +121,52 @@ const ASSESSMENT_SYSTEM = `You are a rigorous IELTS Speaking assessment tutor. A
 }
 Keep feedback proportionate to answer length. Use empty arrays when there are no clear examples. Do not fabricate evidence. Bands must be justified by the transcript and remain provisional.`;
 
-async function assess(req, env, user) {
+
+async function practiceLabFeedback(req, env, user) {
+  let input;
+  try { input = await req.json(); } catch { return fail(400, 'Invalid feedback request.'); }
+  const part = Number(input?.part), question = String(input?.question || '').trim();
+  const transcript = String(input?.transcript || '').trim();
+  const mode = String(input?.mode || 'practice').slice(0, 40);
+  if (![2, 3].includes(part) || !question || question.length > 1200) return fail(400, 'A valid Part 2 or Part 3 prompt is required.');
+  if (transcript.length < 15 || transcript.length > 12000) return fail(400, 'Transcript must contain 15–12,000 characters.');
+  if (!env.GROQ_API_KEY) return fail(503, 'AI feedback is not configured yet. Add GROQ_API_KEY in Worker secrets.');
+  const day = new Date().toISOString().slice(0, 10);
+  const current = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(user, day).first();
+  if ((current?.n || 0) >= DAILY_ASSESSMENTS) return fail(429, 'Daily AI feedback limit reached. Try again tomorrow.');
+  const system = `You are a precise IELTS Speaking tutor. Assess the supplied transcript only. Do not infer pronunciation, accent, intonation, stress or pauses from text. Give specific evidence by quoting the student's exact words. Assess fluency and coherence, lexical resource, and grammatical range and accuracy. Give corrected versions for genuine errors only. Any band estimate must be explicitly labelled unofficial and transcript-limited; do not give an overall band. Return only valid JSON with keys: fluency (array of concise observations), vocabulary (array), grammar (array), corrections (array of objects {original,corrected,reason}), unofficial_estimates (object with fluency, vocabulary, grammar as optional strings or null), next_steps (array). Never invent quotes or mistakes.`;
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        temperature: 0.2,
+        max_tokens: 1800,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: 'IELTS Speaking Part ' + part + ' (' + mode + ')\\nPrompt: ' + question + '\\nRecorded duration: ' + Math.max(0, Math.min(Number(input?.duration) || 0, 600)) + ' seconds\\nTranscript:\\n' + transcript }
+        ]
+      })
+    });
+    if (response.status === 429) return fail(429, 'Groq rate limit reached. Your attempt is saved; wait a little and retry.');
+    if (!response.ok) {
+      console.error('Groq feedback failed', response.status, (await response.text()).slice(0, 300));
+      return fail(response.status >= 500 ? 503 : 502, 'AI feedback is temporarily unavailable. Your recording and transcript are safe.');
+    }
+    const payload = await response.json();
+    const raw = payload?.choices?.[0]?.message?.content || '';
+    const feedback = JSON.parse(raw);
+    if (!feedback || !Array.isArray(feedback.fluency) || !Array.isArray(feedback.vocabulary) || !Array.isArray(feedback.grammar)) throw new Error('Incomplete feedback payload');
+    await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user, day).run();
+    return json({ feedback, provider: 'groq', model: 'llama-3.3-70b-versatile' });
+  } catch (e) {
+    console.error('Practice Lab feedback error', e);
+    return fail(503, 'Could not generate feedback. Your transcript and recording remain saved; please retry.');
+  }
+}
+\nasync function assess(req, env, user) {
   let input;
   try { input = await req.json(); } catch { return fail(400, 'Invalid assessment request.'); }
   const part = Number(input?.part), transcript = String(input?.transcript || '').trim();
@@ -456,7 +501,7 @@ async function api(req, env, path, ctx) {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();
     return json({});
   }
-  if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
+  if (path === '/api/practice-lab/feedback' && method === 'POST') return practiceLabFeedback(req, env, user);\n  if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
   if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
   if (path === '/api/pron-coach' && method === 'POST') return pronCoach(req, env, user);
   if (path === '/api/sync' && method === 'GET') {

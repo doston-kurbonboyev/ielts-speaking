@@ -49,3 +49,12 @@ Then run the voice workflow again to record new questions.
 2. Create an API key.
 3. Cloudflare -> the project -> Settings -> Variables and Secrets -> add two secrets: `RESEND_API_KEY` and `REPORT_EMAIL`.
 You get one email when someone registers and a summary every day at 20:00 Tashkent time. Never put the key in the code.
+
+
+## Practice Lab AI feedback
+
+The Practice Lab stores attempts and recordings using the existing IndexedDB/Cloud sync pipeline. AI feedback is requested only after the learner presses **Analyse my answer**.
+
+To enable the optional Groq provider, add a Worker **secret** named `GROQ_API_KEY` in Cloudflare → Workers & Pages → `ielts-speaking` → Settings → Variables and Secrets. Add it separately to the Preview environment if preview feedback should work. Never put the key in JavaScript, HTML, GitHub, or a client-side variable. Without this secret, recording, replay, transcript editing and local history continue to work; only AI feedback is unavailable.
+
+The provider is isolated behind `/api/practice-lab/feedback`; the browser never receives the Groq key. The endpoint enforces authentication and the existing daily AI assessment limit. Transcript-only feedback never scores pronunciation. Any criterion estimate is explicitly unofficial.

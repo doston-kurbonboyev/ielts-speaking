@@ -1,0 +1,131 @@
+/* IELTS Practice Lab: six guided Part 2/3 drills, using the app's Mic, Take, Store and Cloud services. */
+(function(){
+  const app=()=>document.getElementById('app'), esc=Session.esc;
+  const prompts={
+    random:[
+      {t:'Describe a person who has positively influenced you.',b:['Who the person is','How you know them','What they did','Why their influence matters']},
+      {t:'Describe a place where you feel relaxed.',b:['Where it is','How often you go there','What it looks like','Why it relaxes you']},
+      {t:'Describe an object you use every day.',b:['What it is','When you got it','How you use it','Why it is important']},
+      {t:'Describe an event you will never forget.',b:['When it happened','Who was there','What happened','Why you remember it']},
+      {t:'Describe a skill you would like to learn.',b:['What it is','Why you want it','How you would learn it','How it could help you']}
+    ],
+    five:[
+      {t:'Describe a person who taught you something useful.',b:['Who they are','What they taught you','How they taught you','Why it was useful']},
+      {t:'Describe a place you would recommend to visitors.',b:['Where it is','What visitors can do','What makes it special','Why you recommend it']},
+      {t:'Describe an object that has sentimental value.',b:['What it is','Who gave it to you','How long you have had it','Why it matters']},
+      {t:'Describe an event that made you feel proud.',b:['What the event was','When it happened','Who was involved','Why you felt proud']},
+      {t:'Describe a skill you learned from someone.',b:['What the skill is','Who taught you','How you practised','How you use it now']}
+    ],
+    why:[
+      'Why do some people prefer learning practical skills?','Why is public transport important in large cities?','Why do people enjoy travelling to unfamiliar places?','Why should children learn to work in teams?','Why do some people find it difficult to change habits?'
+    ],
+    sides:[
+      'Should schools make students wear uniforms?','Is working from home better than working in an office?','Should cities spend more on public transport than roads?','Do the advantages of social media outweigh the disadvantages?','Should university education be free?'
+    ],
+    angles:[
+      'How are large cities changing?','What role should technology play in education?','How can governments improve public health?','Why is lifelong learning becoming more important?','How might jobs change in the next twenty years?'
+    ],
+    stories:[
+      'My uncle taught me to cook plov. It took several attempts, but I eventually cooked it for the whole family.',
+      'A weekend trip to the mountains helped me understand how much I value quiet places.',
+      'I saved for months to buy a camera and began taking photographs on my walks.',
+      'I once organised a small football tournament with friends in my neighbourhood.',
+      'I learned to speak confidently by practising short talks every day.'
+    ]
+  };
+  const examples={random:'He give me advice → He gave me practical advice. “Very very good” → “genuinely rewarding”.',five:'One story can be reframed: “My uncle taught me to cook plov” becomes a person, place, object, event or skill response.',why:'Exercise improves health → people have more energy → they work better and enjoy family time.',sides:'I support school uniforms, provided they are affordable; they reduce clothing pressure but can limit self-expression.',angles:'Big cities: money—higher salaries and rent; health—better hospitals but polluted air; education—more choices.'};
+  const learn={
+    random:['Random card','Practise planning quickly and speaking without restarting. It builds retrieval under exam pressure.','One minute for notes, then two minutes speaking. You get one retry after reviewing three priorities.'],
+    four:['4–3–2','Repeat one cue card with less time each round. This trains fluency, removes repetition and improves idea linking.','Round 1: add ideas. Round 2: remove repeated points. Round 3: connect the strongest ideas.'],
+    five:['One story, five cards','Build one flexible personal story and adapt its focus to different cue-card categories.','Check every bullet on the cue card. Keep the facts consistent; change the opening and emphasis.'],
+    why:['Why ladder','Develop a clear chain of reasons instead of giving isolated opinions.','Answer the main question, then explain why three times and join the chain into one response.'],
+    sides:['Switch sides','Build balanced arguments and avoid defending only your first instinct.','Speak for 40 seconds in favour, 40 seconds against, then give a qualified final opinion.'],
+    angles:['Five angles','Generate ideas systematically when a Part 3 topic feels unfamiliar.','Consider money, health, education, technology and the future; choose the strongest one or two.']
+  };
+  let state={mode:'random',screen:'learn',index:0,round:0,story:'',notes:'',take:null,blob:null,transcript:'',timer:null,remaining:0,started:0,attemptId:null,recording:false};
+  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+  const modes=[['random','Random card','Part 2'],['four','4–3–2','Part 2'],['five','One story, five cards','Part 2'],['why','Why ladder','Part 3'],['sides','Switch sides','Part 3'],['angles','Five angles','Part 3']];
+  const cards=()=>prompts[state.mode==='random'?'random':state.mode==='five'?'five':state.mode==='four'?'random':'random'];
+  function shell(){return '<section class="lab-hero"><div><span class="lab-kicker">SPEAKING WORKOUTS · PART 2 & 3</span><h1>Practice Lab</h1><p>Train one speaking skill at a time. Your attempts stay in your history.</p></div><div class="lab-orbit">✦</div></section><div class="lab-tabs"><button data-tab="learn">Learn</button><button data-tab="practice">Practise</button><button data-tab="history">History</button></div><div id="lab-content"></div>'}
+  function page(){app().innerHTML=shell();app().querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(state.take?.active)return;state.screen=b.dataset.tab;render()});render()}
+  function render(){
+    const root=document.getElementById('lab-content');if(!root)return;
+    app().querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.screen));
+    if(state.screen==='learn')learnPage(root);else if(state.screen==='history')historyPage(root);else practicePage(root);
+  }
+  function learnPage(root){
+    root.innerHTML='<div class="lab-grid">'+modes.map(([id,n,p])=>'<button class="lab-mode '+(id===state.mode?'chosen':'')+'" data-mode="'+id+'"><span>'+p+'</span><b>'+n+'</b><small>'+learn[id][1]+'</small></button>').join('')+'</div><section class="lab-panel"><span class="lab-kicker">LEARN THE METHOD</span><h2>'+learn[state.mode][0]+'</h2><p>'+learn[state.mode][1]+'</p><h3>How to do it</h3><p>'+learn[state.mode][2]+'</p><div class="lab-example"><b>Worked example</b><p>'+examples[state.mode]+'</p></div><button class="lab-primary" id="lab-start">Start practising <span>→</span></button></section>';
+    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});root.querySelector('#lab-start').onclick=()=>{state.screen='practice';state.index=0;state.round=0;render()};
+  }
+  function promptFor(){
+    if(state.mode==='why')return prompts.why[state.index%5];
+    if(state.mode==='sides')return prompts.sides[state.index%5];
+    if(state.mode==='angles')return prompts.angles[state.index%5];
+    return (state.mode==='five'?prompts.five:prompts.random)[state.index%5];
+  }
+  function practicePage(root){
+    const q=promptFor(), isP2=['random','four','five'].includes(state.mode);
+    const round=state.mode==='four'?state.round:0;
+    const seconds=state.mode==='four'?[240,180,120][round]:state.mode==='random'?120:state.mode==='sides'?40:state.mode==='why'?35:state.mode==='angles'?60:120;
+    const title=learn[state.mode][0];
+    root.innerHTML='<div class="lab-workout"><div class="lab-workout-head"><div><span class="lab-kicker">'+(isP2?'PART 2':'PART 3')+' · '+title.toUpperCase()+'</span><h2>'+title+'</h2></div><span class="lab-round">'+(state.mode==='four'?'ROUND '+(round+1)+' / 3':'QUESTION '+(state.index+1)+' / 5')+'</span></div><div class="lab-prompt"><span class="lab-kicker">YOUR PROMPT</span><h3>'+esc(q)+'</h3>'+((state.mode==='random'||state.mode==='five')?'<ul>'+cards()[state.index%5].b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'+
+      (state.mode==='five'?'<label class="lab-field">Your reusable story<textarea id="lab-story" placeholder="Write your story once, then adapt it to each card...">'+esc(state.story)+'</textarea></label><div class="lab-chips">'+['Person','Place','Object','Event','Skill'].map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
+      (state.mode==='why'?'<div class="lab-steps"><label>Why 1<input id="why1" placeholder="Because..."></label><label>Why 2<input id="why2" placeholder="This matters because..."></label><label>Why 3<input id="why3" placeholder="As a result..."></label></div>':'')+
+      (state.mode==='angles'?'<div class="lab-chips">'+['Money','Health','Education','Technology','Future'].map(x=>'<label><input type="checkbox" value="'+x+'"> '+x+'</label>').join('')+'</div>':'')+
+      (state.mode==='sides'?'<div class="lab-steps"><label>For<input id="sideFor" placeholder="A benefit is..."></label><label>Against<input id="sideAgainst" placeholder="On the other hand..."></label></div>':'')+
+      '<div class="lab-timer"><div class="lab-clock" id="lab-clock">'+fmt(state.mode==='random'?60:seconds)+'</div><p id="lab-status">'+(state.mode==='random'?'One minute to make notes':'Ready when you are')+'</p></div>'+(state.mode==='random'?'<label class="lab-field">One-minute notes<textarea id="lab-notes" placeholder="Write keywords only; no full sentences..."></textarea></label>':'')+'<div class="lab-controls"><button class="lab-primary" id="lab-record">'+(state.mode==='random'?'Start 1-minute preparation':'Start recording & timer')+'</button><button id="lab-stop" disabled>Stop</button><button id="lab-replay" disabled>Replay</button></div><div class="lab-transcript"><label for="lab-transcript">Transcript (edit if needed)</label><textarea id="lab-transcript" placeholder="Your live transcript will appear here...">'+esc(state.transcript)+'</textarea><p class="lab-muted" id="lab-mic-note">Recording stays on this device until saved. Microphone access is required.</p></div><div class="lab-controls"><button id="lab-feedback" disabled>Analyse my answer</button><button id="lab-save" class="lab-secondary">Save attempt</button></div><div id="lab-feedback-out"></div><div class="lab-controls"><button id="lab-next" class="lab-secondary">Next prompt</button></div></div>';
+    const $=id=>root.querySelector('#'+id);
+    if(state.mode==='five')$('lab-story').oninput=e=>state.story=e.target.value;
+    $('lab-record').onclick=()=>{if(state.mode==='random')prepareRandom();else record(seconds)};
+    $('lab-stop').onclick=()=>stop();
+    $('lab-replay').onclick=()=>{if(state.blob){const a=new Audio(URL.createObjectURL(state.blob));a.play()}};
+    $('lab-transcript').oninput=e=>state.transcript=e.target.value;
+    $('lab-feedback').onclick=()=>feedback(q,root);
+    $('lab-save').onclick=()=>save(q,seconds);
+    $('lab-next').onclick=()=>{if(state.take?.active)stop();if(state.mode==='four'){state.round=(state.round+1)%3;if(state.round===0)state.index=(state.index+1)%5}else state.index=(state.index+1)%5;state.transcript='';state.blob=null;render()};
+  }
+  const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record'),clock=root.querySelector('#lab-clock'),status=root.querySelector('#lab-status');btn.disabled=true;let left=60;const tick=()=>{clock.textContent=fmt(left);if(left<=0){clearInterval(state.timer);status.textContent='Preparation finished · your 2-minute answer starts now';record(120);return}left--};tick();state.timer=setInterval(tick,1000)}
+  async function record(seconds){
+    const root=document.getElementById('lab-content'),$=id=>root.querySelector('#'+id);
+    $('lab-record').disabled=true;
+    if(!await Mic.request()){$('lab-status').textContent='Microphone unavailable: '+Mic.status;$('lab-record').disabled=false;return}
+    state.take=new Take({transcribe:true,lang:Store.settings().lang,onText:t=>{state.transcript=t;const x=$('lab-transcript');if(x)x.value=t}});
+    state.take.start();state.started=Date.now();state.remaining=seconds;state.recording=true;$('lab-status').textContent='Recording · speak clearly';$('lab-stop').disabled=false;
+    state.timer=setInterval(()=>{state.remaining=Math.max(0,seconds-Math.floor((Date.now()-state.started)/1000));$('lab-clock').textContent=fmt(state.remaining);if(state.remaining<=0)stop()},250);
+    $('lab-feedback').disabled=true;
+  }
+  async function stop(){
+    if(state.timer)clearInterval(state.timer);state.timer=null;
+    if(state.take?.active){const result=await state.take.stop();state.blob=result.blob;state.transcript=result.transcript||state.transcript;state.duration=result.duration;state.take=null;if(state.blob&&!state.transcript){try{const tr=await Cloud.api('transcribe',{method:'POST',body:state.blob,headers:{'content-type':state.blob.type||'audio/webm'}});state.transcript=(await tr.json()).text||''}catch(e){/* Keep the audio; transcript can be edited or retried. */}}}
+    state.recording=false;
+    const root=document.getElementById('lab-content');if(!root)return;
+    root.querySelector('#lab-status').textContent='Recording saved locally · ready for review';
+    root.querySelector('#lab-stop').disabled=true;root.querySelector('#lab-record').disabled=false;root.querySelector('#lab-replay').disabled=!state.blob;root.querySelector('#lab-feedback').disabled=!(state.transcript||'').trim();
+    root.querySelector('#lab-transcript').value=state.transcript;
+  }
+  async function save(q,seconds){
+    if(state.take?.active)await stop();
+    const id=uid(),a={id,sessionId:'lab-'+id,qid:'lab-'+state.mode+'-'+state.index+'-'+state.round,part:['random','four','five'].includes(state.mode)?2:3,topic:'Practice Lab · '+learn[state.mode][0],question:q,mode:'practice-lab:'+state.mode,at:Date.now(),duration:state.duration||0,transcript:state.transcript,hasAudio:!!state.blob,tStatus:state.transcript?'ok':'empty',lab:{mode:state.mode,round:state.round,story:state.story}};
+    await Store.put('attempts',a);await Store.put('sessions',{id:a.sessionId,mode:'practice-lab',title:'Practice Lab · '+learn[state.mode][0],at:a.at});
+    if(state.blob)await Store.put('audio',{id,blob:state.blob});
+    state.attemptId=id;const out=document.querySelector('#lab-feedback-out');if(out)out.innerHTML='<p class="lab-success">Attempt saved to your history.</p>';
+  }
+  async function feedback(q,root){
+    const btn=root.querySelector('#lab-feedback'),out=root.querySelector('#lab-feedback-out');const transcript=root.querySelector('#lab-transcript').value.trim();if(transcript.length<15){out.textContent='Add a fuller transcript before requesting feedback.';return}
+    state.transcript=transcript;btn.disabled=true;btn.textContent='Analysing…';
+    try{const res=await Cloud.api('practice-lab/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({part:['random','four','five'].includes(state.mode)?2:3,mode:state.mode,question:q,transcript,duration:state.duration||0})});const data=await res.json();out.innerHTML=renderFeedback(data.feedback);if(state.attemptId){const a=await Store.get('attempts',state.attemptId);a.feedback=data.feedback;await Store.put('attempts',a)}}
+    catch(e){out.textContent=e.message+' Your transcript and recording are still available; try again later.'}
+    finally{btn.disabled=false;btn.textContent='Analyse my answer'}
+  }
+  function renderFeedback(f){
+    const list=a=>(a||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+    return '<section class="lab-feedback"><h3>Feedback · unofficial practice estimate</h3><p><b>Fluency & coherence</b></p><ul>'+list(f.fluency)+'</ul><p><b>Vocabulary</b></p><ul>'+list(f.vocabulary)+'</ul><p><b>Grammar</b></p><ul>'+list(f.grammar)+'</ul><h4>Corrections from your answer</h4><ul>'+list((f.corrections||[]).map(x=>'“'+x.original+'” → “'+x.corrected+'” — '+x.reason))+'</ul><p class="lab-muted">Transcript-only feedback cannot assess pronunciation. Any band estimate is unofficial.</p></section>';
+  }
+  async function historyPage(root){
+    const all=(await Store.all('attempts')).filter(a=>String(a.mode||'').startsWith('practice-lab:')).sort((a,b)=>b.at-a.at);
+    root.innerHTML=all.length?'<div class="lab-history">'+all.map(a=>'<article><span class="lab-kicker">'+esc(a.topic||'Practice Lab')+'</span><h3>'+esc(a.question)+'</h3><p>'+new Date(a.at).toLocaleString()+' · '+Math.round((a.duration||0))+' sec · '+(a.transcript? a.transcript.split(/\s+/).length+' words':'No transcript')+'</p><details><summary>View transcript and feedback</summary><p>'+esc(a.transcript||'No transcript')+'</p>'+(a.feedback?renderFeedback(a.feedback):'')+'</details></article>').join('')+'</div>':'<section class="lab-panel"><h2>No saved attempts yet</h2><p>Complete an exercise and choose Save attempt. Attempts are stored in your browser and synced to your account when signed in.</p></section>';
+  }
+  window.PracticeLab={page};
+})();
