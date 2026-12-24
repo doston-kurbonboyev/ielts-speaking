@@ -233,7 +233,8 @@
     const audio = a.hasAudio ? await Store.get('audio', a.id) : null;
     let url = '';
     if (audio) { url = URL.createObjectURL(audio.blob); urls.push(url); }
-    const ext = a.mime.includes('mp4') ? 'm4a' : a.mime.includes('ogg') ? 'ogg' : 'webm';
+    const mime = String(a.mime || audio?.blob?.type || 'audio/webm');
+    const ext = mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
     const save = () => Store.put('attempts', a);
     card.innerHTML = `
       <p><span class="tag">${partName(a.part)}</span><span class="tag">${esc(a.topic)}</span>${a.incomplete ? '<span class="tag red">Incomplete</span>' : ''}<span class="soft">${new Date(a.at).toLocaleString()}</span></p>
