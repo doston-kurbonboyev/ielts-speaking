@@ -35,6 +35,7 @@
   };
   const examples={random:'He give me advice → He gave me practical advice. “Very very good” → “genuinely rewarding”.',five:'One story can be reframed: “My uncle taught me to cook plov” becomes a person, place, object, event or skill response.',why:'Exercise improves health → people have more energy → they work better and enjoy family time.',sides:'I support school uniforms, provided they are affordable; they reduce clothing pressure but can limit self-expression.',angles:'Big cities: money—higher salaries and rent; health—better hospitals but polluted air; education—more choices.'};
   const learn={
+    story:['Story-driven cue cards','Practise complete, scene-rich stories with a clear beginning, turning point, outcome and reflection. Prompts range from Intermediate to C1.','Use the one-minute preparation period for keywords, then speak for up to two minutes. Build a vivid but truthful story; do not memorise a script.'],
     random:['Random card','Practise planning quickly and speaking without restarting. It builds retrieval under exam pressure.','One minute for notes, then two minutes speaking. You get one retry after reviewing three priorities.'],
     four:['4–3–2','Repeat one cue card with less time each round. This trains fluency, removes repetition and improves idea linking.','Round 1: add ideas. Round 2: remove repeated points. Round 3: connect the strongest ideas.'],
     five:['One story, five cards','Build one flexible personal story and adapt its focus to different cue-card categories.','Check every bullet on the cue card. Keep the facts consistent; change the opening and emphasis.'],
@@ -42,10 +43,10 @@
     sides:['Switch sides','Build balanced arguments and avoid defending only your first instinct.','Speak for 40 seconds in favour, 40 seconds against, then give a qualified final opinion.'],
     angles:['Five angles','Generate ideas systematically when a Part 3 topic feels unfamiliar.','Consider money, health, education, technology and the future; choose the strongest one or two.']
   };
-  let state={mode:'story',screen:'learn',index:0,round:0,story:'',notes:'',take:null,blob:null,transcript:'',timer:null,remaining:0,started:0,attemptId:null,recording:false,topic:'',level:'Intermediate',queue:[],currentTopic:'Practice Lab'};
+  let state={mode:'story',screen:'learn',index:0,round:0,story:'',notes:'',take:null,blob:null,transcript:'',timer:null,remaining:0,started:0,attemptId:null,recording:false,topic:'',level:'',queue:[],currentTopic:'Practice Lab'};
   const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   const shuffle=a=>[...a].sort(()=>Math.random()-.5);
-  const modes=[['random','Random card','Part 2'],['four','4–3–2','Part 2'],['five','One story, five cards','Part 2'],['why','Why ladder','Part 3'],['sides','Switch sides','Part 3'],['angles','Five angles','Part 3']];
+  const modes=[['story','Story-driven cue cards','Part 2']];
   const cards=()=>prompts[state.mode==='five'?'five':'random'];
   const topicName=q=>(q&&String(q.topic||'').trim())||'General practice';
   function promptPool(){
