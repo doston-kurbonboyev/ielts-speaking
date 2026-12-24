@@ -233,7 +233,8 @@
     const audio = a.hasAudio ? await Store.get('audio', a.id) : null;
     let url = '';
     if (audio) { url = URL.createObjectURL(audio.blob); urls.push(url); }
-    const ext = a.mime.includes('mp4') ? 'm4a' : a.mime.includes('ogg') ? 'ogg' : 'webm';
+    const mime = String(a.mime || audio?.blob?.type || 'audio/webm');
+    const ext = mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm';
     const save = () => Store.put('attempts', a);
     card.innerHTML = `
       <p><span class="tag">${partName(a.part)}</span><span class="tag">${esc(a.topic)}</span>${a.incomplete ? '<span class="tag red">Incomplete</span>' : ''}<span class="soft">${new Date(a.at).toLocaleString()}</span></p>
@@ -327,7 +328,16 @@
       ${Cloud.user ? '' : '<div class="card alert">Sign in first to request AI feedback and save your reports to your account. <a href="#/account">Sign in</a>.</div>'}
       <h2>Your speaking answers</h2><div id="ai-cards"></div>
       ${attempts.length ? '' : '<div class="card">No saved answers yet. <a href="#/practice">Start speaking practice</a>, then return here for feedback.</div>'}`;
-    for (const a of attempts) await attemptCard($('ai-cards'), a.id);
+    for (const a of attempts) {
+      try { await attemptCard($('ai-cards'), a.id); }
+      catch (error) {
+        console.error('AI Examiner could not render attempt', a?.id, error);
+        const item = document.createElement('div');
+        item.className = 'card alert';
+        item.textContent = 'This saved answer could not be displayed. Your other answers are still available.';
+        $('ai-cards')?.appendChild(item);
+      }
+    }
   }
 
   async function history() {
