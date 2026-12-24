@@ -407,7 +407,7 @@
     };
   }
 
-  const ROUTES = { '': home, free, account, mic: micTest, practice, 'practice-lab': () => PracticeLab.page(), 'advanced-speaking-lab': () => AdvancedSpeakingLab.page(), exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page(), 'teacher-login': () => Management.teacherLogin() };
+  const ROUTES = { '': home, free, account, mic: micTest, practice, 'practice-lab': () => PracticeLab.page(), 'advanced-speaking-lab': () => AdvancedSpeakingLab.page(), 'ppf-story-builder': () => PPFStoryBuilder.page(), exam, random, topics: topicsView, history, pronunciation: (m, id) => Pron.page(m, id), ai: aiExaminer, summary, daily, vocabulary: Learning.vocabPage, reading: async id => id ? ReadingRoom.open(id) : ReadingRoom.page(), profile: Learning.profilePage, management: () => Management.page(), 'teacher-login': () => Management.teacherLogin() };
   let chain = Promise.resolve();
   function route() {
     const [name = '', ...args] = location.hash.slice(2).split('/').map(decodeURIComponent);
