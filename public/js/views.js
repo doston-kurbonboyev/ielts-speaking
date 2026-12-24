@@ -328,7 +328,16 @@
       ${Cloud.user ? '' : '<div class="card alert">Sign in first to request AI feedback and save your reports to your account. <a href="#/account">Sign in</a>.</div>'}
       <h2>Your speaking answers</h2><div id="ai-cards"></div>
       ${attempts.length ? '' : '<div class="card">No saved answers yet. <a href="#/practice">Start speaking practice</a>, then return here for feedback.</div>'}`;
-    for (const a of attempts) await attemptCard($('ai-cards'), a.id);
+    for (const a of attempts) {
+      try { await attemptCard($('ai-cards'), a.id); }
+      catch (error) {
+        console.error('AI Examiner could not render attempt', a?.id, error);
+        const item = document.createElement('div');
+        item.className = 'card alert';
+        item.textContent = 'This saved answer could not be displayed. Your other answers are still available.';
+        $('ai-cards')?.appendChild(item);
+      }
+    }
   }
 
   async function history() {
