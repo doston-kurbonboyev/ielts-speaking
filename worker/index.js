@@ -168,6 +168,32 @@ async function practiceLabFeedback(req, env, user) {
   }
 }
 
+
+async function ppfCoach(req, env, user) {
+  let input; try { input = await req.json(); } catch { return fail(400, 'Invalid coaching request.'); }
+  const cue = String(input?.cue || '').trim().slice(0,1200);
+  const stage = String(input?.stage || 'past');
+  const history = Array.isArray(input?.history) ? input.history.slice(-8).map(x => ({question:String(x.question||'').slice(0,600),answer:String(x.answer||'').slice(0,1800)})) : [];
+  const answer = String(input?.answer || '').trim().slice(0,5000);
+  const mode = input?.mode === 'review' ? 'review' : 'coach';
+  if (!env.GROQ_API_KEY) return fail(503, 'P–P–F AI Coach is not configured. Add GROQ_API_KEY to Worker secrets.');
+  if (!cue || !['past','present','future','review'].includes(stage) || (mode === 'coach' && answer.length < 2) || (mode === 'review' && answer.length < 30)) return fail(400, 'Add your cue card and a meaningful answer first.');
+  const day = new Date().toISOString().slice(0,10);
+  const current = await env.DB.prepare('SELECT n FROM ai_usage WHERE user = ? AND day = ?').bind(user,day).first();
+  if ((current?.n || 0) >= DAILY_ASSESSMENTS) return fail(429, 'Daily AI coaching limit reached. Try again tomorrow.');
+  const system = mode === 'review'
+    ? 'You are a demanding but constructive IELTS Speaking Part 2 story coach for Band 8–9 candidates. Assess only the supplied transcript, not pronunciation or audio qualities. Do not invent personal details, errors or quotes. Judge P–P–F story development flexibly; do not require all three stages if irrelevant. Return valid JSON: {strengths:[],gaps:[],grammar_fixes:[{original,corrected,reason}],vocabulary_upgrades:[{original,suggestion,why}],story_structure:{past,present,future},next_drill,follow_up}. No official band score.'
+    : 'You are an interactive IELTS Part 2 storytelling coach for Band 8–9 candidates. Ask exactly ONE useful next question at a time to help the learner develop their own true story. Use the current stage and history to avoid repeating questions. Ask for concrete scenes, sensory details, motivation, turning points, consequences or reflection. Do not write their answer for them. If their answer is vague, probe for specifics. Suggest at most one natural grammar pattern. Return valid JSON: {coach_message, next_question, stage, grammar_tip, why_this_matters, done}. Keep concise and engaging. No band score.';
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{authorization:'Bearer '+env.GROQ_API_KEY,'content-type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',temperature:0.35,max_tokens:1200,response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content:JSON.stringify({cue,stage,history,answer})}]})});
+    if (!response.ok) { console.error('PPF coach provider error',response.status,(await response.text()).slice(0,250)); return fail(503,'AI Coach is temporarily unavailable. Your story notes are still safe.'); }
+    const payload=await response.json(), result=JSON.parse(payload?.choices?.[0]?.message?.content||'{}');
+    if (mode==='coach' && (!result.coach_message || !result.next_question)) throw new Error('Incomplete coach response');
+    await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user,day).run();
+    return json({result,provider:'groq',model:'openai/gpt-oss-120b'});
+  } catch(e) { console.error('PPF coach failed',e); return fail(503,'Could not generate the coaching response. Please retry.'); }
+}
+
 async function assess(req, env, user) {
   let input;
   try { input = await req.json(); } catch { return fail(400, 'Invalid assessment request.'); }
@@ -547,6 +573,7 @@ async function api(req, env, path, ctx) {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();
     return json({});
   }
+  if (path === '/api/ppf/coach' && method === 'POST') return ppfCoach(req, env, user);
   if (path === '/api/practice-lab/feedback' && method === 'POST') return practiceLabFeedback(req, env, user);
   if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
   if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
