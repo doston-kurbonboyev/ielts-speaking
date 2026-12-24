@@ -55,7 +55,8 @@
   }
   function refreshQueue(){state.queue=shuffle(promptPool());state.index=0;state.selectedPrompt=null;state.currentBullets=[];}
   function topicOptions(){const part=['random','four','five'].includes(state.mode)?2:3;const bank=(window.BANK&&BANK[part])||[];return [...new Set(bank.filter(q=>q&&['Intermediate','Advanced'].includes(q.level)).map(topicName))].sort();}
-  function shell(){return '<section class="lab-hero"><div><span class="lab-kicker">SPEAKING WORKOUTS · PART 2 & 3</span><h1>Practice Lab</h1><p>Train one speaking skill at a time. Your attempts stay in your history.</p></div><div class="lab-orbit">✦</div></section><div class="lab-tabs"><button data-tab="learn">Learn</button><button data-tab="practice">Practise</button><button data-tab="history">History</button></div><div id="lab-content"></div>'}
+  function bankCount(){const b=window.BANK||{};return [2,3].reduce((n,p)=>n+((b[p]||[]).filter(q=>q&&q.text&&['Intermediate','Advanced'].includes(q.level)).length),0)}
+  function shell(){return '<section class="lab-hero"><div><span class="lab-kicker">SPEAKING WORKOUTS · PART 2 & 3</span><h1>Practice Lab</h1><p>Train one speaking skill at a time. Explore '+bankCount().toLocaleString()+' Intermediate to Advanced prompts, with topic filters and saved history.</p></div><div class="lab-orbit">✦</div></section><div class="lab-tabs"><button data-tab="learn">Learn</button><button data-tab="practice">Practise</button><button data-tab="history">History</button></div><div id="lab-content"></div>'}
   function page(){app().innerHTML=shell();app().querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(state.take?.active)return;state.screen=b.dataset.tab;render()});render()}
   function render(){
     const root=document.getElementById('lab-content');if(!root)return;
