@@ -53,7 +53,7 @@
     const bank=(window.BANK&&Array.isArray(BANK[part]))?BANK[part]:[];
     return bank.filter(q=>q&&q.text&&(['Intermediate','Advanced'].includes(q.level))&&(!state.topic||topicName(q)===state.topic)&&(!state.level||q.level===state.level));
   }
-  function refreshQueue(){state.queue=shuffle(promptPool());state.index=0;state.selectedPrompt=null;}
+  function refreshQueue(){state.queue=shuffle(promptPool());state.index=0;state.selectedPrompt=null;state.currentBullets=[];}
   function topicOptions(){const part=['random','four','five'].includes(state.mode)?2:3;const bank=(window.BANK&&BANK[part])||[];return [...new Set(bank.filter(q=>q&&['Intermediate','Advanced'].includes(q.level)).map(topicName))].sort();}
   function shell(){return '<section class="lab-hero"><div><span class="lab-kicker">SPEAKING WORKOUTS · PART 2 & 3</span><h1>Practice Lab</h1><p>Train one speaking skill at a time. Your attempts stay in your history.</p></div><div class="lab-orbit">✦</div></section><div class="lab-tabs"><button data-tab="learn">Learn</button><button data-tab="practice">Practise</button><button data-tab="history">History</button></div><div id="lab-content"></div>'}
   function page(){app().innerHTML=shell();app().querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(state.take?.active)return;state.screen=b.dataset.tab;render()});render()}
@@ -64,14 +64,14 @@
   }
   function learnPage(root){
     root.innerHTML='<div class="lab-grid">'+modes.map(([id,n,p])=>'<button class="lab-mode '+(id===state.mode?'chosen':'')+'" data-mode="'+id+'"><span>'+p+'</span><b>'+n+'</b><small>'+learn[id][1]+'</small></button>').join('')+'</div><section class="lab-panel"><span class="lab-kicker">LEARN THE METHOD</span><h2>'+learn[state.mode][0]+'</h2><p>'+learn[state.mode][1]+'</p><h3>How to do it</h3><p>'+learn[state.mode][2]+'</p><div class="lab-example"><b>Worked example</b><p>'+examples[state.mode]+'</p></div><button class="lab-primary" id="lab-start">Start practising <span>→</span></button></section>';
-    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});root.querySelector('#lab-start').onclick=()=>{state.screen='practice';state.index=0;state.round=0;refreshQueue();render()};
+    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;state.topic='';refreshQueue();render()});root.querySelector('#lab-start').onclick=()=>{state.screen='practice';state.index=0;state.round=0;refreshQueue();render()};
   }
   function promptFor(){
-    if(state.mode==='five') { const q=prompts.five[state.index%5]; state.currentTopic=['People','Places','Objects','Events','Skills'][state.index%5]; return q.t; }
+    if(state.mode==='five') { const q=prompts.five[state.index%5]; state.currentTopic=['People','Places','Objects','Events','Skills'][state.index%5];state.currentBullets=q.b;state.currentLevel='Intermediate'; return q.t; }
     if(!state.queue.length)refreshQueue();
     const q=state.queue[state.index%state.queue.length];
-    if(q){state.currentTopic=topicName(q);state.currentLevel=q.level||'Intermediate';return q.text;}
-    state.currentTopic='General practice';state.currentLevel='Intermediate';
+    if(q){state.currentTopic=topicName(q);state.currentLevel=q.level||'Intermediate';state.currentBullets=[...(q.bullets||[]),...(q.closing?[q.closing]:[])];return q.text;}
+    state.currentTopic='General practice';state.currentLevel='Intermediate';state.currentBullets=[];
     const fallback=state.mode==='why'?prompts.why:state.mode==='sides'?prompts.sides:prompts.angles;
     return fallback[state.index%fallback.length];
   }
@@ -81,7 +81,7 @@
     const seconds=state.mode==='four'?[240,180,120][round]:state.mode==='random'?120:state.mode==='sides'?40:state.mode==='why'?35:state.mode==='angles'?60:120;
     const title=learn[state.mode][0];
     const topicBar='<div class="lab-filters"><label>Topic<select id="lab-topic"><option value="">All topics</option>'+topicOptions().map(t=>'<option value="'+esc(t)+'" '+(state.topic===t?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><label>Level<select id="lab-level"><option value="Intermediate" '+(state.level==='Intermediate'?'selected':'')+'>Intermediate</option><option value="Advanced" '+(state.level==='Advanced'?'selected':'')+'>Advanced · C1+</option><option value="" '+(!state.level?'selected':'')+'>All levels</option></select></label><span class="lab-muted">'+promptPool().length+' available prompts in this filter</span></div>';
-    root.innerHTML=topicBar+'<div class="lab-workout"><div class="lab-workout-head"><div><span class="lab-kicker">'+(isP2?'PART 2':'PART 3')+' · '+title.toUpperCase()+'</span><h2>'+title+'</h2></div><span class="lab-round">'+(state.mode==='four'?'ROUND '+(round+1)+' / 3':'QUESTION '+(state.index+1)+' / 5')+'</span></div><div class="lab-prompt"><span class="lab-kicker">YOUR PROMPT</span><h3>'+esc(q)+'</h3>'+((state.mode==='random'||state.mode==='five')?'<ul>'+cards()[state.index%5].b.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'+
+    root.innerHTML=topicBar+'<div class="lab-workout"><div class="lab-workout-head"><div><span class="lab-kicker">'+(isP2?'PART 2':'PART 3')+' · '+title.toUpperCase()+'</span><h2>'+title+'</h2></div><span class="lab-round">'+(state.mode==='four'?'ROUND '+(round+1)+' / 3':'QUESTION '+(state.index+1)+' / 5')+'</span></div><div class="lab-prompt"><span class="lab-kicker">YOUR PROMPT</span><h3>'+esc(q)+'</h3>'+((state.mode==='random'||state.mode==='four'||state.mode==='five')&&state.currentBullets.length?'<ul>'+state.currentBullets.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'+
       (state.mode==='five'?'<label class="lab-field">Your reusable story<textarea id="lab-story" placeholder="Write your story once, then adapt it to each card...">'+esc(state.story)+'</textarea></label><div class="lab-chips">'+['Person','Place','Object','Event','Skill'].map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
       (state.mode==='why'?'<div class="lab-steps"><label>Why 1<input id="why1" placeholder="Because..."></label><label>Why 2<input id="why2" placeholder="This matters because..."></label><label>Why 3<input id="why3" placeholder="As a result..."></label></div>':'')+
       (state.mode==='angles'?'<div class="lab-chips">'+['Money','Health','Education','Technology','Future'].map(x=>'<label><input type="checkbox" value="'+x+'"> '+x+'</label>').join('')+'</div>':'')+
