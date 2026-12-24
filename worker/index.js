@@ -13,7 +13,8 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS joined (user INTEGER PRIMARY KEY, at INTEGER)',
   'CREATE TABLE IF NOT EXISTS usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))',
   'CREATE TABLE IF NOT EXISTS ai_usage (user INTEGER, day TEXT, n INTEGER, PRIMARY KEY (user, day))',
-  'CREATE TABLE IF NOT EXISTS teacher_students (teacher_id INTEGER NOT NULL, student_id INTEGER NOT NULL UNIQUE, assigned_at INTEGER NOT NULL, PRIMARY KEY (teacher_id, student_id))'
+  'CREATE TABLE IF NOT EXISTS teacher_students (teacher_id INTEGER NOT NULL, student_id INTEGER NOT NULL UNIQUE, assigned_at INTEGER NOT NULL, PRIMARY KEY (teacher_id, student_id))',
+  'CREATE TABLE IF NOT EXISTS advanced_assignments (id TEXT PRIMARY KEY, teacher_id INTEGER NOT NULL, student_id INTEGER NOT NULL, title TEXT NOT NULL, instructions TEXT NOT NULL, due TEXT, status TEXT NOT NULL DEFAULT \'assigned\', student_note TEXT, teacher_feedback TEXT, created_at INTEGER NOT NULL, completed_at INTEGER)'
 ];
 let ready = false;
 
@@ -498,6 +499,50 @@ async function api(req, env, path, ctx) {
     return json({ student: { id: student.id, name: student.name, displayName: student.display_name || student.name }, ...activity });
   }
 
+  if (path === '/api/advanced/assignments' && method === 'GET') {
+    if (role === 'student') {
+      const { results } = await db.prepare('SELECT a.*, t.display_name AS teacher_name FROM advanced_assignments a JOIN users t ON t.id = a.teacher_id WHERE a.student_id = ? ORDER BY a.created_at DESC').bind(user).all();
+      return json({ assignments: results });
+    }
+    if (!staffOnly()) return fail(403, 'Teacher access required.');
+    const query = role === 'owner'
+      ? 'SELECT a.*, s.display_name AS student_name FROM advanced_assignments a JOIN users s ON s.id = a.student_id ORDER BY a.created_at DESC'
+      : 'SELECT a.*, s.display_name AS student_name FROM advanced_assignments a JOIN users s ON s.id = a.student_id WHERE a.teacher_id = ? ORDER BY a.created_at DESC';
+    const result = role === 'owner' ? await db.prepare(query).all() : await db.prepare(query).bind(user).all();
+    return json({ assignments: result.results });
+  }
+  if (path === '/api/advanced/assignments' && method === 'POST') {
+    if (!staffOnly()) return fail(403, 'Teacher access required.');
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid assignment.'); }
+    const studentId = Number(input?.studentId), title = String(input?.title || '').trim(), instructions = String(input?.instructions || '').trim(), due = String(input?.due || '').slice(0,10);
+    if (!Number.isSafeInteger(studentId) || studentId < 1 || title.length < 3 || title.length > 120 || instructions.length < 5 || instructions.length > 4000) return fail(400, 'Enter a valid student, title and instructions.');
+    const student = await db.prepare("SELECT id FROM users WHERE id = ? AND COALESCE(role, 'student') = 'student'").bind(studentId).first();
+    if (!student) return fail(404, 'Student not found.');
+    if (role !== 'owner') {
+      const assigned = await db.prepare('SELECT 1 AS ok FROM teacher_students WHERE teacher_id = ? AND student_id = ?').bind(user, studentId).first();
+      if (!assigned) return fail(403, 'You can only assign tasks to your own students.');
+    }
+    const assignmentId = crypto.randomUUID();
+    await db.prepare("INSERT INTO advanced_assignments (id, teacher_id, student_id, title, instructions, due, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'assigned', ?)")
+      .bind(assignmentId, user, studentId, title, instructions, due || null, Date.now()).run();
+    return json({ ok: true, id: assignmentId }, 201);
+  }
+  if ((m = path.match(/^\/api\/advanced\/assignments\/([0-9a-f-]{36})$/)) && method === 'POST') {
+    const assignment = await db.prepare('SELECT * FROM advanced_assignments WHERE id = ?').bind(m[1]).first();
+    if (!assignment) return fail(404, 'Assignment not found.');
+    let input; try { input = await req.json(); } catch { return fail(400, 'Invalid update.'); }
+    if (role === 'student' && assignment.student_id === user) {
+      const note = String(input?.studentNote || '').slice(0,3000);
+      await db.prepare("UPDATE advanced_assignments SET status = 'completed', student_note = ?, completed_at = ? WHERE id = ?").bind(note, Date.now(), m[1]).run();
+      return json({ ok: true });
+    }
+    if (staffOnly() && (role === 'owner' || assignment.teacher_id === user)) {
+      const feedback = String(input?.teacherFeedback || '').slice(0,3000);
+      await db.prepare('UPDATE advanced_assignments SET teacher_feedback = ? WHERE id = ?').bind(feedback, m[1]).run();
+      return json({ ok: true });
+    }
+    return fail(403, 'You do not have permission to update this assignment.');
+  }
   if (path === '/api/logout' && method === 'POST') {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();
     return json({});
