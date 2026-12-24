@@ -166,7 +166,8 @@ async function practiceLabFeedback(req, env, user) {
     return fail(503, 'Could not generate feedback. Your transcript and recording remain saved; please retry.');
   }
 }
-\nasync function assess(req, env, user) {
+
+async function assess(req, env, user) {
   let input;
   try { input = await req.json(); } catch { return fail(400, 'Invalid assessment request.'); }
   const part = Number(input?.part), transcript = String(input?.transcript || '').trim();
@@ -501,7 +502,8 @@ async function api(req, env, path, ctx) {
     await db.prepare('DELETE FROM tokens WHERE hash = ?').bind(await sha(bearer)).run();
     return json({});
   }
-  if (path === '/api/practice-lab/feedback' && method === 'POST') return practiceLabFeedback(req, env, user);\n  if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
+  if (path === '/api/practice-lab/feedback' && method === 'POST') return practiceLabFeedback(req, env, user);
+  if (path === '/api/assess' && method === 'POST') return assess(req, env, user);
   if (path === '/api/assess-exam' && method === 'POST') return assessExam(req, env, user);
   if (path === '/api/pron-coach' && method === 'POST') return pronCoach(req, env, user);
   if (path === '/api/sync' && method === 'GET') {
