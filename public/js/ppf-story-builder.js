@@ -120,7 +120,8 @@ function bind(){
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>showModel(b.dataset.reveal));
 if(tab==='lesson')showModel('past');
-if(tab==='builder')bindBuilder();\nif(tab==='coach')bindCoach();
+if(tab==='builder')bindBuilder();
+if(tab==='coach')bindCoach();
 if(tab==='connect'){$('ppf-connect-check').onclick=()=>{const v=$('ppf-connect-answer').value.trim();$('ppf-connect-feedback').innerHTML=v.length<35?'<p class="ppf-error">Add a clear relationship between the event and the present change, then link that change to a future intention.</p>':'<p class="ppf-good">Check: does each transition explain why the next idea follows? Avoid simply inserting “since then” if no change is explained. Try naming the cause-and-effect relationship explicitly.</p>'}}
 if(tab==='flex'){$('ppf-flex-random').onclick=()=>{const f=rand(flexModes);$('ppf-flex-title').textContent=f;$('ppf-flex-desc').textContent='Cue card: '+rand(cards)[1]};$('ppf-flex-start').onclick=()=>{tab='builder';render()}}
 if(tab==='challenges'){document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{$('ppf-challenge-prompt').textContent=basic[Number(b.dataset.challenge)]||rand(basic);$('ppf-challenge-tip').textContent=challengeList[Number(b.dataset.challenge)][1];$('ppf-challenge-work').scrollIntoView({behavior:'smooth'})});$('ppf-new-basic').onclick=()=>$('ppf-challenge-prompt').textContent=rand(basic)}
