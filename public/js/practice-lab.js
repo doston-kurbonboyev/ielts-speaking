@@ -110,7 +110,7 @@
     if(status)status.textContent=stage==='prepare'?'Build a clear route through your ideas. Avoid writing full sentences.':stage==='speaking'?'Your examiner is listening. Keep speaking naturally.':'Your answer is ready. Replay it or review the transcript.';
     const wave=root.querySelector('#lab-wave-wrap');if(wave)wave.classList.toggle('active',stage==='speaking');
   }
-  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record');btn.disabled=true;setExamStage('prepare');playExamCue('warning');let left=60;const tick=()=>{if(left<=0){clearInterval(state.timer);state.timer=null;setExamStage('speaking');record(120);return}left--};tick();state.timer=setInterval(tick,1000)}
+  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record');btn.disabled=true;setExamStage('prepare');let left=60;const tick=()=>{if(left<=0){clearInterval(state.timer);state.timer=null;playExamCue('warning');setExamStage('speaking');record(120);return}left--};tick();state.timer=setInterval(tick,1000)}
   async function record(seconds){
     const root=document.getElementById('lab-content'),$=id=>root.querySelector('#'+id);
     $('lab-record').disabled=true;
