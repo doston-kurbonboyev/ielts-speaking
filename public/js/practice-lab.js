@@ -113,7 +113,7 @@
     const transcript=root.querySelector('#lab-transcript-panel'),controls=root.querySelector('#lab-review-controls');if(transcript)transcript.hidden=stage!=='review';if(controls)controls.hidden=stage!=='review';
     if(stage==='prepare'||stage==='speaking')setCountdown('',false);
   }
-  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record'),notes=root.querySelector('#lab-notes');btn.disabled=true;setExamStage('prepare');let left=60;setCountdown('',false);const tick=()=>{if(left<=0){clearInterval(state.timer);state.timer=null;if(notes){notes.disabled=true;notes.placeholder='Preparation has ended. Your notes are now locked.';notes.setAttribute('aria-label','Preparation notes locked');}setExamStage('speaking');playExamCue('start');record(120);return}if(left<=10){setCountdown(left,true);if(left===10)playExamCue('warning');}left--;};tick();state.timer=setInterval(tick,1000)}
+  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record'),notes=root.querySelector('#lab-notes');btn.disabled=true;setExamStage('prepare');let left=60;setCountdown('',false);const tick=()=>{if(left<=0){clearInterval(state.timer);state.timer=null;if(notes){notes.disabled=true;notes.placeholder='Preparation has ended. Your notes are now locked.';notes.setAttribute('aria-label','Preparation notes locked');}setExamStage('speaking');record(120);return}if(left<=10){setCountdown(left,true);if(left===10)playExamCue('warning');}left--;};tick();state.timer=setInterval(tick,1000)}
   async function record(seconds){
     const root=document.getElementById('lab-content'),$=id=>root.querySelector('#'+id);
     $('lab-record').disabled=true;
