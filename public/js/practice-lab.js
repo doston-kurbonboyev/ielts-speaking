@@ -87,7 +87,7 @@
       (state.mode==='why'?'<div class="lab-steps"><label>Why 1<input id="why1" placeholder="Because..."></label><label>Why 2<input id="why2" placeholder="This matters because..."></label><label>Why 3<input id="why3" placeholder="As a result..."></label></div>':'')+
       (state.mode==='angles'?'<div class="lab-chips">'+['Money','Health','Education','Technology','Future'].map(x=>'<label><input type="checkbox" value="'+x+'"> '+x+'</label>').join('')+'</div>':'')+
       (state.mode==='sides'?'<div class="lab-steps"><label>For<input id="sideFor" placeholder="A benefit is..."></label><label>Against<input id="sideAgainst" placeholder="On the other hand..."></label></div>':'')+
-      '<div class="lab-timer"><div class="lab-clock" id="lab-clock">'+fmt(state.mode==='random'?60:seconds)+'</div><p id="lab-status">'+(state.mode==='random'?'One minute to make notes':'Ready when you are')+'</p></div>'+(state.mode==='random'?'<label class="lab-field">One-minute notes<textarea id="lab-notes" placeholder="Write keywords only; no full sentences..."></textarea></label>':'')+'<div class="lab-controls"><button class="lab-primary" id="lab-record">'+(state.mode==='random'?'Start 1-minute preparation':'Start recording & timer')+'</button><button id="lab-stop" disabled>Stop</button><button id="lab-replay" disabled>Replay</button></div><div class="lab-transcript"><label for="lab-transcript">Transcript (edit if needed)</label><textarea id="lab-transcript" placeholder="Your live transcript will appear here...">'+esc(state.transcript)+'</textarea><p class="lab-muted" id="lab-mic-note">Recording stays on this device until saved. Microphone access is required.</p></div><div class="lab-controls"><button id="lab-feedback" disabled>Analyse my answer</button><button id="lab-save" class="lab-secondary">Save attempt</button></div><div id="lab-feedback-out"></div><div class="lab-controls"><button id="lab-next" class="lab-secondary">Next prompt</button></div></div>';
+      '<div class="lab-exam-stage" id="lab-stage" data-phase="ready"><div class="lab-stage-visual" id="lab-stage-visual"><div class="lab-focus-orbit"><i></i><i></i><i></i></div><div class="lab-stage-caption" id="lab-stage-caption">Take a breath. Read the prompt and plan your key ideas.</div></div><p class="lab-status" id="lab-status" aria-live="polite">Ready when you are</p><div class="lab-progress" aria-hidden="true"><span id="lab-progress"></span></div></div>'+(state.mode==='random'?'<label class="lab-field" id="lab-notes-wrap">One-minute notes<textarea id="lab-notes" placeholder="Write keywords only; no full sentences..."></textarea></label>':'')+'<div class="lab-controls"><button class="lab-primary" id="lab-record">'+(state.mode==='random'?'Start exam preparation':'Start speaking practice')+'</button><button id="lab-stop" disabled>Finish answer</button><button id="lab-replay" disabled>Replay recording</button></div><section class="lab-teacher" id="lab-teacher" hidden aria-label="IELTS examiner listening"><div class="lab-teacher-scene"><div class="lab-teacher-shadow"></div><div class="lab-teacher-body"><div class="lab-teacher-neck"></div><div class="lab-teacher-head"><i class="lab-eye left"></i><i class="lab-eye right"></i><i class="lab-glasses"></i><i class="lab-nose"></i><i class="lab-mouth"></i></div><div class="lab-teacher-jacket"><i></i></div></div><div class="lab-listening-wave"><i></i><i></i><i></i></div></div><div><b>Your examiner is listening</b><p>Keep your eyes on the topic. Speak naturally and develop your ideas.</p></div></section><div class="lab-transcript" id="lab-transcript-wrap" hidden><label for="lab-transcript">Your speech transcript</label><textarea id="lab-transcript" placeholder="Your transcript will appear here when recording finishes...">'+esc(state.transcript)+'</textarea><p class="lab-muted" id="lab-mic-note">Review the transcript, then ask the AI assistant to identify and correct mistakes.</p><div class="lab-controls"><button id="lab-feedback" class="lab-primary" disabled>Ask AI assistant to check my mistakes</button><button id="lab-save" class="lab-secondary">Save attempt</button></div></div><div id="lab-feedback-out"></div><div class="lab-controls"><button id="lab-next" class="lab-secondary">Next prompt</button></div></div>';
     const $=id=>root.querySelector('#'+id);
     $('lab-topic').onchange=e=>{state.topic=e.target.value;refreshQueue();render()};
     $('lab-level').onchange=e=>{state.level=e.target.value;refreshQueue();render()};
@@ -95,30 +95,82 @@
     $('lab-record').onclick=()=>{if(state.mode==='random')prepareRandom();else record(seconds)};
     $('lab-stop').onclick=()=>stop();
     $('lab-replay').onclick=()=>{if(state.blob){const a=new Audio(URL.createObjectURL(state.blob));a.play()}};
-    $('lab-transcript').oninput=e=>state.transcript=e.target.value;
-    $('lab-feedback').onclick=()=>feedback(q,root);
-    $('lab-save').onclick=()=>save(q,seconds);
+    $('lab-transcript')?.addEventListener('input',e=>state.transcript=e.target.value);
+    $('lab-feedback')?.addEventListener('click',()=>feedback(q,root));
+    $('lab-save')?.addEventListener('click',()=>save(q,seconds));
     $('lab-next').onclick=()=>{if(state.take?.active)stop();if(state.mode==='four'){state.round=(state.round+1)%3;if(state.round===0)state.index=(state.index+1)%Math.max(1,state.queue.length)}else state.index=(state.index+1)%Math.max(1,state.queue.length);state.transcript='';state.blob=null;render()};
   }
   const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  function prepareRandom(){const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record'),clock=root.querySelector('#lab-clock'),status=root.querySelector('#lab-status');btn.disabled=true;let left=60;const tick=()=>{clock.textContent=fmt(left);if(left<=0){clearInterval(state.timer);status.textContent='Preparation finished · your 2-minute answer starts now';record(120);return}left--};tick();state.timer=setInterval(tick,1000)}
-  async function record(seconds){
+  function cue(kind='start'){
+    try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=kind==='end'?660:kind==='prep'?520:kind==='speech'?780:600;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.42);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.44);o.onended=()=>ctx.close()}catch(e){}
+  }
+  function stage(phase,message,seconds){
+    const root=document.getElementById('lab-content');if(!root)return;
+    const panel=root.querySelector('#lab-stage'),caption=root.querySelector('#lab-stage-caption'),status=root.querySelector('#lab-status'),progress=root.querySelector('#lab-progress'),teacher=root.querySelector('#lab-teacher'),notes=root.querySelector('#lab-notes-wrap');
+    if(panel)panel.dataset.phase=phase;
+    if(caption)caption.textContent=message;
+    if(status)status.textContent=phase==='prep'?'Preparation · focus on your notes':phase==='speaking'?'Speaking · your examiner is listening':phase==='complete'?'Time is up · review your answer':'Ready when you are';
+    if(teacher)teacher.hidden=phase!=='speaking';
+    if(notes)notes.hidden=phase!=='prep'&&phase!=='ready';
+    if(progress)progress.style.transform='scaleX(1)';
+    if(seconds)state.phaseDuration=seconds;
+  }
+  function startVisualTimer(seconds,phase){
+    if(state.timer)clearInterval(state.timer);
+    state.started=Date.now();state.remaining=seconds;state.phaseDuration=seconds;
+    const root=document.getElementById('lab-content'),progress=root?.querySelector('#lab-progress');
+    state.timer=setInterval(()=>{
+      const elapsed=(Date.now()-state.started)/1000;
+      state.remaining=Math.max(0,seconds-Math.floor(elapsed));
+      if(progress)progress.style.transform='scaleX('+Math.max(0,state.remaining/seconds)+')';
+      if(state.remaining<=0){
+        clearInterval(state.timer);state.timer=null;
+        if(phase==='prep'){cue('prep');stage('ready','Preparation complete. Get ready to speak.',120);cue('speech');record(120,true);return}
+        cue('end');stage('complete','Your answer is complete. Your transcript is being prepared.',0);stop();
+      }
+    },200);
+  }
+  function prepareRandom(){
+    const root=document.getElementById('lab-content'),btn=root.querySelector('#lab-record');
+    if(btn)btn.disabled=true;
+    stage('prep','You have one minute. Build a few clear ideas; do not write full sentences.',60);
+    cue('start');startVisualTimer(60,'prep');
+  }
+  async function record(seconds,fromPrep=false){
     const root=document.getElementById('lab-content'),$=id=>root.querySelector('#'+id);
     $('lab-record').disabled=true;
-    if(!await Mic.request()){$('lab-status').textContent='Microphone unavailable: '+Mic.status;$('lab-record').disabled=false;return}
-    state.take=new Take({transcribe:true,lang:Store.settings().lang,onText:t=>{state.transcript=t;const x=$('lab-transcript');if(x)x.value=t}});
-    state.take.start();state.started=Date.now();state.remaining=seconds;state.recording=true;$('lab-status').textContent='Recording · speak clearly';$('lab-stop').disabled=false;
-    state.timer=setInterval(()=>{state.remaining=Math.max(0,seconds-Math.floor((Date.now()-state.started)/1000));$('lab-clock').textContent=fmt(state.remaining);if(state.remaining<=0)stop()},250);
-    $('lab-feedback').disabled=true;
+    if(!await Mic.request()){
+      if(state.timer)clearInterval(state.timer);state.timer=null;
+      $('lab-status').textContent='Microphone access was blocked. Allow microphone access and try again; your notes are still here.';
+      $('lab-record').disabled=false;stage('ready','Microphone permission is needed before the speaking timer starts.',0);return;
+    }
+    try{
+      state.take=new Take({transcribe:true,lang:Store.settings().lang,onText:t=>{state.transcript=t;const x=$('lab-transcript');if(x)x.value=t}});
+      state.take.start();state.recording=true;state.transcript='';state.blob=null;state.duration=0;
+      stage('speaking','Your examiner is listening. Focus on your answer, not the clock.',seconds);
+      cue('speech');$('lab-stop').disabled=false;
+      const wrap=$('lab-transcript-wrap');if(wrap)wrap.hidden=true;
+      $('lab-feedback-out').innerHTML='';
+      startVisualTimer(seconds,'speaking');
+    }catch(e){
+      $('lab-status').textContent='Could not start recording: '+(e.message||'Please try again.');
+      $('lab-record').disabled=false;stage('ready','Check microphone permissions and try again.',0);
+    }
   }
   async function stop(){
     if(state.timer)clearInterval(state.timer);state.timer=null;
-    if(state.take?.active){const result=await state.take.stop();state.blob=result.blob;state.transcript=result.transcript||state.transcript;state.duration=result.duration;state.take=null;if(state.blob&&!state.transcript){try{const tr=await Cloud.api('transcribe',{method:'POST',body:state.blob,headers:{'content-type':state.blob.type||'audio/webm'}});state.transcript=(await tr.json()).text||''}catch(e){/* Keep the audio; transcript can be edited or retried. */}}}
+    if(state.take?.active){
+      const result=await state.take.stop();state.blob=result.blob;state.transcript=result.transcript||state.transcript;state.duration=result.duration;state.take=null;
+      if(state.blob&&!state.transcript){try{const tr=await Cloud.api('transcribe',{method:'POST',body:state.blob,headers:{'content-type':state.blob.type||'audio/webm'}});state.transcript=(await tr.json()).text||''}catch(e){/* Keep audio; user can retry transcription later. */}}
+    }
     state.recording=false;
     const root=document.getElementById('lab-content');if(!root)return;
-    root.querySelector('#lab-status').textContent='Recording saved locally · ready for review';
-    root.querySelector('#lab-stop').disabled=true;root.querySelector('#lab-record').disabled=false;root.querySelector('#lab-replay').disabled=!state.blob;root.querySelector('#lab-feedback').disabled=!(state.transcript||'').trim();
-    root.querySelector('#lab-transcript').value=state.transcript;
+    stage('complete','Answer captured. Review your speech transcript and request AI feedback when ready.',0);
+    root.querySelector('#lab-stop').disabled=true;root.querySelector('#lab-record').disabled=false;root.querySelector('#lab-replay').disabled=!state.blob;
+    const wrap=root.querySelector('#lab-transcript-wrap');if(wrap)wrap.hidden=false;
+    const transcript=root.querySelector('#lab-transcript');if(transcript)transcript.value=state.transcript;
+    const feedbackBtn=root.querySelector('#lab-feedback');if(feedbackBtn)feedbackBtn.disabled=!(state.transcript||'').trim();
+    const status=root.querySelector('#lab-status');if(status)status.textContent=state.transcript?'Transcript ready · ask the AI assistant to review it':'Recording saved · transcript unavailable. Replay or retry transcription.';
   }
   async function save(q,seconds){
     if(state.take?.active)await stop();
