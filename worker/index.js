@@ -140,7 +140,7 @@ async function practiceLabFeedback(req, env, user) {
       method: 'POST',
       headers: { authorization: 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         temperature: 0.2,
         max_tokens: 1800,
         response_format: { type: 'json_object' },
@@ -160,7 +160,7 @@ async function practiceLabFeedback(req, env, user) {
     const feedback = JSON.parse(raw);
     if (!feedback || !Array.isArray(feedback.fluency) || !Array.isArray(feedback.vocabulary) || !Array.isArray(feedback.grammar)) throw new Error('Incomplete feedback payload');
     await env.DB.prepare('INSERT INTO ai_usage (user, day, n) VALUES (?, ?, 1) ON CONFLICT (user, day) DO UPDATE SET n = n + 1').bind(user, day).run();
-    return json({ feedback, provider: 'groq', model: 'llama-3.3-70b-versatile' });
+    return json({ feedback, provider: 'groq', model: 'openai/gpt-oss-120b' });
   } catch (e) {
     console.error('Practice Lab feedback error', e);
     return fail(503, 'Could not generate feedback. Your transcript and recording remain saved; please retry.');
