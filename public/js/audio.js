@@ -48,6 +48,8 @@
       if (this.transcribe && SR) this._listen();
     }
     get recording() { return !!this.rec && this.rec.state === 'recording'; }
+    // True while the microphone is really capturing: recording, or speech recognition in script-only mode.
+    get listening() { return this.active && !this.paused && (this.recording || (!!this.sr && !this.error)); }
     _listen() {
       const r = new SR();
       r.lang = this.lang; r.continuous = true; r.interimResults = true;
@@ -129,6 +131,27 @@
   const player = new Audio();
   let clips = new Set(), turn = 0, release = null;
   const loaded = fetch('audio/index.json').then(r => r.ok ? r.json() : null).then(d => { if (d) clips = new Set(d.clips); }).catch(() => {});
+
+  // Mouth movement: a silent copy of each clip feeds an AnalyserNode. The audible <audio> element is never rerouted,
+  // so a failure here cannot mute the examiner.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let lip = null, lipNode = null, lipAnalyser = null, lipData = null, speaking = false;
+  function lipStop() { if (lipNode) { try { lipNode.stop(); } catch (e) {} lipNode.disconnect(); lipNode = null; } }
+  async function lipStart(src) {
+    lipStop();
+    if (!lip || lip.state !== 'running') return;
+    try {
+      const buffer = await lip.decodeAudioData(await (await fetch(src)).arrayBuffer());
+      if (player.paused || player.ended || !player.src.endsWith(src)) return;
+      lipStop();
+      lipNode = lip.createBufferSource(); lipNode.buffer = buffer; lipNode.playbackRate.value = player.playbackRate;
+      lipNode.connect(lipAnalyser); lipNode.start(0, Math.min(player.currentTime, buffer.duration));
+    } catch (e) {}
+  }
+  const isClip = () => player.src.endsWith('.mp3');
+  player.addEventListener('playing', () => { if (isClip()) { speaking = true; lipStart(player.src.slice(player.src.lastIndexOf('audio/'))); } });
+  ['pause', 'ended', 'error', 'waiting', 'emptied'].forEach(type => player.addEventListener(type, () => { speaking = false; lipStop(); }));
+
   const playClip = name => new Promise(done => {
     release = done;
     player.onended = () => done(true);
@@ -139,7 +162,23 @@
   });
   const Voice = {
     // Call from a tap so that phones allow sound later.
+    get playing() { return speaking; },
+    // Loudness 0..1 of the clip being played, or null when it cannot be measured (browser voice).
+    level() {
+      if (!speaking || !lipNode) return null;
+      lipAnalyser.getByteTimeDomainData(lipData);
+      let sum = 0;
+      for (const v of lipData) sum += ((v - 128) / 128) ** 2;
+      return Math.min(1, Math.sqrt(sum / lipData.length) * 4);
+    },
     unlock() {
+      try {
+        if (AC && !lip) {
+          lip = new AC(); lipAnalyser = lip.createAnalyser(); lipAnalyser.fftSize = 256; lipData = new Uint8Array(lipAnalyser.fftSize);
+          const mute = lip.createGain(); mute.gain.value = 0; lipAnalyser.connect(mute); mute.connect(lip.destination);
+        }
+        if (lip) lip.resume();
+      } catch (e) { lip = null; }
       player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
       player.play().catch(() => {});
       if (synth) synth.speak(new SpeechSynthesisUtterance(''));
@@ -165,13 +204,17 @@
         if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang;
         u.rate = s.rate; u.pitch = 1;
         let finished = false;
-        const end = () => { if (!finished) { finished = true; done(); } };
+        const mine = turn;
+        const end = () => { if (!finished) { finished = true; if (mine === turn) speaking = false; done(); } };
+        u.onstart = () => { if (mine === turn && !finished) speaking = true; };
+        u.onpause = () => { speaking = false; };
+        u.onresume = () => { speaking = true; };
         u.onend = u.onerror = end;
         setTimeout(end, 2500 + text.length * 100); // some browsers never fire onend
         synth.speak(u);
       });
     },
-    stop() { turn++; player.pause(); if (release) release(true); if (synth) synth.cancel(); }
+    stop() { turn++; speaking = false; lipStop(); player.pause(); if (release) release(true); if (synth) synth.cancel(); }
   };
   if (synth) synth.getVoices(); // starts loading the voice list
 

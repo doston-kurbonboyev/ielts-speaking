@@ -44,6 +44,11 @@
       document.getElementById('noMic').hidden = false;
     };
     document.getElementById('noMic').onclick = () => begin();
+    showMascot();
+  }
+
+  function showMascot() {
+    if (window.Mascot) Mascot.show(() => Voice.playing ? 'speaking' : run && run.take && run.take.listening ? 'listening' : 'idle', () => Voice.level());
   }
 
   async function begin() {
@@ -75,6 +80,7 @@
       </div>
       <div class="card" id="planBox" hidden><label>Your preparation notes<textarea id="plan"></textarea></label></div>`;
     const $ = id => document.getElementById(id);
+    showMascot();
     $('quit').onclick = quit;
     const parts = [q.text];
     if (q.part === 2) parts.unshift(PHRASES.cue);
@@ -182,6 +188,7 @@
 
   async function between(id) {
     const r = run;
+    if (window.Mascot) Mascot.hide();
     el().innerHTML = `<h1>Review your answer</h1><div id="one"></div><div class="row"><button id="next">${r.i + 1 < r.questions.length ? 'Next question' : 'See session summary'}</button></div>`;
     await Views.attemptCard(document.getElementById('one'), id, true);
     document.getElementById('next').onclick = next;
@@ -210,6 +217,7 @@
     const r = run;
     if (!r) return;
     r.token++; Voice.stop(); stopClock();
+    if (window.Mascot) Mascot.hide();
     const pending = r.take ? finish(true, true) : r.saving;
     run = null;
     Promise.resolve(pending).finally(() => { if (!run) Mic.release(); });
